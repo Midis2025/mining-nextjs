@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
 :root {
+  --brand-ink: #382010;
+  --brand-bronze: #8a6728;
+  --brand-gold: #a88848;
+  --brand-sand: #ccb285;
+  --brand-cream: #efe2c4;
+  --brand-navy: #00054b;
+  --brand-beige: #f2ede6;
+
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: var(--brand-ink);
+  --navy: var(--brand-ink);
+  --coral: var(--brand-gold);
+  --gray-900: #183354;
+  --gray-700: #545e69;
+  --gray-500: #6d757f;
+  --gray-400: #c7d2e0;
+  --gray-300: #cfcfcf;
+  --gray-200: #dfdfdf;
+  --gray-100: #f9f9f9;
+  --white: #ffffff;
+  --surface-muted: #f9f9f7;
+  --teal-bg: #e8f1f1;
 }
 
 @theme inline {
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-navy: var(--navy);
+  --color-coral: var(--coral);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-bronze: var(--brand-bronze);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-beige: var(--brand-beige);
+  --color-gray-900: var(--gray-900);
+  --color-gray-700: var(--gray-700);
+  --color-gray-500: var(--gray-500);
+  --color-gray-400: var(--gray-400);
+  --color-gray-300: var(--gray-300);
+  --color-gray-200: var(--gray-200);
+  --color-gray-100: var(--gray-100);
+  --color-white: var(--white);
+  --color-surface-muted: var(--surface-muted);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-sand: var(--brand-sand);
+  --color-teal-50: var(--teal-bg);
+  --color-amber-50: var(--brand-cream);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html {
+  scroll-behavior: smooth;
+}
+*:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes news-ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-news-ticker {
+  animation: news-ticker 40s linear infinite;
+}
+.animate-news-ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% - var(--gap))); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(calc(-100% - var(--gap))); }
+  to   { transform: translateX(0); }
+}
+.animate-marquee {
+  animation: marquee var(--duration, 30s) linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee-reverse var(--duration, 30s) linear infinite;
+}
+.pause-on-hover:hover .animate-marquee,
+.pause-on-hover:hover .animate-marquee-reverse {
+  animation-play-state: paused;
 }

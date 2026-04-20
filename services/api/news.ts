@@ -1,0 +1,177 @@
+import { strapiGet, getStrapiImageUrl } from "./client";
+import type {
+  StrapiCollectionResponse,
+  StrapiNewsSection,
+  StrapiNewsCategory,
+} from "@/types/strapi";
+import { slugify } from "@/lib/slugify";
+
+export interface NewsCategory {
+  id: number;
+  documentId: string;
+  category: string;
+  slug: string;
+}
+
+export interface CategoryWithArticles {
+  category: NewsCategory;
+  articles: NewsArticle[];
+}
+
+export interface NewsArticle {
+  id: number;
+  documentId: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  author: string;
+  date: string;
+  readTime: string;
+  image: string;
+  category: string;
+}
+
+function formatDate(dateStr: string | null): string {
+  if (!dateStr) return "";
+  return new Date(dateStr).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function resolveImage(section: StrapiNewsSection): string {
+  if (!section.image) return "https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?w=800";
+  const { formats, url } = section.image;
+  const best =
+    formats?.large?.url ||
+    formats?.medium?.url ||
+    formats?.small?.url ||
+    url;
+  return getStrapiImageUrl(best);
+}
+
+function toNewsArticle(item: StrapiNewsSection): NewsArticle {
+  const category =
+    item.news_categories?.[0]?.category ?? "Mining";
+  return {
+    id: item.id,
+    documentId: item.documentId,
+    slug: item.documentId,
+    title: item.title,
+    excerpt: item.short_description ?? "",
+    author: item.author ?? "Mining Discovery",
+    date: formatDate(item.publish_on ?? item.publishedAt),
+    readTime: "5 Mins",
+    image: resolveImage(item),
+    category,
+  };
+}
+
+export async function getNewsArticles(limit = 10): Promise<NewsArticle[]> {
+  try {
+    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>(
+      "/news-sections",
+      {
+        params: {
+          "populate[image][fields][0]": "url",
+          "populate[image][fields][1]": "formats",
+          "populate[news_categories][fields][0]": "category",
+          "populate[news_categories][fields][1]": "slug",
+          "pagination[limit]": limit,
+          "sort[0]": "publish_on:desc",
+        },
+      }
+    );
+    return (data.data ?? []).map(toNewsArticle);
+  } catch {
+    return [];
+  }
+}
+
+export async function getNewsByCategory(
+  categorySlug: string,
+  limit = 5
+): Promise<NewsArticle[]> {
+  try {
+    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>(
+      "/news-sections",
+      {
+        params: {
+          "populate[image][fields][0]": "url",
+          "populate[image][fields][1]": "formats",
+          "populate[news_categories][fields][0]": "category",
+          "populate[news_categories][fields][1]": "slug",
+          "filters[news_categories][slug][$eq]": categorySlug,
+          "pagination[limit]": limit,
+          "sort[0]": "publish_on:desc",
+        },
+      }
+    );
+    return (data.data ?? []).map(toNewsArticle);
+  } catch {
+    return [];
+  }
+}
+
+export async function getNewsCategories(): Promise<NewsCategory[]> {
+  try {
+    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsCategory>>(
+      "/news-categories",
+      {
+        params: {
+          "fields[0]": "category",
+          "fields[1]": "slug",
+          "pagination[limit]": 20,
+          "sort[0]": "category:asc",
+        },
+      }
+    );
+    return (data.data ?? []).map((item) => ({
+      id: item.id,
+      documentId: item.documentId,
+      category: item.category,
+      slug: item.slug,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function getArticleByDocumentId(
+  documentId: string
+): Promise<(NewsArticle & { body: string | null }) | null> {
+  try {
+    const data = await strapiGet<{ data: StrapiNewsSection }>(
+      `/news-sections/${documentId}`,
+      {
+        params: {
+          "populate[image][fields][0]": "url",
+          "populate[image][fields][1]": "formats",
+          "populate[news_categories][fields][0]": "category",
+          "populate[news_categories][fields][1]": "slug",
+        },
+      }
+    );
+    if (!data.data) return null;
+    return { ...toNewsArticle(data.data), body: data.data.description ?? null };
+  } catch {
+    return null;
+  }
+}
+
+export async function getAllCategoryData(
+  articlesPerCategory = 5
+): Promise<CategoryWithArticles[]> {
+  const categories = await getNewsCategories();
+  if (categories.length === 0) return [];
+
+  const results = await Promise.all(
+    categories.map(async (category) => ({
+      category,
+      articles: await getNewsByCategory(category.slug, articlesPerCategory),
+    }))
+  );
+
+  return results.filter((c) => c.articles.length > 0);
+}

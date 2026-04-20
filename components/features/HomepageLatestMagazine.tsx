@@ -1,0 +1,108 @@
+import Link from "next/link";
+import Image from "next/image";
+import { BookOpen, Calendar, ArrowRight } from "lucide-react";
+import Container from "@/components/ui/Container";
+import SectionTitle from "@/components/ui/SectionTitle";
+import { getMagazines } from "@/services/api/magazines";
+
+export default async function HomepageLatestMagazine() {
+  const magazines = await getMagazines(4);
+  if (magazines.length === 0) return null;
+
+  const [latest, ...rest] = magazines;
+
+  return (
+    <section className="w-full py-14">
+      <Container>
+        <SectionTitle title="Latest Magazine Editions" />
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          {/* Featured latest edition */}
+          <Link
+            href={`/magazine/${latest.documentId}`}
+            className="group col-span-1 flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md lg:col-span-1"
+          >
+            <div className="relative aspect-3/4 w-full overflow-hidden bg-gray-100">
+              {latest.coverImage ? (
+                <Image
+                  src={latest.coverImage}
+                  alt={latest.title}
+                  fill
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center">
+                  <BookOpen className="size-16 text-gray-300" />
+                </div>
+              )}
+              <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4">
+                <span className="inline-block rounded bg-coral px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
+                  Latest Edition
+                </span>
+                <h3 className="mt-2 text-lg font-extrabold leading-tight text-white">
+                  {latest.title}
+                </h3>
+                {latest.publishDate && (
+                  <p className="mt-1 flex items-center gap-1 text-xs text-white/70">
+                    <Calendar className="size-3.5" />
+                    {latest.publishDate}
+                  </p>
+                )}
+              </div>
+            </div>
+          </Link>
+
+          {/* List of remaining editions */}
+          <div className="col-span-1 flex flex-col justify-between gap-4 lg:col-span-2">
+            {rest.map((mag) => (
+              <Link
+                key={mag.documentId}
+                href={`/magazine/${mag.documentId}`}
+                className="group flex items-start gap-4 border-b border-gray-100 pb-4 last:border-b-0 last:pb-0"
+              >
+                <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded bg-gray-100">
+                  {mag.coverImage ? (
+                    <Image
+                      src={mag.coverImage}
+                      alt={mag.title}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      sizes="80px"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center">
+                      <BookOpen className="size-8 text-gray-300" />
+                    </div>
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                    Magazine
+                  </span>
+                  <h4 className="mt-1 line-clamp-2 text-sm font-bold leading-snug text-navy transition-colors group-hover:text-coral">
+                    {mag.title}
+                  </h4>
+                  {mag.publishDate && (
+                    <p className="mt-1.5 flex items-center gap-1 text-xs text-gray-400">
+                      <Calendar className="size-3.5" />
+                      {mag.publishDate}
+                    </p>
+                  )}
+                </div>
+              </Link>
+            ))}
+
+            <Link
+              href="/magazine"
+              className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-coral hover:underline"
+            >
+              View all editions <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

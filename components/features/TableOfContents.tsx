@@ -1,0 +1,86 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { FileText, Target, Lightbulb, TrendingUp, AlertTriangle, CheckCircle } from "lucide-react";
+
+interface TOCSection {
+  id: string;
+  title: string;
+  icon: React.ReactNode;
+}
+
+interface TableOfContentsProps {
+  sections: TOCSection[];
+}
+
+const defaultSections: TOCSection[] = [
+  { id: "introduction", title: "Introduction", icon: <FileText size={12} /> },
+  { id: "strategic-drill-campaign", title: "Strategic Drill Campaign", icon: <Target size={12} /> },
+  { id: "key-thesis", title: "Key Thesis", icon: <Lightbulb size={12} /> },
+  { id: "financial-analysis", title: "Financial Analysis", icon: <TrendingUp size={12} /> },
+  { id: "risk-assessment", title: "Risk Assessment", icon: <AlertTriangle size={12} /> },
+  { id: "conclusion", title: "Conclusion", icon: <CheckCircle size={12} /> },
+];
+
+export default function TableOfContents({ sections = defaultSections }: TableOfContentsProps) {
+  const [activeSection, setActiveSection] = useState(sections[0]?.id || "");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sectionElements = sections.map((s) => document.getElementById(s.id));
+      const scrollPosition = window.scrollY + 150;
+
+      for (let i = sectionElements.length - 1; i >= 0; i--) {
+        const element = sectionElements[i];
+        if (element && element.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i].id);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [sections]);
+
+  const handleClick = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  return (
+    <nav className="sticky top-24">
+      <div className="border-r border-gray-100 pr-6">
+        <div className="mb-6">
+          <h2 className="text-sm font-bold text-brand-ink">TABLE OF CONTENTS</h2>
+          <p className="mt-1 text-xs uppercase tracking-wider text-gray-500">Article Sections</p>
+        </div>
+
+        <ul className="space-y-4">
+          {sections.map((section) => {
+            const isActive = activeSection === section.id;
+            return (
+              <li key={section.id}>
+                <button
+                  onClick={() => handleClick(section.id)}
+                  className={`flex w-full items-center gap-2 border-l-2 pl-4 text-left text-xs uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? "border-brand-ink font-semibold text-brand-ink"
+                      : "border-transparent text-gray-500 hover:text-brand-ink"
+                  }`}
+                >
+                  <span className={isActive ? "text-brand-ink" : "text-gray-400"}>
+                    {section.icon}
+                  </span>
+                  {section.title}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </nav>
+  );
+}
