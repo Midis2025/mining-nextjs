@@ -6,6 +6,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const contentLinks = [
+    { label: "Services", href: "/services" },
     { label: "Newsletter", href: "/newsletter" },
     { label: "Magazine", href: "/magazine" },
     { label: "Categories", href: "/categories" },
