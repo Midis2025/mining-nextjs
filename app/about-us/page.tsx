@@ -103,7 +103,7 @@ export default function AboutUs() {
                   <h3 className="text-navy mb-2 text-3xl font-black tracking-tighter uppercase">
                     {person.name}
                   </h3>
-                  <p className="text-brand-gold mb-6 text-[10px] font-black tracking-[0.4em] uppercase">
+                  <p className="text-brand-gold mb-6 text-micro font-black tracking-[0.4em] uppercase">
                     {person.role}
                   </p>
                   <p className="text-sm leading-relaxed font-medium text-gray-600">{person.bio}</p>
@@ -132,7 +132,7 @@ export default function AboutUs() {
                   <h3 className="text-navy mb-2 text-3xl font-black tracking-tighter uppercase">
                     {advisor.name}
                   </h3>
-                  <p className="text-brand-gold mb-6 text-[10px] font-black tracking-[0.4em] uppercase">
+                  <p className="text-brand-gold mb-6 text-micro font-black tracking-[0.4em] uppercase">
                     Advisor, Mining Discovery
                   </p>
                   <p className="text-sm leading-relaxed font-medium text-left text-gray-600">

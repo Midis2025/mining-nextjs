@@ -222,7 +222,7 @@ export default function ServicesPage() {
                   <div key={i} className="flex flex-col gap-3">
                     <div className="text-brand-gold">{item.icon}</div>
                     <div className="text-3xl font-black text-white">{item.val}</div>
-                    <div className="text-[10px] font-black tracking-[0.3em] text-gray-500 uppercase">
+                    <div className="text-micro font-black tracking-[0.3em] text-gray-500 uppercase">
                       {item.label}
                     </div>
                   </div>

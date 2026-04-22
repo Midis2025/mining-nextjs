@@ -102,7 +102,7 @@ function MetalItem({ metal }: { metal: MetalPrice }) {
           <div className="flex items-center gap-0.5">
             <DirectionIcon direction={metal.direction} />
             {metal.changePercent && (
-              <span className={`text-[10px] font-bold ${changeColor}`}>{metal.changePercent}</span>
+              <span className={`text-micro font-bold ${changeColor}`}>{metal.changePercent}</span>
             )}
           </div>
         )}

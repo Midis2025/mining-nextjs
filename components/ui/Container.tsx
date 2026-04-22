@@ -10,7 +10,7 @@ export default function Container({ children, className = "", size = "default" }
   const sizes = {
     narrow: "max-w-4xl",
     default: "max-w-7xl",
-    wide: "max-w-screen-2xl",
+    wide: "max-w-[1728px]",
   };
 
   return (

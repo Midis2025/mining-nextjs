@@ -65,7 +65,7 @@ export default function MobileNav({ categories }: MobileNavProps) {
 
       {/* Drawer */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-[320px] flex-col transform bg-white p-6 shadow-2xl transition-transform duration-400 cubic-bezier(0.4, 0, 0.2, 1) ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-[320px] sm:w-[320px] flex-col transform bg-white p-6 shadow-2xl transition-transform duration-400 cubic-bezier(0.4, 0, 0.2, 1) ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >

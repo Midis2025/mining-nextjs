@@ -142,7 +142,7 @@ export default function SubmitNewsPage() {
                 <button
                   key={cycle}
                   onClick={() => setBillingCycle(cycle)}
-                  className={`rounded-lg px-8 py-3 text-[10px] font-black tracking-[0.2em] uppercase transition-all duration-300 ${
+                  className={`rounded-lg px-8 py-3 text-micro font-black tracking-[0.2em] uppercase transition-all duration-300 ${
                     billingCycle === cycle
                       ? "bg-brand-gold shadow-brand-gold/20 scale-105 text-white shadow-lg"
                       : "hover:text-navy text-gray-400"
@@ -193,7 +193,7 @@ export default function SubmitNewsPage() {
 
                 <Button
                   asChild
-                  className={`w-full rounded-xl py-6 text-[10px] font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95 ${
+                  className={`w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95 ${
                     plan.highlight || billingCycle !== "monthly"
                       ? "bg-brand-gold text-white"
                       : "bg-navy text-white"
@@ -238,7 +238,7 @@ export default function SubmitNewsPage() {
                   ))}
                 </div>
 
-                <Button asChild className="bg-navy w-full rounded-xl py-6 text-[10px] font-black tracking-widest text-white uppercase shadow-lg active:scale-95">
+                <Button asChild className="bg-navy w-full rounded-xl py-6 text-micro font-black tracking-widest text-white uppercase shadow-lg active:scale-95">
                   <Link href="/contact">Select Package</Link>
                 </Button>
               </div>
@@ -334,7 +334,7 @@ export default function SubmitNewsPage() {
                   <Link href="/contact">Talk to an Expert</Link>
                 </Button>
               </div>
-              <div className="mt-8 text-[10px] font-black tracking-widest text-white/40 uppercase">
+              <div className="mt-8 text-micro font-black tracking-widest text-white/40 uppercase">
                 No credit card required for consultation
               </div>
             </div>
@@ -354,7 +354,7 @@ export default function SubmitNewsPage() {
                 Our expert team is standing by to help you craft the perfect distribution strategy.
               </p>
             </div>
-            <Button asChild className="text-navy relative z-10 rounded-xl bg-white px-12 py-6 text-[10px] font-black tracking-widest uppercase shadow-xl transition-all hover:bg-gray-100 active:scale-95">
+            <Button asChild className="text-navy relative z-10 rounded-xl bg-white px-12 py-6 text-micro font-black tracking-widest uppercase shadow-xl transition-all hover:bg-gray-100 active:scale-95">
               <Link href="/contact">Proceed with Custom Plan</Link>
             </Button>
           </div>

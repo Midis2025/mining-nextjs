@@ -36,13 +36,13 @@ function SmallArticleCard({ slug, image, category, title, date }: SmallArticlePr
         />
       </div>
       <div className="min-w-0 flex-1">
-        <span className="text-brand-meta text-[13px] font-semibold tracking-wide uppercase">
+        <span className="text-brand-meta text-mini font-semibold tracking-wide uppercase">
           {category}
         </span>
-        <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-[17px] leading-[1.4] font-semibold capitalize transition-colors">
+        <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-fluid-base leading-[1.4] font-semibold capitalize transition-colors">
           {title}
         </h4>
-        <div className="text-brand-meta mt-1.5 flex items-center gap-1 text-[13px] font-semibold tracking-wide uppercase">
+        <div className="text-brand-meta mt-1.5 flex items-center gap-1 text-mini font-semibold tracking-wide uppercase">
           <Calendar className="size-3.5 shrink-0" />
           <span>{date}</span>
         </div>
@@ -141,7 +141,7 @@ export default function WorldTopNews({
 
                     {/* Right: text */}
                     <div className="flex flex-col justify-center">
-                      <span className="text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                      <span className="text-mini font-semibold tracking-wide text-gray-500 uppercase">
                         {hero.category}
                       </span>
                       <Link href={`/article/${hero.slug}`}>
@@ -149,7 +149,7 @@ export default function WorldTopNews({
                           {hero.title}
                         </h2>
                       </Link>
-                      <div className="mt-3 flex items-center gap-5 text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                      <div className="mt-3 flex items-center gap-5 text-mini font-semibold tracking-wide text-gray-500 uppercase">
                         <div className="flex items-center gap-1.5">
                           <Calendar className="size-3.5 shrink-0" />
                           <span>{hero.date}</span>
@@ -186,13 +186,13 @@ export default function WorldTopNews({
                           className="group flex items-start gap-4"
                         >
                           <div className="min-w-0 flex-1">
-                            <span className="text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                            <span className="text-mini font-semibold tracking-wide text-gray-500 uppercase">
                               {article.category}
                             </span>
-                            <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-[17px] leading-[1.4] font-semibold capitalize transition-colors">
+                            <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-fluid-base leading-[1.4] font-semibold capitalize transition-colors">
                               {article.title}
                             </h4>
-                            <div className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                            <div className="mt-1.5 flex items-center gap-1.5 text-mini font-semibold tracking-wide text-gray-500 uppercase">
                               <Calendar className="size-3.5 shrink-0" />
                               <span>{article.date}</span>
                             </div>
@@ -240,7 +240,7 @@ export default function WorldTopNews({
                       {/* Left: large image on top + text below */}
                       <article className="group">
                         <Link href={`/article/${hero.slug}`} className="block">
-                          <div className="relative h-[360px] w-full overflow-hidden rounded-sm bg-gray-100">
+                          <div className="relative aspect-square sm:aspect-video md:aspect-[4/3] lg:h-[360px] w-full overflow-hidden rounded-sm bg-gray-100">
                             <OptimizedImage
                               src={hero.image}
                               alt={hero.title}
@@ -250,7 +250,7 @@ export default function WorldTopNews({
                           </div>
                         </Link>
                         <div className="mt-4">
-                          <span className="text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                          <span className="text-mini font-semibold tracking-wide text-gray-500 uppercase">
                             {hero.category}
                           </span>
                           <Link href={`/article/${hero.slug}`}>

@@ -120,12 +120,12 @@ export default async function Header() {
                     >
                       {/* Header bar */}
                       <div className="bg-navy flex items-center justify-between px-7 py-4">
-                        <span className="text-[10px] font-black tracking-[0.3em] text-white uppercase">
+                        <span className="text-micro font-black tracking-[0.3em] text-white uppercase">
                           Browse by Category
                         </span>
                         <Link
                           href="/news"
-                          className="text-brand-gold hover:text-brand-sand text-[10px] font-black tracking-widest uppercase transition-colors"
+                          className="text-brand-gold hover:text-brand-sand text-micro font-black tracking-widest uppercase transition-colors"
                         >
                           View All →
                         </Link>
