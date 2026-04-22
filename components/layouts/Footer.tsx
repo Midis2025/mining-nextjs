@@ -10,7 +10,7 @@ export default function Footer() {
     { label: "Submit News", href: "/submit-news" },
     { label: "Newsletter", href: "/newsletter" },
     { label: "Magazine", href: "/magazine" },
-    { label: "Categories", href: "/categories" },
+    { label: "News", href: "/news" },
   ];
 
   const profileLinks = [
@@ -25,43 +25,40 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { label: "Facebook", href: "#" },
-    { label: "Twitter / X", href: "#" },
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "YouTube", href: "#" },
+    { label: "Facebook", href: "https://www.facebook.com/share/17woBUaJqG/?mibextid=wwXIfr" },
+    { label: "Twitter / X", href: "https://x.com/MiningDiscovery?s=20" },
+    { label: "Instagram", href: "https://www.instagram.com/miningdiscovery?igsh=cGp6ZzdtNWJlbHUw" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/miningdiscovery/" },
+    { label: "YouTube", href: "https://www.youtube.com/@miningdiscovery" },
+    { label: "Substack", href: "https://miningdiscovery.substack.com/?utm_source=global-search" },
   ];
 
   return (
     <footer className="w-full bg-white pt-16 pb-8">
       <Container>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12 mb-12">
-
+        <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-4">
-            <BrandLogo
-              className="mb-6 w-36 sm:w-40 lg:w-44"
-              imageClassName="drop-shadow-md"
-            />
+            <BrandLogo className="mb-6 w-36 sm:w-40 lg:w-44" imageClassName="drop-shadow-md" />
             <p className="text-sm leading-relaxed text-gray-600">
-              Mining Discovery is your trusted source for in-depth mining news, executive
-              profiles, company insights, and industry analysis — connecting the global
-              mining community with the stories that matter.
+              Mining Discovery is your trusted source for in-depth mining news, executive profiles,
+              company insights, and industry analysis — connecting the global mining community with
+              the stories that matter.
             </p>
           </div>
 
           {/* Content */}
           <div className="lg:col-span-2">
             <div className="mb-6">
-              <div className="mb-2 h-1 w-8 bg-coral" />
-              <h3 className="text-xl font-extrabold capitalize text-navy">Content</h3>
+              <div className="bg-coral mb-2 h-1 w-8" />
+              <h3 className="text-navy text-xl font-extrabold capitalize">Content</h3>
             </div>
             <ul className="space-y-3">
               {contentLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm font-medium capitalize text-gray-700 transition-colors hover:text-coral"
+                    className="hover:text-coral text-sm font-medium text-gray-700 capitalize transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -73,15 +70,15 @@ export default function Footer() {
           {/* Profiles */}
           <div className="lg:col-span-2">
             <div className="mb-6">
-              <div className="mb-2 h-1 w-8 bg-coral" />
-              <h3 className="text-xl font-extrabold capitalize text-navy">Profiles</h3>
+              <div className="bg-coral mb-2 h-1 w-8" />
+              <h3 className="text-navy text-xl font-extrabold capitalize">Profiles</h3>
             </div>
             <ul className="space-y-3">
               {profileLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm font-medium capitalize text-gray-700 transition-colors hover:text-coral"
+                    className="hover:text-coral text-sm font-medium text-gray-700 capitalize transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -93,15 +90,15 @@ export default function Footer() {
           {/* Company */}
           <div id="contact" className="lg:col-span-2">
             <div className="mb-6">
-              <div className="mb-2 h-1 w-8 bg-coral" />
-              <h3 className="text-xl font-extrabold capitalize text-navy">Company</h3>
+              <div className="bg-coral mb-2 h-1 w-8" />
+              <h3 className="text-navy text-xl font-extrabold capitalize">Company</h3>
             </div>
             <ul className="space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm font-medium capitalize text-gray-700 transition-colors hover:text-coral"
+                    className="hover:text-coral text-sm font-medium text-gray-700 capitalize transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -113,15 +110,17 @@ export default function Footer() {
           {/* Social */}
           <div className="lg:col-span-2">
             <div className="mb-6">
-              <div className="mb-2 h-1 w-8 bg-coral" />
-              <h3 className="text-xl font-extrabold capitalize text-navy">Follow Us</h3>
+              <div className="bg-coral mb-2 h-1 w-8" />
+              <h3 className="text-navy text-xl font-extrabold capitalize">Follow Us</h3>
             </div>
             <ul className="space-y-3">
               {socialLinks.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm font-medium capitalize text-gray-700 transition-colors hover:text-coral"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-coral text-sm font-medium text-gray-700 capitalize transition-colors"
                   >
                     {link.label}
                   </a>
@@ -129,16 +128,15 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-8 sm:flex-row">
           <div className="flex items-center gap-3 text-sm text-gray-700">
-            <Link href="#" className="transition-colors hover:text-coral">
+            <Link href="#" className="hover:text-coral transition-colors">
               Privacy Policy
             </Link>
             <span aria-hidden="true" className="hidden size-1 rounded-full bg-gray-400 sm:block" />
-            <Link href="#" className="transition-colors hover:text-coral">
+            <Link href="#" className="hover:text-coral transition-colors">
               Terms of Use
             </Link>
           </div>

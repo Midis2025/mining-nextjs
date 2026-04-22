@@ -14,8 +14,6 @@ export default function Container({ children, className = "", size = "default" }
   };
 
   return (
-    <div className={`${sizes[size]} mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>
-      {children}
-    </div>
+    <div className={`${sizes[size]} mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>
   );
 }

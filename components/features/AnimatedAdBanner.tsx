@@ -9,10 +9,7 @@ interface AnimatedAdBannerProps {
   className?: string;
 }
 
-export default function AnimatedAdBanner({
-  ads,
-  className = "",
-}: AnimatedAdBannerProps) {
+export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBannerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
 
@@ -35,7 +32,10 @@ export default function AnimatedAdBanner({
   const visibleCount = Math.min(ads.length, 3);
 
   return (
-    <div className={`relative w-full ${className}`} style={{ paddingBottom: `${(visibleCount - 1) * 10}px` }}>
+    <div
+      className={`relative w-full ${className}`}
+      style={{ paddingBottom: `${(visibleCount - 1) * 10}px` }}
+    >
       <div className="relative h-full">
         {ads.map((ad, index) => {
           const offset = (index - currentIndex + ads.length) % ads.length;
@@ -69,7 +69,7 @@ export default function AnimatedAdBanner({
                 href={ad.link !== "#" ? ad.link : undefined}
                 target={ad.link !== "#" ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="block w-full h-full"
+                className="relative block h-full w-full"
                 aria-label={ad.altText}
               >
                 <Image
@@ -87,7 +87,7 @@ export default function AnimatedAdBanner({
       </div>
 
       {ads.length > 1 && (
-        <div className="absolute bottom-2 right-3 z-40 flex gap-1.5">
+        <div className="absolute right-3 bottom-2 z-40 flex gap-1.5">
           {ads.map((_, i) => (
             <button
               key={i}
@@ -104,9 +104,7 @@ export default function AnimatedAdBanner({
               style={{
                 width: i === currentIndex ? "1.5rem" : "0.375rem",
                 backgroundColor:
-                  i === currentIndex
-                    ? "rgba(255,255,255,0.95)"
-                    : "rgba(255,255,255,0.45)",
+                  i === currentIndex ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.45)",
               }}
             />
           ))}

@@ -27,11 +27,7 @@ function formatDate(dateStr: string | null): string {
 function resolveCoverImage(item: StrapiMagazine): string {
   if (!item.coverImage) return "";
   const { formats, url } = item.coverImage;
-  const best =
-    formats?.large?.url ||
-    formats?.medium?.url ||
-    formats?.small?.url ||
-    url;
+  const best = formats?.large?.url || formats?.medium?.url || formats?.small?.url || url;
   return getStrapiImageUrl(best);
 }
 
@@ -53,16 +49,13 @@ function toMagazine(item: StrapiMagazine): Magazine {
 
 export async function getMagazineByDocumentId(documentId: string): Promise<Magazine | null> {
   try {
-    const data = await strapiGet<{ data: StrapiMagazine }>(
-      `/magazines/${documentId}`,
-      {
-        params: {
-          "populate[coverImage][fields][0]": "url",
-          "populate[coverImage][fields][1]": "formats",
-          "populate[pdf][fields][0]": "url",
-        },
-      }
-    );
+    const data = await strapiGet<{ data: StrapiMagazine }>(`/magazines/${documentId}`, {
+      params: {
+        "populate[coverImage][fields][0]": "url",
+        "populate[coverImage][fields][1]": "formats",
+        "populate[pdf][fields][0]": "url",
+      },
+    });
     if (!data.data) return null;
     return toMagazine(data.data);
   } catch {
@@ -72,18 +65,15 @@ export async function getMagazineByDocumentId(documentId: string): Promise<Magaz
 
 export async function getMagazines(limit = 20): Promise<Magazine[]> {
   try {
-    const data = await strapiGet<StrapiCollectionResponse<StrapiMagazine>>(
-      "/magazines",
-      {
-        params: {
-          "populate[coverImage][fields][0]": "url",
-          "populate[coverImage][fields][1]": "formats",
-          "populate[pdf][fields][0]": "url",
-          "pagination[limit]": limit,
-          "sort[0]": "publishDate:desc",
-        },
-      }
-    );
+    const data = await strapiGet<StrapiCollectionResponse<StrapiMagazine>>("/magazines", {
+      params: {
+        "populate[coverImage][fields][0]": "url",
+        "populate[coverImage][fields][1]": "formats",
+        "populate[pdf][fields][0]": "url",
+        "pagination[limit]": limit,
+        "sort[0]": "publishDate:desc",
+      },
+    });
     return (data.data ?? []).map(toMagazine);
   } catch {
     return [];

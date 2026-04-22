@@ -10,34 +10,30 @@ import { getProjects } from "@/services/api/projects";
 import { getReports } from "@/services/api/reports";
 
 export default async function Home() {
-  const [articles, categoryData, ads, magazines, projects, reports] =
-    await Promise.all([
-      getNewsArticles(20),
-      getAllCategoryData(5),
-      getAdvertisements(10),
-      getMagazines(3),
-      getProjects(4),
-      getReports(4),
-    ]);
+  const [articles, categoryData, ads, magazines, projects, reports] = await Promise.all([
+    getNewsArticles(20),
+    getAllCategoryData(5),
+    getAdvertisements(10),
+    getMagazines(3),
+    getProjects(4),
+    getReports(4),
+  ]);
 
   const newsSectionCategories = categoryData.slice(0, 3);
   const worldTopNewsCategories = categoryData.slice(3);
 
   return (
     <main className="bg-background">
+      <h1 className="sr-only">Mining Discovery - The First Choice for Mining News and Insights</h1>
       <div id="magazine">
-        <NewsSection
-          articles={articles}
-          categoryData={newsSectionCategories}
-          ads={ads}
-        />
+        <NewsSection articles={articles} categoryData={newsSectionCategories} ads={ads} />
       </div>
 
       {ads.length > 0 && (
         <div className="py-8">
           <Container>
-            <div className="h-36">
-              <AnimatedAdBanner ads={ads} className="h-36" />
+            <div className="h-64 lg:h-[250px] w-full max-w-6xl mx-auto">
+              <AnimatedAdBanner ads={ads} className="h-full" />
             </div>
           </Container>
         </div>
@@ -48,6 +44,8 @@ export default async function Home() {
       <div id="categories">
         <WorldTopNews
           categoryData={worldTopNewsCategories}
+          articles={articles.slice(0, 9)}
+          ads={ads}
           magazines={magazines}
           projects={projects}
           reports={reports}

@@ -1,9 +1,5 @@
-export const NAVIGATION_LINKS = [
-  { href: "/evening-chatter", label: "Evening Chatter" },
-  { href: "/services", label: "Services" },
-  { href: "/categories", label: "Categories" },
-  { href: "/about-us", label: "About Us" },
+import navLinks from "@/lib/nav-links.json";
 
-  { href: "/magazine", label: "Magazine" },
-  { href: "/contact", label: "Contact" },
-];
+export const NAVIGATION_LINKS = navLinks.mainNav;
+export const SOCIAL_LINKS = navLinks.socialLinks;
+export const SUBMIT_NEWS_LINK = navLinks.submitNews;

@@ -1,8 +1,5 @@
 import { strapiGet, getStrapiImageUrl } from "./client";
-import type {
-  StrapiCollectionResponse,
-  StrapiAdvertisement,
-} from "@/types/strapi";
+import type { StrapiCollectionResponse, StrapiAdvertisement } from "@/types/strapi";
 
 export interface Advertisement {
   id: number;
@@ -32,19 +29,14 @@ function toAdvertisement(item: StrapiAdvertisement): Advertisement {
 
 export async function getAdvertisements(limit = 10): Promise<Advertisement[]> {
   try {
-    const data = await strapiGet<StrapiCollectionResponse<StrapiAdvertisement>>(
-      "/advertisements",
-      {
-        params: {
-          "populate[ads_image][fields][0]": "url",
-          "populate[ads_image][fields][1]": "formats",
-          "pagination[limit]": limit,
-        },
-      }
-    );
-    return (data.data ?? [])
-      .map(toAdvertisement)
-      .filter((ad) => ad.image !== "");
+    const data = await strapiGet<StrapiCollectionResponse<StrapiAdvertisement>>("/advertisements", {
+      params: {
+        "populate[ads_image][fields][0]": "url",
+        "populate[ads_image][fields][1]": "formats",
+        "pagination[limit]": limit,
+      },
+    });
+    return (data.data ?? []).map(toAdvertisement).filter((ad) => ad.image !== "");
   } catch {
     return [];
   }

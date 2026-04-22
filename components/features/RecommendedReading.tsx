@@ -33,7 +33,9 @@ const defaultArticles: RecommendedArticle[] = [
   },
 ];
 
-export default function RecommendedReading({ articles = defaultArticles }: RecommendedReadingProps) {
+export default function RecommendedReading({
+  articles = defaultArticles,
+}: RecommendedReadingProps) {
   const categoryColors = {
     blue: "text-brand-gold",
     green: "text-emerald-600",
@@ -41,7 +43,7 @@ export default function RecommendedReading({ articles = defaultArticles }: Recom
 
   return (
     <div className="mt-6">
-      <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+      <h3 className="text-xs font-semibold tracking-wider text-gray-500 uppercase">
         Recommended Reading
       </h3>
 
@@ -49,20 +51,16 @@ export default function RecommendedReading({ articles = defaultArticles }: Recom
         {articles.map((article, index) => {
           const slug = slugify(article.title);
           return (
-            <Link
-              key={index}
-              href={`/article/${slug}`}
-              className="group block"
-            >
+            <Link key={index} href={`/article/${slug}`} className="group block">
               <span
-                className={`text-xs font-semibold uppercase tracking-tight ${categoryColors[article.categoryColor]}`}
+                className={`text-xs font-semibold tracking-tight uppercase ${categoryColors[article.categoryColor]}`}
               >
                 {article.category}
               </span>
-              <h4 className="mt-1 text-sm font-semibold leading-snug text-brand-ink transition-colors group-hover:text-brand-gold">
+              <h4 className="text-brand-ink group-hover:text-brand-gold mt-1 text-sm leading-snug font-semibold transition-colors">
                 {article.title}
               </h4>
-              <p className="mt-1 text-xs uppercase text-gray-500">{article.timeAgo}</p>
+              <p className="mt-1 text-xs text-gray-500 uppercase">{article.timeAgo}</p>
             </Link>
           );
         })}

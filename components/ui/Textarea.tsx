@@ -17,9 +17,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         "border-b border-gray-300 pb-3 text-foreground placeholder:text-gray-500 focus:border-brand-gold",
     };
 
-    const errorStyles = error
-      ? "border-red-500 focus:border-red-500 focus:ring-red-500/50"
-      : "";
+    const errorStyles = error ? "border-red-500 focus:border-red-500 focus:ring-red-500/50" : "";
 
     return (
       <div className="flex flex-col gap-1">

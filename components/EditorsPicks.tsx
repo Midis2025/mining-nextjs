@@ -46,26 +46,26 @@ function EditorCard({
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />
         {hasVideo && (
-          <div className="absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white">
-            <Play className="ml-0.5 size-4 text-coral" fill="currentColor" />
+          <div className="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white">
+            <Play className="text-coral ml-0.5 size-4" fill="currentColor" />
           </div>
         )}
       </div>
 
       <div className="pt-4">
-        <span className="text-gray-500 text-xs font-semibold uppercase tracking-wide">
+        <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
           {category}
         </span>
-        <h3 className="text-navy text-lg font-bold capitalize leading-tight mt-2 group-hover:text-coral transition-colors">
+        <h3 className="text-navy group-hover:text-coral mt-2 text-lg leading-tight font-bold capitalize transition-colors">
           {title}
         </h3>
-        <div className="flex items-center gap-4 mt-3 text-gray-500 text-xs font-semibold uppercase">
+        <div className="mt-3 flex items-center gap-4 text-xs font-semibold text-gray-500 uppercase">
           <div className="flex items-center gap-1">
-            <Calendar className="w-4 h-4" />
+            <Calendar className="h-4 w-4" />
             <span>{date}</span>
           </div>
           <div className="flex items-center gap-1">
-            <Clock className="w-4 h-4" />
+            <Clock className="h-4 w-4" />
             <span>{readTime}</span>
           </div>
         </div>
@@ -153,44 +153,38 @@ export default function EditorsPicks({ articles = [] }: EditorsPicksProps) {
       <Container>
         <div className="mb-8">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-navy text-2xl font-bold capitalize">
-              Editors&apos; Picks
-            </h2>
+            <h2 className="text-navy text-2xl font-bold capitalize">Editors&apos; Picks</h2>
 
             <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 onClick={handlePrev}
                 disabled={!canPaginate}
-                className="group flex size-9 items-center justify-center rounded border-2 border-gray-300 transition-colors hover:border-coral hover:bg-coral"
+                className="group hover:border-coral hover:bg-coral flex size-9 items-center justify-center rounded border-2 border-gray-300 transition-colors"
                 aria-label="Previous"
               >
-                <ChevronLeft className="w-4 h-4 text-coral group-hover:text-white" />
+                <ChevronLeft className="text-coral h-4 w-4 group-hover:text-white" />
               </button>
               <button
                 type="button"
                 onClick={handleNext}
                 disabled={!canPaginate}
-                className="group flex size-9 items-center justify-center rounded border-2 border-gray-300 transition-colors hover:border-coral hover:bg-coral"
+                className="group hover:border-coral hover:bg-coral flex size-9 items-center justify-center rounded border-2 border-gray-300 transition-colors"
                 aria-label="Next"
               >
-                <ChevronRight className="w-4 h-4 text-coral group-hover:text-white" />
+                <ChevronRight className="text-coral h-4 w-4 group-hover:text-white" />
               </button>
             </div>
           </div>
 
-          <div className="relative mt-4 border-t border-b border-gray-200 h-1">
-            <div className="absolute left-0 -top-px w-10 h-1 bg-coral" />
+          <div className="relative mt-4 h-1 border-t border-b border-gray-200">
+            <div className="bg-coral absolute -top-px left-0 h-1 w-10" />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visibleArticles.map((article, index) => (
-            <EditorCard
-              key={index}
-              {...article}
-              isLast={index === visibleArticles.length - 1}
-            />
+            <EditorCard key={index} {...article} isLast={index === visibleArticles.length - 1} />
           ))}
         </div>
       </Container>

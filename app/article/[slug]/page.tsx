@@ -4,10 +4,11 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import Container from "@/components/ui/Container";
 import RecommendedReading from "@/components/features/RecommendedReading";
-import ArticleNewsletterBox from "@/components/features/ArticleNewsletterBox";
-import AuthorCard from "@/components/features/AuthorCard";
+import NewsletterCard from "@/components/ui/NewsletterCard";
+import ArticleLeftSidebar from "@/components/features/ArticleLeftSidebar";
 import { getArticleByDocumentId, getNewsArticles } from "@/services/api/news";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { extractTOCFromHTML, injectHeadingIds } from "@/lib/toc";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -52,8 +53,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     );
   }
 
+  const tocItems = extractTOCFromHTML(article.body);
+  const processedBody = injectHeadingIds(article.body);
+
   return (
-    <main className="py-8">
+    <main className="bg-background py-8">
       <Container>
         <Link
           href="/"
@@ -64,79 +68,96 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </Link>
 
         <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12">
+
+          {/* ── Main content area ── */}
           <div className="lg:col-span-9">
-            {article.category && (
-              <span className="inline-block rounded bg-coral px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-                {article.category}
-              </span>
-            )}
 
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-navy md:text-4xl lg:text-5xl">
-              {article.title}
-            </h1>
-
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-gray-500">
-              {article.date && (
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="size-4" />
-                  {article.date}
+            {/* ── 1. Hero Section ── */}
+            <div className="flex flex-col gap-5">
+              {article.category && (
+                <span className="inline-block self-start rounded-sm bg-coral px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-white">
+                  {article.category}
                 </span>
               )}
-              <span className="flex items-center gap-1.5">
-                <Clock className="size-4" />
-                {article.readTime} read
-              </span>
+
+              <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl lg:text-[3.25rem] lg:leading-[1.05]">
+                {article.title}
+              </h1>
+
+              {article.image && (
+                <figure className="overflow-hidden rounded bg-gray-50 shadow-[0_20px_40px_rgba(0,0,0,0.06)]">
+                  <div className="relative aspect-video w-full">
+                    <Image
+                      src={article.image}
+                      alt={article.title}
+                      fill
+                      className="object-cover"
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 900px"
+                    />
+                  </div>
+                </figure>
+              )}
             </div>
 
-            {article.image && (
-              <div className="mt-6 overflow-hidden rounded-lg bg-gray-100 shadow-md">
-                <div className="relative aspect-video">
-                  <Image
-                    src={article.image}
-                    alt={article.title}
-                    fill
-                    className="object-cover"
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 900px"
-                  />
+            {/* ── 2. Below Hero: Left sidebar + Article body ── */}
+            <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:gap-10 lg:pt-6">
+
+              {/* Left sidebar — desktop only */}
+              <aside className="hidden w-56 shrink-0 border-r border-gray-100 pr-6 lg:block">
+                <ArticleLeftSidebar
+                  author={article.author || "Mining Discovery"}
+                  date={article.date}
+                  tocItems={tocItems}
+                />
+              </aside>
+
+              {/* Article body */}
+              <div className="min-w-0 flex-1">
+
+                {/* Mobile: date + read time */}
+                <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-gray-500 lg:hidden">
+                  {article.date && (
+                    <span className="flex items-center gap-1.5">
+                      <Calendar className="size-4" />
+                      {article.date}
+                    </span>
+                  )}
+                  <span className="flex items-center gap-1.5">
+                    <Clock className="size-4" />
+                    {article.readTime} read
+                  </span>
                 </div>
+
+                {article.excerpt && (
+                  <p className="mb-8 border-l-4 border-coral pl-4 text-base font-medium leading-relaxed text-gray-600 md:text-lg">
+                    {article.excerpt}
+                  </p>
+                )}
+
+                {article.body ? (
+                  <div
+                    className="prose prose-lg max-w-none prose-headings:font-extrabold prose-headings:text-navy prose-a:text-coral prose-a:no-underline prose-blockquote:border-coral prose-blockquote:text-gray-600 prose-img:rounded-lg hover:prose-a:underline"
+                    dangerouslySetInnerHTML={{ __html: processedBody }}
+                  />
+                ) : (
+                  <p className="italic text-gray-400">No article body available.</p>
+                )}
+
+                <footer className="mt-12 border-t border-gray-200 pt-8">
+                  <Link
+                    href="/"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-coral transition-colors hover:opacity-75"
+                  >
+                    <ArrowLeft size={16} />
+                    Back to Articles
+                  </Link>
+                </footer>
               </div>
-            )}
-
-            <div className="mt-8">
-              <AuthorCard
-                name={article.author || "Mining Discovery"}
-                role="Contributor"
-                date={article.date}
-              />
             </div>
-
-            {article.excerpt && (
-              <p className="mt-6 text-lg font-medium leading-relaxed text-gray-600 border-l-4 border-coral pl-4">
-                {article.excerpt}
-              </p>
-            )}
-
-            {article.body ? (
-              <div
-                className="prose prose-lg mt-8 max-w-none prose-headings:font-bold prose-headings:text-navy prose-a:text-coral prose-a:no-underline hover:prose-a:underline prose-img:rounded-lg"
-                dangerouslySetInnerHTML={{ __html: article.body }}
-              />
-            ) : (
-              <p className="mt-8 text-gray-400 italic">No article body available.</p>
-            )}
-
-            <footer className="mt-12 border-t border-gray-200 pt-8">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 text-sm font-medium text-coral transition-colors hover:opacity-75"
-              >
-                <ArrowLeft size={16} />
-                Back to Articles
-              </Link>
-            </footer>
           </div>
 
+          {/* ── Right sidebar ── */}
           <aside className="lg:col-span-3">
             <div className="sticky top-6 space-y-8">
               <div>
@@ -156,9 +177,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   ))}
               </div>
               <RecommendedReading />
-              <ArticleNewsletterBox />
+              <NewsletterCard />
             </div>
           </aside>
+
         </div>
       </Container>
     </main>

@@ -6,7 +6,7 @@ import { FileText, Target, Lightbulb, TrendingUp, AlertTriangle, CheckCircle } f
 interface TOCSection {
   id: string;
   title: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
 }
 
 interface TableOfContentsProps {
@@ -54,8 +54,8 @@ export default function TableOfContents({ sections = defaultSections }: TableOfC
     <nav className="sticky top-24">
       <div className="border-r border-gray-100 pr-6">
         <div className="mb-6">
-          <h2 className="text-sm font-bold text-brand-ink">TABLE OF CONTENTS</h2>
-          <p className="mt-1 text-xs uppercase tracking-wider text-gray-500">Article Sections</p>
+          <h2 className="text-brand-ink text-sm font-bold">TABLE OF CONTENTS</h2>
+          <p className="mt-1 text-xs tracking-wider text-gray-500 uppercase">Article Sections</p>
         </div>
 
         <ul className="space-y-4">
@@ -65,15 +65,17 @@ export default function TableOfContents({ sections = defaultSections }: TableOfC
               <li key={section.id}>
                 <button
                   onClick={() => handleClick(section.id)}
-                  className={`flex w-full items-center gap-2 border-l-2 pl-4 text-left text-xs uppercase tracking-wider transition-colors ${
+                  className={`flex w-full items-center gap-2 border-l-2 pl-4 text-left text-xs tracking-wider uppercase transition-colors ${
                     isActive
-                      ? "border-brand-ink font-semibold text-brand-ink"
-                      : "border-transparent text-gray-500 hover:text-brand-ink"
+                      ? "border-brand-ink text-brand-ink font-semibold"
+                      : "hover:text-brand-ink border-transparent text-gray-500"
                   }`}
                 >
-                  <span className={isActive ? "text-brand-ink" : "text-gray-400"}>
-                    {section.icon}
-                  </span>
+                  {section.icon && (
+                    <span className={isActive ? "text-brand-ink" : "text-gray-400"}>
+                      {section.icon}
+                    </span>
+                  )}
                   {section.title}
                 </button>
               </li>

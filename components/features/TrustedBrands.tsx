@@ -1,68 +1,77 @@
-import { cn } from "@/lib/utils";
+import Image from "next/image";
 import { Marquee } from "@/components/ui/Marquee";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 
 const brands = [
-  { name: "Barrick Gold", ticker: "GOLD" },
-  { name: "Newmont", ticker: "NEM" },
-  { name: "Rio Tinto", ticker: "RIO" },
-  { name: "BHP Group", ticker: "BHP" },
-  { name: "Glencore", ticker: "GLEN" },
-  { name: "Anglo American", ticker: "AAL" },
-  { name: "Kinross Gold", ticker: "KGC" },
-  { name: "First Majestic", ticker: "AG" },
-  { name: "Pan American Silver", ticker: "PAAS" },
-  { name: "Wheaton Precious", ticker: "WPM" },
-  { name: "Agnico Eagle", ticker: "AEM" },
-  { name: "Freeport-McMoRan", ticker: "FCX" },
+  { name: "Arras Minerals", src: "/trustedbrands/ARRAS Minerals LOGO.png" },
+  { name: "Afrikor", src: "/trustedbrands/Afrikor LOGO.png" },
+  { name: "Arizona Gold & Silver", src: "/trustedbrands/Arizona Gold & Silver LOGO.png" },
+  { name: "Astra Exploration", src: "/trustedbrands/Astra Exploration LOGO.png" },
+  { name: "Aurion Resources", src: "/trustedbrands/Aurion Resources LOGO.png" },
+  { name: "Bluenergies", src: "/trustedbrands/BBluenergies LOGO.png" },
+  { name: "Bactech", src: "/trustedbrands/Bactech LOGO.png" },
+  { name: "Digipower X", src: "/trustedbrands/DIGIPOWER X LOGO.png" },
+  { name: "Gold Hunter Resources", src: "/trustedbrands/Gold Hunter Resources LOGO.png" },
+  { name: "Golkor", src: "/trustedbrands/Golkor LOGO.png" },
+  { name: "Guanajuato", src: "/trustedbrands/Guanajuato LOGO.png" },
+  { name: "Harfang", src: "/trustedbrands/Harfang LOGO.png" },
+  { name: "He Capital", src: "/trustedbrands/He Capital LOGO.png" },
+  { name: "Kodiak Copper", src: "/trustedbrands/Kodiak Copper LOGO.png" },
+  { name: "Leviathan", src: "/trustedbrands/Leviathan LOGO.png" },
+  { name: "Loyalist", src: "/trustedbrands/Loyalist LOGO.png" },
+  { name: "Mining Investment Event", src: "/trustedbrands/Mining Investment Event LOGO.png" },
+  { name: "Noble Plains", src: "/trustedbrands/Noble Plains LOGO.png" },
+  { name: "Pan Global", src: "/trustedbrands/Pan Global LOGO.png" },
+  { name: "Phenom Resources", src: "/trustedbrands/Phenom Resources LOGO.png" },
+  { name: "Power Metallic", src: "/trustedbrands/Power Metallic LOGO.png" },
+  { name: "SilverWolf", src: "/trustedbrands/SilverWolf LOGO.png" },
+  { name: "Spacekor", src: "/trustedbrands/Spacekor LOGO.png" },
+  { name: "US Gold", src: "/trustedbrands/US GOLD LOGO.png" },
+  { name: "USDC", src: "/trustedbrands/USDC LOGO.png" },
+  { name: "Vivio Power", src: "/trustedbrands/Vivio Power LOGO.png" },
+  { name: "West Red Lake", src: "/trustedbrands/West Red Lake LOGO.png" },
 ];
 
-const firstRow = brands.slice(0, brands.length / 2);
-const secondRow = brands.slice(brands.length / 2);
+const firstRow = brands.slice(0, Math.ceil(brands.length / 2));
+const secondRow = brands.slice(Math.ceil(brands.length / 2));
 
-function BrandCard({ name, ticker }: { name: string; ticker: string }) {
+function BrandCard({ name, src }: { name: string; src: string }) {
   return (
-    <figure
-      className={cn(
-        "relative flex h-16 w-48 cursor-default select-none items-center justify-center gap-3 overflow-hidden rounded-xl border px-5 py-3",
-        "border-gray-200 bg-white hover:border-brand-sand hover:bg-amber-50 transition-colors"
-      )}
-    >
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-sand/20 text-xs font-extrabold text-brand-bronze">
-        {ticker.slice(0, 2)}
-      </div>
-      <div className="flex flex-col leading-tight">
-        <span className="text-sm font-bold text-navy line-clamp-1">{name}</span>
-        <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{ticker}</span>
-      </div>
-    </figure>
+    <Image
+      src={src}
+      alt={name}
+      width={160}
+      height={64}
+      className="h-28 w-auto object-contain mix-blend-multiply"
+      unoptimized
+    />
   );
 }
 
 export default function TrustedBrands() {
   return (
-    <section className="w-full border-t border-gray-200 bg-gray-50 py-14">
+    <section className="w-full border-t border-gray-200 bg-white py-14">
       <Container>
         <SectionTitle title="Our Trusted Brands" />
       </Container>
 
       <div className="relative flex flex-col gap-4 overflow-hidden">
-        <Marquee pauseOnHover gap="1rem" className="[--duration:30s]">
+        <Marquee pauseOnHover gap="2rem" className="[--duration:40s]">
           {firstRow.map((brand) => (
-            <BrandCard key={brand.ticker} {...brand} />
+            <BrandCard key={brand.name} {...brand} />
           ))}
         </Marquee>
 
-        <Marquee reverse pauseOnHover gap="1rem" className="[--duration:25s]">
+        <Marquee reverse pauseOnHover gap="2rem" className="[--duration:35s]">
           {secondRow.map((brand) => (
-            <BrandCard key={brand.ticker} {...brand} />
+            <BrandCard key={brand.name} {...brand} />
           ))}
         </Marquee>
 
         {/* Fade edges */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-linear-to-r from-gray-50 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-linear-to-l from-gray-50 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-linear-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-linear-to-l from-white to-transparent" />
       </div>
     </section>
   );

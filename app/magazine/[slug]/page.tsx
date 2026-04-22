@@ -26,17 +26,17 @@ export default async function MagazineReaderPage({ params }: MagazineReaderProps
 
   if (!magazine) {
     return (
-      <main className="min-h-screen bg-background py-16">
+      <main className="bg-background min-h-screen py-16">
         <Container>
           <div className="text-center">
             <BookOpen className="mx-auto size-16 text-gray-300" />
-            <h1 className="mt-4 text-2xl font-bold text-navy">Edition Not Found</h1>
+            <h1 className="text-navy mt-4 text-2xl font-bold">Edition Not Found</h1>
             <p className="mt-2 text-sm text-gray-400">
               This magazine edition doesn&apos;t exist or has been removed.
             </p>
             <Link
               href="/magazine"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-coral hover:underline"
+              className="text-coral mt-6 inline-flex items-center gap-2 text-sm font-medium hover:underline"
             >
               <ArrowLeft className="size-4" />
               Back to Magazine
@@ -53,7 +53,7 @@ export default async function MagazineReaderPage({ params }: MagazineReaderProps
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/magazine"
-            className="inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-coral"
+            className="hover:text-coral inline-flex items-center gap-2 text-sm text-gray-500 transition-colors"
           >
             <ArrowLeft className="size-4" />
             Back to Magazine
@@ -65,7 +65,7 @@ export default async function MagazineReaderPage({ params }: MagazineReaderProps
 
         <SectionTitle title={magazine.title} as="h1" />
 
-        <div className="flex justify-center">
+        <div className="w-full">
           <MagazineReaderClient magazine={magazine} />
         </div>
       </Container>

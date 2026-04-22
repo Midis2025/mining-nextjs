@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import Input from "@/components/ui/Input";
 import Textarea from "@/components/ui/Textarea";
 import Button from "@/components/ui/Button";
+import { submitContact } from "@/app/actions/forms";
+import { toast } from "sonner";
 
 interface FormData {
   fullName: string;
@@ -23,10 +25,22 @@ export default function ContactForm() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // TODO: Integrate with API layer at /services/api/
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const formDataToSubmit = new FormData();
+    formDataToSubmit.append("name", formData.fullName);
+    formDataToSubmit.append("email", formData.email);
+    formDataToSubmit.append("message", formData.message);
+    // Setting a default subject since we don't have it in the UI
+    formDataToSubmit.append("subject", "Contact Form Inquiry");
 
-    setFormData({ fullName: "", email: "", message: "" });
+    const result = await submitContact(formDataToSubmit);
+    
+    if (result.success) {
+      toast.success(result.message);
+      setFormData({ fullName: "", email: "", message: "" });
+    } else {
+      toast.error(result.message);
+    }
+    
     setIsSubmitting(false);
   };
 
@@ -37,9 +51,7 @@ export default function ContactForm() {
         id="fullName"
         name="fullName"
         value={formData.fullName}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, fullName: e.target.value }))
-        }
+        onChange={(e) => setFormData((prev) => ({ ...prev, fullName: e.target.value }))}
         placeholder="Full Name"
         required
         variant="underline"
@@ -52,9 +64,7 @@ export default function ContactForm() {
         id="email"
         name="email"
         value={formData.email}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, email: e.target.value }))
-        }
+        onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
         placeholder="E-mail"
         required
         variant="underline"
@@ -66,9 +76,7 @@ export default function ContactForm() {
         id="message"
         name="message"
         value={formData.message}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, message: e.target.value }))
-        }
+        onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
         placeholder="Message"
         rows={1}
         required

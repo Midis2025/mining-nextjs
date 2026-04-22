@@ -58,19 +58,19 @@ export default function TodaysHotSpot() {
               {article.hasVideo && (
                 <button
                   type="button"
-                  className="absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white transition-all hover:bg-white/90"
+                  className="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white transition-all hover:bg-white/90"
                   aria-label={`Play ${article.title}`}
                 >
-                  <Play className="ml-0.5 size-4 text-coral" fill="currentColor" />
+                  <Play className="text-coral ml-0.5 size-4" fill="currentColor" />
                 </button>
               )}
             </div>
 
-            <span className="text-gray-500 text-xs font-semibold uppercase tracking-wide">
+            <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
               {article.category}
             </span>
 
-            <h3 className="mt-2 text-lg font-bold capitalize leading-tight text-navy transition-colors hover:text-coral">
+            <h3 className="text-navy hover:text-coral mt-2 text-lg leading-tight font-bold capitalize transition-colors">
               {article.title}
             </h3>
 

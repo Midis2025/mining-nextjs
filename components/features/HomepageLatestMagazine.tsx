@@ -36,12 +36,12 @@ export default async function HomepageLatestMagazine() {
                   <BookOpen className="size-16 text-gray-300" />
                 </div>
               )}
-              <div className="absolute inset-0 bg-linear-to-t from-navy/70 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <span className="inline-block rounded bg-coral px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
+              <div className="from-navy/70 absolute inset-0 bg-linear-to-t to-transparent" />
+              <div className="absolute right-4 bottom-4 left-4">
+                <span className="bg-coral inline-block rounded px-2 py-0.5 text-xs font-bold tracking-wider text-white uppercase">
                   Latest Edition
                 </span>
-                <h3 className="mt-2 text-lg font-extrabold leading-tight text-white">
+                <h3 className="mt-2 text-lg leading-tight font-extrabold text-white">
                   {latest.title}
                 </h3>
                 {latest.publishDate && (
@@ -77,11 +77,11 @@ export default async function HomepageLatestMagazine() {
                     </div>
                   )}
                 </div>
-                <div className="flex-1 min-w-0">
-                  <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                <div className="min-w-0 flex-1">
+                  <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
                     Magazine
                   </span>
-                  <h4 className="mt-1 line-clamp-2 text-sm font-bold leading-snug text-navy transition-colors group-hover:text-coral">
+                  <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-sm leading-snug font-bold transition-colors">
                     {mag.title}
                   </h4>
                   {mag.publishDate && (
@@ -96,7 +96,7 @@ export default async function HomepageLatestMagazine() {
 
             <Link
               href="/magazine"
-              className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-coral hover:underline"
+              className="text-coral mt-2 inline-flex items-center gap-1.5 text-sm font-bold hover:underline"
             >
               View all editions <ArrowRight className="size-4" />
             </Link>

@@ -4,12 +4,25 @@ interface SectionTitleProps {
   as?: "h1" | "h2" | "h3";
 }
 
+function GoldenTitle({ text }: { text: string }) {
+  if (text.length < 2) return <>{text}</>;
+  return (
+    <>
+      {text[0]}
+      <span className="text-brand-gold">{text[1]}</span>
+      {text.slice(2)}
+    </>
+  );
+}
+
 export default function SectionTitle({ title, className = "", as: Tag = "h2" }: SectionTitleProps) {
   return (
     <div className={["mb-6", className].filter(Boolean).join(" ")}>
-      <Tag className="text-2xl font-bold text-navy">{title}</Tag>
-      <div className="relative border-t border-b border-gray-200 h-1 mt-4">
-        <div className="absolute left-0 -top-px w-10 h-1 bg-coral" />
+      <Tag className="text-navy text-2xl font-bold">
+        <GoldenTitle text={title} />
+      </Tag>
+      <div className="relative mt-4 h-1 border-t border-b border-gray-200">
+        <div className="bg-coral absolute -top-px left-0 h-1 w-10" />
       </div>
     </div>
   );

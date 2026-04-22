@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Calendar, BookOpen, ExternalLink } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
+import PageHero from "@/components/ui/PageHero";
 import MagazineCarousel from "@/components/features/MagazineCarousel";
 import { getMagazines } from "@/services/api/magazines";
 import type { Magazine } from "@/services/api/magazines";
@@ -36,11 +37,11 @@ function LatestEdition({ magazine }: { magazine: Magazine }) {
       </div>
 
       <div className="flex flex-col justify-center p-8">
-        <span className="inline-block rounded bg-coral px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-white self-start">
+        <span className="bg-coral inline-block self-start rounded px-3 py-1 text-xs font-extrabold tracking-widest text-white uppercase">
           Latest Edition
         </span>
 
-        <h2 className="mt-4 text-3xl font-extrabold leading-tight text-navy lg:text-4xl">
+        <h2 className="text-navy mt-4 text-3xl leading-tight font-extrabold lg:text-4xl">
           {magazine.title}
         </h2>
 
@@ -52,21 +53,19 @@ function LatestEdition({ magazine }: { magazine: Magazine }) {
         )}
 
         {magazine.description && (
-          <p className="mt-4 text-base leading-relaxed text-gray-600 line-clamp-4">
+          <p className="mt-4 line-clamp-4 text-base leading-relaxed text-gray-600">
             {magazine.description}
           </p>
         )}
 
         {magazine.features && (
-          <p className="mt-3 text-sm italic text-gray-400 line-clamp-2">
-            {magazine.features}
-          </p>
+          <p className="mt-3 line-clamp-2 text-sm text-gray-400 italic">{magazine.features}</p>
         )}
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href={`/magazine/${magazine.documentId}`}
-            className="inline-flex items-center gap-2 bg-navy px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-coral"
+            className="bg-navy hover:bg-coral inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider text-white uppercase transition-colors"
           >
             {ctaLabel}
             <ExternalLink className="size-4" />
@@ -75,7 +74,7 @@ function LatestEdition({ magazine }: { magazine: Magazine }) {
             <a
               href={magazine.pdfUrl}
               download
-              className="inline-flex items-center gap-2 border border-navy px-6 py-3 text-sm font-bold uppercase tracking-wider text-navy transition-colors hover:border-coral hover:text-coral"
+              className="border-navy text-navy hover:border-coral hover:text-coral inline-flex items-center gap-2 border px-6 py-3 text-sm font-bold tracking-wider uppercase transition-colors"
             >
               Download PDF
               <ExternalLink className="size-4" />
@@ -93,23 +92,13 @@ export default async function MagazinePage() {
   const [latest, ...rest] = magazines;
 
   return (
-    <main className="min-h-screen bg-background">
-
+    <main className="bg-background min-h-screen">
       {/* ── Hero header ── */}
-      <section className="bg-navy py-16">
-        <Container>
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-sand">
-            Mining Discovery
-          </p>
-          <h1 className="mt-3 text-4xl font-extrabold text-white md:text-5xl">
-            Magazine
-          </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70">
-            In-depth analysis, exclusive interviews, and expert insight on the global mining
-            industry — available in print and digital editions.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Mining Discovery"
+        title="Magazine"
+        description="In-depth analysis, exclusive interviews, and expert insight on the global mining industry — available in print and digital editions."
+      />
 
       <section className="py-12">
         <Container>
@@ -135,7 +124,6 @@ export default async function MagazinePage() {
           )}
         </Container>
       </section>
-
     </main>
   );
 }

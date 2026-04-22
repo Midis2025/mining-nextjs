@@ -8,6 +8,7 @@ import NewsletterSubscribe from "@/components/NewsletterSubscribe";
 import NewsTicker from "@/components/features/NewsTicker";
 import TrustedBrands from "@/components/features/TrustedBrands";
 import { getNewsArticles } from "@/services/api/news";
+import { Toaster } from "sonner";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -25,15 +26,13 @@ export const metadata: Metadata = {
   applicationName: "Mining Discovery",
   openGraph: {
     title: "Mining Discovery",
-    description:
-      "A modern editorial homepage covering business, politics, tech, and world news.",
+    description: "A modern editorial homepage covering business, politics, tech, and world news.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Mining Discovery",
-    description:
-      "A modern editorial homepage covering business, politics, tech, and world news.",
+    description: "A modern editorial homepage covering business, politics, tech, and world news.",
   },
 };
 
@@ -43,9 +42,13 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`} data-scroll-behavior="smooth">
-      <body className="bg-background font-sans text-foreground">
-        <div className="flex min-h-screen flex-col">
+    <html
+      lang="en"
+      className={`${manrope.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+    >
+      <body className="bg-background text-foreground font-sans">
+        <div className="flex min-h-screen w-full flex-col overflow-x-clip">
           <Header />
           <Ticker />
           <NewsTicker articles={await getNewsArticles(10)} />
@@ -54,6 +57,7 @@ export default async function RootLayout({
           <NewsletterSubscribe />
           <Footer />
         </div>
+        <Toaster position="bottom-right" richColors closeButton />
       </body>
     </html>
   );

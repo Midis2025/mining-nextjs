@@ -41,7 +41,7 @@ export default function VerticalTicker({ items }: VerticalTickerProps) {
           transition: "transform 350ms cubic-bezier(0.4,0,0.2,1), opacity 350ms ease",
         }}
       >
-        <span className="whitespace-nowrap text-xs font-medium text-white hover:text-coral transition-colors">
+        <span className="hover:text-coral text-xs font-medium whitespace-nowrap text-white transition-colors">
           {items[current].title}
         </span>
       </Link>

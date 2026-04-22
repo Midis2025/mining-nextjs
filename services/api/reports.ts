@@ -13,11 +13,7 @@ export interface Report {
 
 function toReport(item: StrapiReport): Report {
   const img = item.reports_image;
-  const best =
-    img?.formats?.medium?.url ||
-    img?.formats?.small?.url ||
-    img?.url ||
-    null;
+  const best = img?.formats?.medium?.url || img?.formats?.small?.url || img?.url || null;
 
   return {
     id: item.id,
@@ -42,17 +38,14 @@ function toReport(item: StrapiReport): Report {
 
 export async function getReports(limit = 6): Promise<Report[]> {
   try {
-    const data = await strapiGet<StrapiCollectionResponse<StrapiReport>>(
-      "/reports",
-      {
-        params: {
-          "populate[reports_image][fields][0]": "url",
-          "populate[reports_image][fields][1]": "formats",
-          "pagination[limit]": limit,
-          "sort[0]": "publishedAt:desc",
-        },
-      }
-    );
+    const data = await strapiGet<StrapiCollectionResponse<StrapiReport>>("/reports", {
+      params: {
+        "populate[reports_image][fields][0]": "url",
+        "populate[reports_image][fields][1]": "formats",
+        "pagination[limit]": limit,
+        "sort[0]": "publishedAt:desc",
+      },
+    });
     return (data.data ?? []).map(toReport);
   } catch {
     return [];

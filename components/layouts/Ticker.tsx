@@ -8,7 +8,7 @@ export default async function Ticker() {
   const precious = metals.filter((m) => m.group === "precious");
 
   return (
-    <section className="w-full overflow-x-auto border-b border-gray-200 bg-gray-50 scrollbar-hide">
+    <section className="scrollbar-hide w-full overflow-x-auto border-b border-gray-200 bg-gray-50">
       <Container>
         <div className="flex min-w-max items-center gap-8 py-3">
           {precious.map((metal) => (
@@ -20,7 +20,13 @@ export default async function Ticker() {
   );
 }
 
-function ElementBadge({ element, atomicNumber, bgColor, textColor, dimmed }: {
+function ElementBadge({
+  element,
+  atomicNumber,
+  bgColor,
+  textColor,
+  dimmed,
+}: {
   element: string;
   atomicNumber: number;
   bgColor: string;
@@ -29,8 +35,8 @@ function ElementBadge({ element, atomicNumber, bgColor, textColor, dimmed }: {
 }) {
   return (
     <svg
-      width="36"
-      height="36"
+      width="55"
+      height="55"
       viewBox="0 0 36 36"
       fill="none"
       aria-hidden="true"
@@ -39,30 +45,34 @@ function ElementBadge({ element, atomicNumber, bgColor, textColor, dimmed }: {
     >
       <rect width="36" height="36" rx="5" fill={bgColor} />
       <text
-        x="18" y="12"
+        x="18"
+        y="12"
         textAnchor="middle"
         fill={textColor}
         fontSize="6.5"
         fontFamily="system-ui,sans-serif"
         opacity="0.75"
-      >{atomicNumber}</text>
+      >
+        {atomicNumber}
+      </text>
       <text
-        x="18" y="25"
+        x="18"
+        y="25"
         textAnchor="middle"
         fill={textColor}
         fontSize="13"
         fontWeight="bold"
         fontFamily="system-ui,sans-serif"
-      >{element}</text>
+      >
+        {element}
+      </text>
     </svg>
   );
 }
 
 function DirectionIcon({ direction }: { direction: MetalPrice["direction"] }) {
-  if (direction === "up")
-    return <TrendingUp className="size-3 text-emerald-500" />;
-  if (direction === "down")
-    return <TrendingDown className="size-3 text-red-500" />;
+  if (direction === "up") return <TrendingUp className="size-3 text-emerald-500" />;
+  if (direction === "down") return <TrendingDown className="size-3 text-red-500" />;
   return <Minus className="size-3 text-gray-400" />;
 }
 
@@ -71,11 +81,11 @@ function MetalItem({ metal }: { metal: MetalPrice }) {
     metal.direction === "up"
       ? "text-emerald-600"
       : metal.direction === "down"
-      ? "text-red-500"
-      : "text-gray-400";
+        ? "text-red-500"
+        : "text-gray-400";
 
   return (
-    <div className={`flex shrink-0 items-center gap-2 ${!metal.live ? "opacity-60" : ""}`}>
+    <div className={`flex shrink-0 gap-2 ${!metal.live ? "opacity-60" : ""}`}>
       <ElementBadge
         element={metal.element}
         atomicNumber={metal.atomicNumber}
@@ -84,7 +94,7 @@ function MetalItem({ metal }: { metal: MetalPrice }) {
         dimmed={!metal.live}
       />
       <div className="flex flex-col gap-0.5">
-        <span className="text-xs font-bold leading-tight text-navy">{metal.name}</span>
+        <span className="text-navy text-xs leading-tight font-bold">{metal.name}</span>
         <span className={`text-xs font-semibold ${metal.live ? "text-gray-800" : "text-gray-400"}`}>
           {metal.price}
         </span>
@@ -92,9 +102,7 @@ function MetalItem({ metal }: { metal: MetalPrice }) {
           <div className="flex items-center gap-0.5">
             <DirectionIcon direction={metal.direction} />
             {metal.changePercent && (
-              <span className={`text-[10px] font-bold ${changeColor}`}>
-                {metal.changePercent}
-              </span>
+              <span className={`text-[10px] font-bold ${changeColor}`}>{metal.changePercent}</span>
             )}
           </div>
         )}

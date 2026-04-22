@@ -5,10 +5,7 @@ interface FetchOptions {
   next?: NextFetchRequestConfig;
 }
 
-export async function strapiGet<T>(
-  path: string,
-  options: FetchOptions = {}
-): Promise<T> {
+export async function strapiGet<T>(path: string, options: FetchOptions = {}): Promise<T> {
   const url = new URL(`${STRAPI_URL}/api${path}`);
 
   if (options.params) {
@@ -29,6 +26,29 @@ export async function strapiGet<T>(
   return res.json() as Promise<T>;
 }
 
+export async function strapiPost<T>(path: string, body: Record<string, any>, options: FetchOptions = {}): Promise<T> {
+  const url = new URL(`${STRAPI_URL}/api${path}`);
+
+  if (options.params) {
+    Object.entries(options.params).forEach(([key, value]) => {
+      url.searchParams.set(key, String(value));
+    });
+  }
+
+  const res = await fetch(url.toString(), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    // next configs not usually applied to POST but allowing it just in case
+    ...(options.next && { next: options.next }),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Strapi API error: ${res.status} on POST ${path}`);
+  }
+
+  return res.json() as Promise<T>;
+}
 export function getStrapiImageUrl(url: string | null | undefined): string {
   if (!url) return "";
   if (url.startsWith("http")) return url;

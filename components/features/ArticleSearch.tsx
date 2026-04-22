@@ -19,6 +19,7 @@ export default function ArticleSearch() {
 
   useEffect(() => {
     if (debouncedQuery.length < 2) {
+      // Reset is handled by the derived open flag — no setState needed here
       setResults([]);
       setOpen(false);
       return;
@@ -27,18 +28,22 @@ export default function ArticleSearch() {
     let cancelled = false;
     setLoading(true);
 
-    fetch(`/api/search?q=${encodeURIComponent(debouncedQuery)}`)
-      .then((r) => r.json())
-      .then(({ results: data }: { results: SearchResult[] }) => {
+    async function search() {
+      try {
+        const r = await fetch(`/api/search?q=${encodeURIComponent(debouncedQuery)}`);
+        const { results: data }: { results: SearchResult[] } = await r.json();
         if (!cancelled) {
           setResults(data);
           setOpen(true);
-          setLoading(false);
         }
-      })
-      .catch(() => {
+      } catch {
+        // swallow network errors silently
+      } finally {
         if (!cancelled) setLoading(false);
-      });
+      }
+    }
+
+    void search();
 
     return () => {
       cancelled = true;
@@ -80,7 +85,7 @@ export default function ArticleSearch() {
   }
 
   return (
-    <div ref={containerRef} className="relative hidden sm:block">
+    <div ref={containerRef} className="relative">
       <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-gray-100 px-4 py-2">
         {loading ? (
           <Loader2 className="size-4 shrink-0 animate-spin text-gray-400" />
@@ -110,7 +115,7 @@ export default function ArticleSearch() {
       </div>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-80 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
+        <div className="absolute top-full left-0 z-50 mt-2 w-80 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
           {results.length === 0 ? (
             <p className="px-4 py-5 text-center text-sm text-gray-400">
               No articles found for &ldquo;{query}&rdquo;
@@ -136,15 +141,13 @@ export default function ArticleSearch() {
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold uppercase tracking-wider text-coral">
+                      <p className="text-coral text-xs font-bold tracking-wider uppercase">
                         {article.category}
                       </p>
-                      <p className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-navy">
+                      <p className="text-navy mt-0.5 line-clamp-2 text-sm leading-snug font-semibold">
                         {article.title}
                       </p>
-                      {article.date && (
-                        <p className="mt-1 text-xs text-gray-400">{article.date}</p>
-                      )}
+                      {article.date && <p className="mt-1 text-xs text-gray-400">{article.date}</p>}
                     </div>
                   </button>
                 </li>

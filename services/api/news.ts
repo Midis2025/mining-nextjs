@@ -4,7 +4,6 @@ import type {
   StrapiNewsSection,
   StrapiNewsCategory,
 } from "@/types/strapi";
-import { slugify } from "@/lib/slugify";
 
 export interface NewsCategory {
   id: number;
@@ -43,24 +42,19 @@ function formatDate(dateStr: string | null): string {
 function resolveImage(section: StrapiNewsSection): string {
   if (!section.image) return "https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?w=800";
   const { formats, url } = section.image;
-  const best =
-    formats?.large?.url ||
-    formats?.medium?.url ||
-    formats?.small?.url ||
-    url;
+  const best = formats?.large?.url || formats?.medium?.url || formats?.small?.url || url;
   return getStrapiImageUrl(best);
 }
 
 function toNewsArticle(item: StrapiNewsSection): NewsArticle {
-  const category =
-    item.news_categories?.[0]?.category ?? "Mining";
+  const category = item.news_categories?.[0]?.category ?? "Mining";
   return {
     id: item.id,
     documentId: item.documentId,
     slug: item.documentId,
     title: item.title,
     excerpt: item.short_description ?? "",
-    author: item.author ?? "Mining Discovery",
+    author: (item.author ?? "Mining Discovery").replace(/^by\s*:?\s*/i, "").trim(),
     date: formatDate(item.publish_on ?? item.publishedAt),
     readTime: "5 Mins",
     image: resolveImage(item),
@@ -68,47 +62,109 @@ function toNewsArticle(item: StrapiNewsSection): NewsArticle {
   };
 }
 
+function prioritizeTodayArticles(articles: NewsArticle[]): NewsArticle[] {
+  const todayStr = new Date().toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+
+  return [...articles].sort((a, b) => {
+    const isAToday = a.date === todayStr;
+    const isBToday = b.date === todayStr;
+
+    if (isAToday && !isBToday) return -1;
+    if (!isAToday && isBToday) return 1;
+
+    const timeA = new Date(a.date).getTime();
+    const timeB = new Date(b.date).getTime();
+    const todayTime = new Date(todayStr).getTime();
+
+    const isAFuture = timeA > todayTime;
+    const isBFuture = timeB > todayTime;
+
+    if (isAFuture && isBFuture) {
+      return timeA - timeB;
+    } else if (isAFuture && !isBFuture) {
+      return -1;
+    } else if (!isAFuture && isBFuture) {
+      return 1;
+    } else {
+      return timeB - timeA;
+    }
+  });
+}
+
+export interface PaginatedArticles {
+  articles: NewsArticle[];
+  total: number;
+  pageCount: number;
+}
+
+export async function getNewsArticlesPaginated(
+  page = 1,
+  pageSize = 10,
+  categorySlug?: string
+): Promise<PaginatedArticles> {
+  try {
+    const params: Record<string, string | number | boolean> = {
+      "populate[image][fields][0]": "url",
+      "populate[image][fields][1]": "formats",
+      "populate[news_categories][fields][0]": "category",
+      "populate[news_categories][fields][1]": "slug",
+      "pagination[page]": page,
+      "pagination[pageSize]": pageSize,
+      "sort[0]": "publish_on:desc",
+    };
+    if (categorySlug) {
+      params["filters[news_categories][slug][$eq]"] = categorySlug;
+    }
+    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
+      params,
+      next: { revalidate: 60 },
+    });
+    return {
+      articles: prioritizeTodayArticles((data.data ?? []).map(toNewsArticle)),
+      total: data.meta?.pagination?.total ?? 0,
+      pageCount: data.meta?.pagination?.pageCount ?? 1,
+    };
+  } catch {
+    return { articles: [], total: 0, pageCount: 0 };
+  }
+}
+
 export async function getNewsArticles(limit = 10): Promise<NewsArticle[]> {
   try {
-    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>(
-      "/news-sections",
-      {
-        params: {
-          "populate[image][fields][0]": "url",
-          "populate[image][fields][1]": "formats",
-          "populate[news_categories][fields][0]": "category",
-          "populate[news_categories][fields][1]": "slug",
-          "pagination[limit]": limit,
-          "sort[0]": "publish_on:desc",
-        },
-      }
-    );
-    return (data.data ?? []).map(toNewsArticle);
+    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
+      params: {
+        "populate[image][fields][0]": "url",
+        "populate[image][fields][1]": "formats",
+        "populate[news_categories][fields][0]": "category",
+        "populate[news_categories][fields][1]": "slug",
+        "pagination[limit]": limit,
+        "sort[0]": "publish_on:desc",
+      },
+    });
+    return prioritizeTodayArticles((data.data ?? []).map(toNewsArticle));
   } catch {
     return [];
   }
 }
 
-export async function getNewsByCategory(
-  categorySlug: string,
-  limit = 5
-): Promise<NewsArticle[]> {
+export async function getNewsByCategory(categorySlug: string, limit = 5): Promise<NewsArticle[]> {
   try {
-    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>(
-      "/news-sections",
-      {
-        params: {
-          "populate[image][fields][0]": "url",
-          "populate[image][fields][1]": "formats",
-          "populate[news_categories][fields][0]": "category",
-          "populate[news_categories][fields][1]": "slug",
-          "filters[news_categories][slug][$eq]": categorySlug,
-          "pagination[limit]": limit,
-          "sort[0]": "publish_on:desc",
-        },
-      }
-    );
-    return (data.data ?? []).map(toNewsArticle);
+    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
+      params: {
+        "populate[image][fields][0]": "url",
+        "populate[image][fields][1]": "formats",
+        "populate[news_categories][fields][0]": "category",
+        "populate[news_categories][fields][1]": "slug",
+        "filters[news_categories][slug][$eq]": categorySlug,
+        "pagination[limit]": limit,
+        "sort[0]": "publish_on:desc",
+      },
+    });
+    return prioritizeTodayArticles((data.data ?? []).map(toNewsArticle));
   } catch {
     return [];
   }
@@ -116,17 +172,14 @@ export async function getNewsByCategory(
 
 export async function getNewsCategories(): Promise<NewsCategory[]> {
   try {
-    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsCategory>>(
-      "/news-categories",
-      {
-        params: {
-          "fields[0]": "category",
-          "fields[1]": "slug",
-          "pagination[limit]": 20,
-          "sort[0]": "category:asc",
-        },
-      }
-    );
+    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsCategory>>("/news-categories", {
+      params: {
+        "fields[0]": "category",
+        "fields[1]": "slug",
+        "pagination[limit]": 20,
+        "sort[0]": "category:asc",
+      },
+    });
     return (data.data ?? []).map((item) => ({
       id: item.id,
       documentId: item.documentId,
@@ -142,17 +195,14 @@ export async function getArticleByDocumentId(
   documentId: string
 ): Promise<(NewsArticle & { body: string | null }) | null> {
   try {
-    const data = await strapiGet<{ data: StrapiNewsSection }>(
-      `/news-sections/${documentId}`,
-      {
-        params: {
-          "populate[image][fields][0]": "url",
-          "populate[image][fields][1]": "formats",
-          "populate[news_categories][fields][0]": "category",
-          "populate[news_categories][fields][1]": "slug",
-        },
-      }
-    );
+    const data = await strapiGet<{ data: StrapiNewsSection }>(`/news-sections/${documentId}`, {
+      params: {
+        "populate[image][fields][0]": "url",
+        "populate[image][fields][1]": "formats",
+        "populate[news_categories][fields][0]": "category",
+        "populate[news_categories][fields][1]": "slug",
+      },
+    });
     if (!data.data) return null;
     return { ...toNewsArticle(data.data), body: data.data.description ?? null };
   } catch {
@@ -160,9 +210,7 @@ export async function getArticleByDocumentId(
   }
 }
 
-export async function getAllCategoryData(
-  articlesPerCategory = 5
-): Promise<CategoryWithArticles[]> {
+export async function getAllCategoryData(articlesPerCategory = 5): Promise<CategoryWithArticles[]> {
   const categories = await getNewsCategories();
   if (categories.length === 0) return [];
 

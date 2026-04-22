@@ -1,18 +1,26 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useCallback } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
-import { ChevronLeft, ChevronRight, Loader2, BookOpen, Download } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  BookOpen,
+  Download,
+} from "lucide-react";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
+
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const HTMLFlipBook = require("react-pageflip").default;
-import type { Magazine } from "@/services/api/magazines";
 
 pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
 interface MagazineFlipBookProps {
-  magazine: Magazine;
+  pdfUrl?: string | null;
+  fallbackLink?: string | null;
+  fallbackText?: string | null;
 }
 
 interface PageDimensions {
@@ -20,6 +28,9 @@ interface PageDimensions {
   h: number;
 }
 
+/* ------------------------------------------------------------------
+   Single PDF page — ref forwarded as required by react-pageflip
+------------------------------------------------------------------ */
 const PdfFlipPage = React.forwardRef<
   HTMLDivElement,
   { pageNumber: number; dims: PageDimensions }
@@ -31,51 +42,88 @@ const PdfFlipPage = React.forwardRef<
   >
     <Page
       pageNumber={pageNumber}
-      height={dims.h}
-      renderTextLayer
+      width={dims.w}
+      renderTextLayer={false}
       renderAnnotationLayer={false}
+      loading={
+        <div className="h-full w-full animate-pulse bg-gray-100" />
+      }
     />
   </div>
 ));
 PdfFlipPage.displayName = "PdfFlipPage";
 
-export default function MagazineFlipBook({ magazine }: MagazineFlipBookProps) {
+/* ------------------------------------------------------------------
+   Page-label helper.
+
+   react-pageflip fires onFlip with e.data = the RAW 0-based index
+   of the left page in the current spread (landscape mode).
+
+   With showCover=true:
+     e.data = 0           → front cover  (PDF page 1, shown alone)
+     e.data = 1           → PDF pages 2–3
+     e.data = 3           → PDF pages 4–5
+     e.data = numPages-1  → back cover   (PDF page N, shown alone)
+------------------------------------------------------------------ */
+function spreadLabel(rawIdx: number, numPages: number): string {
+  if (rawIdx === 0) return `Cover · Page 1 of ${numPages}`;
+  const left = rawIdx + 1; // rawIdx is 0-based → PDF page = rawIdx+1
+  const right = rawIdx + 2;
+  if (right > numPages) return `Page ${left} of ${numPages}`;
+  return `Pages ${left}–${right} of ${numPages}`;
+}
+
+/* ------------------------------------------------------------------
+   Main component
+------------------------------------------------------------------ */
+export default function MagazineFlipBook({
+  pdfUrl,
+  fallbackLink,
+  fallbackText,
+}: MagazineFlipBookProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const bookRef = useRef<any>(null);
   const [numPages, setNumPages] = useState(0);
-  const [currentPage, setCurrentPage] = useState(0);
+  // rawIdx mirrors e.data from onFlip (raw left-page index, not spread number)
+  const [rawIdx, setRawIdx] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [dims, setDims] = useState<PageDimensions>({ w: 480, h: 640 });
+  const [dims, setDims] = useState<PageDimensions>({ w: 420, h: 594 });
 
-  const goNext = () => bookRef.current?.pageFlip()?.flipNext();
-  const goPrev = () => bookRef.current?.pageFlip()?.flipPrev();
+  const goNext = useCallback(() => bookRef.current?.pageFlip()?.flipNext(), []);
+  const goPrev = useCallback(() => bookRef.current?.pageFlip()?.flipPrev(), []);
 
-  if (!magazine.pdfUrl) {
+  // isLast: when rawIdx reaches the second-to-last or last page index
+  const isFirst = rawIdx === 0;
+  const isLast = numPages > 0 && rawIdx >= numPages - 2;
+
+  /* ---- Empty state -------------------------------------------- */
+  if (!pdfUrl) {
     return (
       <div className="flex flex-col items-center gap-4 py-16 text-center">
         <BookOpen className="size-14 text-gray-300" />
         <p className="text-sm text-gray-400">No PDF available for this edition.</p>
-        {magazine.buttonLink && (
+        {fallbackLink && (
           <a
-            href={magazine.buttonLink}
+            href={fallbackLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-semibold text-coral hover:underline"
+            className="text-coral text-sm font-semibold hover:underline"
           >
-            {magazine.buttonText || "Read Online"}
+            {fallbackText ?? "Read Online"}
           </a>
         )}
       </div>
     );
   }
 
+  /* ---- Main render -------------------------------------------- */
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex w-full flex-col items-center gap-6">
       {loading && !error && (
         <div className="flex items-center gap-2 text-gray-400">
           <Loader2 className="size-5 animate-spin" />
-          <span className="text-sm">Loading magazine PDF…</span>
+          <span className="text-sm">Loading PDF…</span>
         </div>
       )}
 
@@ -84,32 +132,32 @@ export default function MagazineFlipBook({ magazine }: MagazineFlipBookProps) {
           <BookOpen className="size-12 text-gray-300" />
           <p className="text-sm text-gray-500">Unable to load the PDF.</p>
           <a
-            href={magazine.pdfUrl}
+            href={pdfUrl}
             download
-            className="inline-flex items-center gap-2 border border-navy px-4 py-2 text-xs font-bold uppercase tracking-wider text-navy transition-colors hover:border-coral hover:text-coral"
+            className="border-navy text-navy hover:border-coral hover:text-coral inline-flex items-center gap-2 border px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors"
           >
-            Download PDF instead
-            <Download className="size-3" />
+            Download PDF instead <Download className="size-3" />
           </a>
         </div>
       )}
 
       <Document
-        file={magazine.pdfUrl}
+        file={pdfUrl}
         onLoadSuccess={async (pdf) => {
           setNumPages(pdf.numPages);
           try {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const firstPage = await (pdf as any).getPage(1);
             const vp = firstPage.getViewport({ scale: 1 });
-            const ratio = vp.height / vp.width;
+            const ratio = vp.height / vp.width; // e.g. 1.414 for A4
+
             if (typeof window !== "undefined") {
-              // Reserve space: header ~80px + title ~100px + controls ~80px + padding ~60px
-              const maxH = Math.floor(window.innerHeight - 320);
-              const maxW = Math.floor(window.innerWidth * 0.45);
-              // Fit within both width and height constraints
-              const byHeight = Math.floor(maxH / ratio);
-              const w = Math.min(maxW, byHeight);
+              // Reserve header + breadcrumb + controls + padding ≈ 320px
+              const maxH = Math.max(300, Math.floor(window.innerHeight - 320));
+              // Each page is half the spread; allow 90% of viewport for the full spread
+              const maxPageW = Math.floor((window.innerWidth * 0.90) / 2);
+              const wByHeight = Math.floor(maxH / ratio);
+              const w = Math.min(maxPageW, wByHeight);
               setDims({ w, h: Math.floor(w * ratio) });
             }
           } catch {
@@ -117,72 +165,84 @@ export default function MagazineFlipBook({ magazine }: MagazineFlipBookProps) {
           }
           setLoading(false);
         }}
-        onLoadError={() => { setLoading(false); setError(true); }}
+        onLoadError={() => {
+          setLoading(false);
+          setError(true);
+        }}
         loading={null}
       >
         {!loading && !error && numPages > 0 && (
-          <div style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.35))" }}>
-            <HTMLFlipBook
-              ref={bookRef}
-              width={dims.w}
-              height={dims.h}
-              size="fixed"
-              showCover
-              mobileScrollSupport={false}
-              drawShadow
-              flippingTime={650}
-              startZIndex={0}
-              onFlip={(e: { data: number }) => setCurrentPage(e.data)}
-            >
-              {Array.from({ length: numPages }, (_, i) => (
-                <PdfFlipPage key={i} pageNumber={i + 1} dims={dims} />
-              ))}
-            </HTMLFlipBook>
-          </div>
+          <>
+            <div style={{ filter: "drop-shadow(0 24px 48px rgba(0,0,0,0.40))" }}>
+              <HTMLFlipBook
+                ref={bookRef}
+                width={dims.w}
+                height={dims.h}
+                size="fixed"
+                /* ── The two critical fixes ──────────────────────────────────
+                   1. usePortrait={false}  → forces two-page landscape spread.
+                      The library default is TRUE (portrait/single-page mode),
+                      which was the primary cause of the single-page display.
+                   2. showCover={true}     → page 1 and last page render alone
+                      as hard-cover pages; all internal pages show as spreads. */
+                usePortrait={false}
+                showCover={true}
+                drawShadow={true}
+                flippingTime={700}
+                mobileScrollSupport={false}
+                startZIndex={0}
+                onFlip={(e: { data: number }) => setRawIdx(e.data)}
+              >
+                {Array.from({ length: numPages }, (_, i) => (
+                  <PdfFlipPage key={i} pageNumber={i + 1} dims={dims} />
+                ))}
+              </HTMLFlipBook>
+            </div>
+
+            {/* Navigation */}
+            <div className="mt-4 flex flex-col items-center gap-3">
+              <div className="flex items-center gap-6">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  disabled={isFirst}
+                  className="hover:border-coral hover:bg-coral flex size-11 items-center justify-center rounded-full border-2 border-gray-200 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                  aria-label="Previous spread"
+                >
+                  <ChevronLeft className="size-5" />
+                </button>
+
+                <span className="min-w-[180px] text-center text-sm font-medium text-gray-500">
+                  {spreadLabel(rawIdx, numPages)}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={goNext}
+                  disabled={isLast}
+                  className="hover:border-coral hover:bg-coral flex size-11 items-center justify-center rounded-full border-2 border-gray-200 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                  aria-label="Next spread"
+                >
+                  <ChevronRight className="size-5" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <p className="text-xs text-gray-400">
+                  Click the page edge or use arrows to flip
+                </p>
+                <a
+                  href={pdfUrl}
+                  download
+                  className="text-navy hover:text-coral inline-flex items-center gap-1.5 text-xs font-semibold transition-colors"
+                >
+                  <Download className="size-3" /> Download
+                </a>
+              </div>
+            </div>
+          </>
         )}
       </Document>
-
-      {!loading && !error && numPages > 0 && (
-        <>
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={goPrev}
-              disabled={currentPage === 0}
-              className="flex size-11 items-center justify-center rounded-full border-2 border-gray-200 transition-colors hover:border-coral hover:bg-coral hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-              aria-label="Previous page"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
-
-            <span className="text-sm font-medium text-gray-500">
-              Page {currentPage + 1} of {numPages}
-            </span>
-
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={currentPage >= numPages - 1}
-              className="flex size-11 items-center justify-center rounded-full border-2 border-gray-200 transition-colors hover:border-coral hover:bg-coral hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-              aria-label="Next page"
-            >
-              <ChevronRight className="size-5" />
-            </button>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <p className="text-xs text-gray-400">Click the page edge or use arrows to flip</p>
-            <a
-              href={magazine.pdfUrl}
-              download
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-coral"
-            >
-              <Download className="size-3" />
-              Download
-            </a>
-          </div>
-        </>
-      )}
     </div>
   );
 }

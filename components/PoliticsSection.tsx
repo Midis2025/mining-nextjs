@@ -16,8 +16,7 @@ export default function PoliticsSection() {
     title: "Warns Financial Institutions To Be On Watch For Russian",
     author: "Admin",
     date: "27 August, 2024",
-    excerpt:
-      "Browned butter browa melly ness crispy edgend software centers puddles of chocolate.",
+    excerpt: "Browned butter browa melly ness crispy edgend software centers puddles of chocolate.",
   };
 
   const sideArticles: ArticleListItem[] = [
@@ -54,10 +53,10 @@ export default function PoliticsSection() {
             </div>
 
             <div className="flex flex-col justify-center">
-              <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 {featuredArticle.category}
               </span>
-              <h2 className="mt-3 text-2xl font-bold capitalize leading-tight text-navy transition-colors hover:text-coral">
+              <h2 className="text-navy hover:text-coral mt-3 text-2xl leading-tight font-bold capitalize transition-colors">
                 {featuredArticle.title}
               </h2>
               <ArticleMeta
@@ -72,7 +71,7 @@ export default function PoliticsSection() {
               <Button
                 variant="outline"
                 size="md"
-                className="mt-3 self-start gap-2 rounded-none border-gray-200 px-5 py-3 text-xs tracking-widest"
+                className="mt-3 gap-2 self-start rounded-none border-gray-200 px-5 py-3 text-xs tracking-widest"
               >
                 Read More
                 <ArrowRight className="size-3" />
@@ -88,11 +87,11 @@ export default function PoliticsSection() {
                 key={index}
                 className="group flex gap-4 border-b border-gray-200 py-6 first:pt-0 last:border-b-0 last:pb-0"
               >
-                <span className="shrink-0 text-3xl font-semibold leading-none text-gray-400">
+                <span className="shrink-0 text-3xl leading-none font-semibold text-gray-400">
                   {index + 1}.
                 </span>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-semibold capitalize leading-snug text-navy transition-colors group-hover:text-coral">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-navy group-hover:text-coral text-lg leading-snug font-semibold capitalize transition-colors">
                     {article.title}
                   </h3>
                   <ArticleMeta date={article.date} />

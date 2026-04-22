@@ -17,11 +17,7 @@ export function Marquee({
 }: MarqueeProps) {
   return (
     <div
-      className={cn(
-        "group flex overflow-hidden",
-        pauseOnHover && "pause-on-hover",
-        className
-      )}
+      className={cn("group flex overflow-hidden", pauseOnHover && "pause-on-hover", className)}
       style={{ "--gap": gap } as React.CSSProperties}
     >
       {/* Duplicate twice so the loop is seamless */}

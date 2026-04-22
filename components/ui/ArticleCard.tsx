@@ -20,7 +20,7 @@ export default function ArticleCard({
   author,
   date,
   size = "md",
-  className = ""
+  className = "",
 }: ArticleCardProps) {
   const imageHeights = {
     sm: "h-40",
@@ -50,11 +50,13 @@ export default function ArticleCard({
       </Link>
 
       <div className="pt-3">
-        <span className="text-gray-500 text-xs font-semibold uppercase tracking-wide">
+        <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
           {category}
         </span>
         <Link href={`/article/${slug}`}>
-          <h3 className={`text-navy ${titleSizes[size]} font-bold capitalize leading-tight mt-2 hover:text-coral cursor-pointer transition-colors`}>
+          <h3
+            className={`text-navy ${titleSizes[size]} hover:text-coral mt-2 cursor-pointer leading-tight font-bold capitalize transition-colors`}
+          >
             {title}
           </h3>
         </Link>
@@ -62,7 +64,7 @@ export default function ArticleCard({
           author={author}
           date={date}
           justify={author ? "between" : "start"}
-          className="text-gray-500 text-xs tracking-wide"
+          className="text-xs tracking-wide text-gray-500"
         />
       </div>
     </article>

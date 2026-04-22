@@ -1,8 +1,5 @@
 import { strapiGet, getStrapiImageUrl } from "./client";
-import type {
-  StrapiCollectionResponse,
-  StrapiPostNewsletter,
-} from "@/types/strapi";
+import type { StrapiCollectionResponse, StrapiPostNewsletter } from "@/types/strapi";
 
 export interface NewsletterPost {
   id: number;
@@ -73,5 +70,70 @@ export async function getPostNewsletters(
     return (data.data ?? []).map(toNewsletterPost);
   } catch {
     return [];
+  }
+}
+
+export interface PaginatedNewsletters {
+  newsletters: NewsletterPost[];
+  total: number;
+  pageCount: number;
+}
+
+export async function getPostNewslettersPaginated(
+  page = 1,
+  pageSize = 9,
+  categorySlug?: string
+): Promise<PaginatedNewsletters> {
+  try {
+    const params: Record<string, string | number | boolean> = {
+      "populate[coverImage][fields][0]": "url",
+      "populate[coverImage][fields][1]": "formats",
+      "populate[pdfFile][fields][0]": "url",
+      "populate[newsletter_category][fields][0]": "name",
+      "populate[newsletter_category][fields][1]": "slug",
+      "pagination[page]": page,
+      "pagination[pageSize]": pageSize,
+      "sort[0]": "publishedAt:desc",
+    };
+
+    if (categorySlug) {
+      params["filters[newsletter_category][slug][$eq]"] = categorySlug;
+    }
+
+    const data = await strapiGet<StrapiCollectionResponse<StrapiPostNewsletter>>(
+      "/post-newsletters",
+      { params }
+    );
+    return {
+      newsletters: (data.data ?? []).map(toNewsletterPost),
+      total: data.meta?.pagination?.total ?? 0,
+      pageCount: data.meta?.pagination?.pageCount ?? 1,
+    };
+  } catch {
+    return { newsletters: [], total: 0, pageCount: 0 };
+  }
+}
+
+export async function getNewsletterByDocumentId(
+  documentId: string
+): Promise<NewsletterPost | null> {
+  try {
+    const params: Record<string, string | number | boolean> = {
+      "filters[documentId][$eq]": documentId,
+      "populate[coverImage][fields][0]": "url",
+      "populate[coverImage][fields][1]": "formats",
+      "populate[pdfFile][fields][0]": "url",
+      "populate[newsletter_category][fields][0]": "name",
+      "populate[newsletter_category][fields][1]": "slug",
+    };
+
+    const data = await strapiGet<StrapiCollectionResponse<StrapiPostNewsletter>>(
+      `/post-newsletters`,
+      { params }
+    );
+    if (!data.data || data.data.length === 0) return null;
+    return toNewsletterPost(data.data[0]);
+  } catch {
+    return null;
   }
 }

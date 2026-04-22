@@ -12,7 +12,10 @@ interface MagazineCarouselProps {
 
 function CarouselCard({ magazine }: { magazine: Magazine }) {
   return (
-    <Link href={`/magazine/${magazine.documentId}`} className="group flex w-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+    <Link
+      href={`/magazine/${magazine.documentId}`}
+      className="group flex w-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+    >
       <div className="relative aspect-3/4 overflow-hidden bg-gray-100">
         {magazine.coverImage ? (
           <Image
@@ -29,11 +32,11 @@ function CarouselCard({ magazine }: { magazine: Magazine }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <p className="text-xs text-coral">{magazine.publishDate}</p>
-        <h3 className="mt-1 text-sm font-bold capitalize leading-snug text-navy transition-colors group-hover:text-coral line-clamp-2">
+        <p className="text-coral text-xs">{magazine.publishDate}</p>
+        <h3 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-sm leading-snug font-bold capitalize transition-colors">
           {magazine.title}
         </h3>
-        <p className="mt-auto pt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy transition-colors group-hover:text-coral">
+        <p className="text-navy group-hover:text-coral mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-semibold tracking-wider uppercase transition-colors">
           Read Now
           <ExternalLink className="size-3" />
         </p>
@@ -54,25 +57,25 @@ export default function MagazineCarousel({ magazines }: MagazineCarouselProps) {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
+      <div className="mb-4 flex items-center justify-between">
         <div className="flex gap-2">
           <button
             type="button"
             onClick={prev}
             disabled={index === 0}
-            className="group flex size-9 items-center justify-center rounded border-2 border-gray-200 transition-colors hover:border-coral hover:bg-coral disabled:opacity-30 disabled:cursor-not-allowed"
+            className="group hover:border-coral hover:bg-coral flex size-9 items-center justify-center rounded border-2 border-gray-200 transition-colors disabled:cursor-not-allowed disabled:opacity-30"
             aria-label="Previous"
           >
-            <ChevronLeft className="size-4 text-navy group-hover:text-white group-disabled:text-navy" />
+            <ChevronLeft className="text-navy group-disabled:text-navy size-4 group-hover:text-white" />
           </button>
           <button
             type="button"
             onClick={next}
             disabled={index >= maxIndex}
-            className="group flex size-9 items-center justify-center rounded border-2 border-gray-200 transition-colors hover:border-coral hover:bg-coral disabled:opacity-30 disabled:cursor-not-allowed"
+            className="group hover:border-coral hover:bg-coral flex size-9 items-center justify-center rounded border-2 border-gray-200 transition-colors disabled:cursor-not-allowed disabled:opacity-30"
             aria-label="Next"
           >
-            <ChevronRight className="size-4 text-navy group-hover:text-white group-disabled:text-navy" />
+            <ChevronRight className="text-navy group-disabled:text-navy size-4 group-hover:text-white" />
           </button>
         </div>
         <span className="text-xs text-gray-400">
@@ -93,7 +96,7 @@ export default function MagazineCarousel({ magazines }: MagazineCarouselProps) {
             type="button"
             onClick={() => setIndex(i)}
             className={`h-1.5 rounded-full transition-all ${
-              i === index ? "w-6 bg-coral" : "w-1.5 bg-gray-300 hover:bg-gray-400"
+              i === index ? "bg-coral w-6" : "w-1.5 bg-gray-300 hover:bg-gray-400"
             }`}
             aria-label={`Go to page ${i + 1}`}
           />

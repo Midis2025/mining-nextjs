@@ -24,9 +24,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       lg: "h-14 text-lg",
     };
 
-    const errorStyles = error
-      ? "border-red-500 focus:border-red-500 focus:ring-red-500/50"
-      : "";
+    const errorStyles = error ? "border-red-500 focus:border-red-500 focus:ring-red-500/50" : "";
 
     return (
       <div className="flex flex-col gap-1">

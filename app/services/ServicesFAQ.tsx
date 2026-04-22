@@ -20,8 +20,8 @@ export default function ServicesFAQ({ items }: { items: FAQItem[] }) {
             key={idx}
             className={`overflow-hidden rounded-xl border transition-all duration-300 ${
               isOpen
-                ? "border-brand-gold/40 bg-white shadow-lg shadow-brand-gold/5"
-                : "border-gray-200 bg-white hover:border-brand-sand/60"
+                ? "border-brand-gold/40 shadow-brand-gold/5 bg-white shadow-lg"
+                : "hover:border-brand-sand/60 border-gray-200 bg-white"
             }`}
           >
             <button
@@ -33,9 +33,7 @@ export default function ServicesFAQ({ items }: { items: FAQItem[] }) {
               <div className="flex items-center gap-4">
                 <span
                   className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors duration-300 ${
-                    isOpen
-                      ? "bg-brand-gold text-white"
-                      : "bg-gray-100 text-gray-500"
+                    isOpen ? "bg-brand-gold text-white" : "bg-gray-100 text-gray-500"
                   }`}
                 >
                   {idx + 1}
@@ -49,7 +47,7 @@ export default function ServicesFAQ({ items }: { items: FAQItem[] }) {
                 </span>
               </div>
               <ChevronDown
-                className={`size-5 shrink-0 text-brand-gold transition-transform duration-300 ${
+                className={`text-brand-gold size-5 shrink-0 transition-transform duration-300 ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />
@@ -60,10 +58,8 @@ export default function ServicesFAQ({ items }: { items: FAQItem[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="border-t border-gray-100 px-6 pb-6 pt-4">
-                  <p className="pl-12 text-sm leading-7 text-gray-600">
-                    {item.answer}
-                  </p>
+                <div className="border-t border-gray-100 px-6 pt-4 pb-6">
+                  <p className="pl-12 text-sm leading-7 text-gray-600">{item.answer}</p>
                 </div>
               </div>
             </div>

@@ -1,14 +1,16 @@
 "use client";
 
-import { ArrowRight, BookOpen, Calendar, Clock, FileText, Layers, User } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, BookOpen, Calendar, Clock, FileText, Layers } from "lucide-react";
+
 import Link from "next/link";
 import Image from "next/image";
 import SectionTitle from "./ui/SectionTitle";
 import Container from "./ui/Container";
-import Button from "./ui/Button";
 import OptimizedImage from "./ui/OptimizedImage";
-import type { CategoryWithArticles } from "@/services/api/news";
+import NewsletterCard from "./ui/NewsletterCard";
+import AnimatedAdBanner from "@/components/features/AnimatedAdBanner";
+import type { NewsArticle, CategoryWithArticles } from "@/services/api/news";
+import type { Advertisement } from "@/services/api/advertisements";
 import type { Magazine } from "@/services/api/magazines";
 import type { Project } from "@/services/api/projects";
 import type { Report } from "@/services/api/reports";
@@ -25,21 +27,23 @@ interface SmallArticleProps {
 function SmallArticleCard({ slug, image, category, title, date }: SmallArticleProps) {
   return (
     <Link href={`/article/${slug}`} className="group flex gap-4">
-      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded">
+      <div className="relative size-[100px] shrink-0 overflow-hidden rounded-sm bg-gray-100">
         <OptimizedImage
           src={image}
           alt={title}
           className="object-cover transition-transform duration-300 group-hover:scale-105"
-          sizes="96px"
+          sizes="100px"
         />
       </div>
-      <div className="flex-1">
-        <span className="text-gray-500 text-xs font-semibold uppercase tracking-wide">{category}</span>
-        <h4 className="text-navy text-base font-bold capitalize leading-tight mt-1 group-hover:text-coral transition-colors">
+      <div className="min-w-0 flex-1">
+        <span className="text-brand-meta text-[13px] font-semibold tracking-wide uppercase">
+          {category}
+        </span>
+        <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-[17px] leading-[1.4] font-semibold capitalize transition-colors">
           {title}
         </h4>
-        <div className="flex items-center gap-1 mt-2 text-gray-500 text-xs uppercase">
-          <Calendar className="w-4 h-4" />
+        <div className="text-brand-meta mt-1.5 flex items-center gap-1 text-[13px] font-semibold tracking-wide uppercase">
+          <Calendar className="size-3.5 shrink-0" />
           <span>{date}</span>
         </div>
       </div>
@@ -48,34 +52,6 @@ function SmallArticleCard({ slug, image, category, title, date }: SmallArticlePr
 }
 
 // Sports List Item
-interface SportsItemProps {
-  slug: string;
-  image: string;
-  category: string;
-  title: string;
-  date: string;
-}
-
-function SportsListItem({ slug, image, category, title, date }: SportsItemProps) {
-  return (
-    <Link href={`/article/${slug}`} className="group flex gap-4 pb-4 border-b border-gray-200 last:border-b-0">
-      <div className="relative size-20 shrink-0 overflow-hidden rounded">
-        <OptimizedImage src={image} alt={title} className="object-cover" sizes="80px" />
-      </div>
-      <div className="flex-1">
-        <span className="text-gray-500 text-xs font-semibold uppercase tracking-wide">{category}</span>
-        <h4 className="text-navy text-sm font-semibold capitalize leading-tight mt-1 group-hover:text-coral transition-colors">
-          {title}
-        </h4>
-        <div className="flex items-center gap-1 mt-2 text-gray-500 text-xs">
-          <Calendar className="w-3 h-3" />
-          <span>{date}</span>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
 // Business Sidebar Item
 interface BusinessItemProps {
   slug: string;
@@ -87,7 +63,7 @@ interface BusinessItemProps {
 
 function BusinessSidebarItem({ slug, category, title, date, image }: BusinessItemProps) {
   return (
-    <Link href={`/article/${slug}`} className="group block pb-6 border-b border-gray-200">
+    <Link href={`/article/${slug}`} className="group block border-b border-gray-200 pb-6">
       {image && (
         <div className="relative mb-4 h-56 overflow-hidden rounded">
           <OptimizedImage
@@ -98,12 +74,14 @@ function BusinessSidebarItem({ slug, category, title, date, image }: BusinessIte
           />
         </div>
       )}
-      <span className="text-gray-500 text-xs font-semibold uppercase tracking-wide">{category}</span>
-      <h4 className="text-navy text-lg font-bold capitalize leading-tight mt-2 group-hover:text-coral transition-colors">
+      <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+        {category}
+      </span>
+      <h4 className="text-navy group-hover:text-coral mt-2 text-lg leading-tight font-bold capitalize transition-colors">
         {title}
       </h4>
-      <div className="flex items-center gap-1 mt-3 text-gray-500 text-xs uppercase">
-        <Calendar className="w-4 h-4" />
+      <div className="text-brand-meta mt-3 flex items-center gap-1 text-xs uppercase">
+        <Calendar className="h-4 w-4" />
         <span>{date}</span>
       </div>
     </Link>
@@ -112,6 +90,8 @@ function BusinessSidebarItem({ slug, category, title, date, image }: BusinessIte
 
 interface WorldTopNewsProps {
   categoryData?: CategoryWithArticles[];
+  articles?: NewsArticle[];
+  ads?: Advertisement[];
   magazines?: Magazine[];
   projects?: Project[];
   reports?: Report[];
@@ -119,92 +99,113 @@ interface WorldTopNewsProps {
 
 export default function WorldTopNews({
   categoryData = [],
+  ads = [],
   magazines = [],
   projects = [],
   reports = [],
 }: WorldTopNewsProps) {
-  const [email, setEmail] = useState("");
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    setEmail("");
-    setAgreedToTerms(false);
-  };
-
   const mainCategories = categoryData.slice(0, -1);
   const sidebarCategory = categoryData[categoryData.length - 1];
+  const regularCategories = mainCategories.slice(0, -1);
+  const sponsoredCategory = mainCategories[mainCategories.length - 1];
 
   return (
     <section id="world-news" className="w-full py-12">
       <Container>
         <SectionTitle title="Latest By Category" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-10 gap-8 mt-8">
-          <div className="lg:col-span-7 space-y-12">
-            {mainCategories.map((cat) => {
-              const [featured, ...rest] = cat.articles;
-              if (!featured) return null;
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-10">
+          <div className="space-y-12 lg:col-span-7">
+            {/* Regular categories — Figma 2074-122: image left + text right + 3 bottom mini cards */}
+            {regularCategories.map((cat) => {
+              const hero = cat.articles[0];
+              const bottomCards = cat.articles.slice(1, 4);
+              if (!hero) return null;
               return (
                 <div key={cat.category.id}>
                   <SectionTitle title={cat.category.category} />
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-                    <div className="lg:col-span-5">
-                      <Link href={`/article/${featured.slug}`} className="group block">
-                        <div className="relative h-72 overflow-hidden rounded">
-                          <OptimizedImage
-                            src={featured.image}
-                            alt={featured.title}
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                            sizes="(max-width: 1024px) 100vw, 28rem"
-                          />
-                        </div>
-                      </Link>
-                    </div>
-                    <div className="lg:col-span-7">
-                      <span className="text-gray-500 text-xs font-semibold uppercase tracking-wide">
-                        {featured.category}
+
+                  {/* Featured: image left, text right */}
+                  <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-[5fr_6fr]">
+                    {/* Left: image */}
+                    <Link href={`/article/${hero.slug}`} className="group relative block">
+                      <div className="relative h-80 overflow-hidden rounded-sm bg-gray-100">
+                        <OptimizedImage
+                          src={hero.image}
+                          alt={hero.title}
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 45vw"
+                        />
+                      </div>
+                    </Link>
+
+                    {/* Right: text */}
+                    <div className="flex flex-col justify-center">
+                      <span className="text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                        {hero.category}
                       </span>
-                      <Link href={`/article/${featured.slug}`}>
-                        <h2 className="text-navy text-xl font-bold capitalize leading-tight mt-2 hover:text-coral transition-colors cursor-pointer">
-                          {featured.title}
+                      <Link href={`/article/${hero.slug}`}>
+                        <h2 className="text-navy hover:text-coral mt-2 line-clamp-2 text-2xl leading-[1.3] font-bold capitalize transition-colors">
+                          {hero.title}
                         </h2>
                       </Link>
-                      <div className="flex items-center gap-4 mt-3 text-gray-500 text-xs font-semibold uppercase">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          <span>{featured.date}</span>
+                      <div className="mt-3 flex items-center gap-5 text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                        <div className="flex items-center gap-1.5">
+                          <Calendar className="size-3.5 shrink-0" />
+                          <span>{hero.date}</span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-4 h-4" />
-                          <span>{featured.readTime}</span>
-                        </div>
+                        {hero.readTime && (
+                          <div className="flex items-center gap-1.5">
+                            <Clock className="size-3.5 shrink-0" />
+                            <span>{hero.readTime}</span>
+                          </div>
+                        )}
                       </div>
-                      {featured.excerpt && (
-                        <p className="text-gray-600 text-sm leading-relaxed mt-3 line-clamp-3">
-                          {featured.excerpt}
+                      {hero.excerpt && (
+                        <p className="mt-4 line-clamp-4 text-base leading-7 text-gray-500">
+                          {hero.excerpt}
                         </p>
                       )}
-                      <Link href={`/article/${featured.slug}`}>
-                        <Button variant="outline" size="md" className="mt-4 gap-2">
-                          Read More
-                          <ArrowRight className="w-3 h-3" />
-                        </Button>
+                      <Link
+                        href={`/article/${hero.slug}`}
+                        className="text-navy hover:border-coral hover:text-coral mt-5 inline-flex w-fit items-center gap-2 rounded-sm border border-gray-300 px-[17px] py-2.5 text-sm font-medium tracking-wider uppercase transition-colors"
+                      >
+                        Read More
+                        <ArrowRight className="size-2.5" />
                       </Link>
                     </div>
                   </div>
 
-                  {rest.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-                      {rest.slice(0, 3).map((article) => (
-                        <SmallArticleCard
+                  {/* Bottom: 3 mini cards — text left + image right */}
+                  {bottomCards.length > 0 && (
+                    <div className="mt-8 grid grid-cols-1 gap-6 border-t border-gray-200 pt-6 sm:grid-cols-3">
+                      {bottomCards.map((article) => (
+                        <Link
                           key={article.id}
-                          slug={article.slug}
-                          image={article.image}
-                          category={article.category}
-                          title={article.title}
-                          date={article.date}
-                        />
+                          href={`/article/${article.slug}`}
+                          className="group flex items-start gap-4"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <span className="text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                              {article.category}
+                            </span>
+                            <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-[17px] leading-[1.4] font-semibold capitalize transition-colors">
+                              {article.title}
+                            </h4>
+                            <div className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                              <Calendar className="size-3.5 shrink-0" />
+                              <span>{article.date}</span>
+                            </div>
+                          </div>
+                          <div className="relative size-[100px] shrink-0 overflow-hidden rounded-sm bg-gray-100">
+                            <OptimizedImage
+                              src={article.image}
+                              alt={article.title}
+                              className="object-cover"
+                              sizes="100px"
+                            />
+                          </div>
+                        </Link>
                       ))}
                     </div>
                   )}
@@ -213,48 +214,87 @@ export default function WorldTopNews({
             })}
 
             {categoryData.length === 0 && (
-              <p className="text-gray-400 text-sm">No categories found.</p>
+              <p className="text-sm text-gray-400">No categories found.</p>
             )}
+
+            {/* Ad banner between regular categories and sponsored post */}
+            {ads.length > 0 && regularCategories.length > 0 && sponsoredCategory && (
+              <div className="h-28">
+                <AnimatedAdBanner ads={ads} className="h-28" />
+              </div>
+            )}
+
+            {/* Sponsored Posts — last category, Figma 2072-71: full hero image on top + 4 sidebar thumbs */}
+            {sponsoredCategory &&
+              (() => {
+                const hero = sponsoredCategory.articles[0];
+                const sideItems = sponsoredCategory.articles.slice(1, 5);
+                if (!hero) return null;
+                return (
+                  <div
+                    key={sponsoredCategory.category.id}
+                    className="border-t border-gray-200 pt-10"
+                  >
+                    <SectionTitle title={sponsoredCategory.category.category} />
+                    <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-[2fr_1fr]">
+                      {/* Left: large image on top + text below */}
+                      <article className="group">
+                        <Link href={`/article/${hero.slug}`} className="block">
+                          <div className="relative h-[360px] w-full overflow-hidden rounded-sm bg-gray-100">
+                            <OptimizedImage
+                              src={hero.image}
+                              alt={hero.title}
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              sizes="(max-width: 768px) 100vw, 60vw"
+                            />
+                          </div>
+                        </Link>
+                        <div className="mt-4">
+                          <span className="text-[13px] font-semibold tracking-wide text-gray-500 uppercase">
+                            {hero.category}
+                          </span>
+                          <Link href={`/article/${hero.slug}`}>
+                            <h2 className="text-navy hover:text-coral mt-2 line-clamp-2 text-2xl leading-tight font-extrabold capitalize transition-colors">
+                              {hero.title}
+                            </h2>
+                          </Link>
+                          <div className="mt-2 flex flex-col gap-0.5">
+                            {hero.author && (
+                              <span className="text-xs text-gray-500">By {hero.author}</span>
+                            )}
+                            <span className="text-xs text-gray-400">{hero.date}</span>
+                          </div>
+                        </div>
+                      </article>
+
+                      {/* Right: 4 thumbnail sidebar items */}
+                      <div className="flex flex-col gap-[26px]">
+                        {sideItems.map((article) => (
+                          <SmallArticleCard
+                            key={article.id}
+                            slug={article.slug}
+                            image={article.image}
+                            category={article.category}
+                            title={article.title}
+                            date={article.date}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
           </div>
 
-          <div className="border-gray-200 lg:col-span-3 lg:border-l lg:pl-6 lg:self-start lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
-            <div className="bg-navy p-8 rounded mb-8">
-              <div className="flex justify-center mb-4">
-                <User className="w-16 h-16 text-white" />
-              </div>
-              <h3 className="text-white text-xl font-extrabold text-center mb-2">Daily Newsletter</h3>
-              <p className="text-white text-base text-center mb-6 capitalize">
-                Get all the top stories from Blogs to keep track.
-              </p>
-              <form onSubmit={handleSubscribe} className="space-y-4">
-                <input
-                  type="email"
-                  name="sidebar-email"
-                  autoComplete="email"
-                  placeholder="Enter your e-mail"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded px-5 py-3 text-sm text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sand"
-                />
-                <Button type="submit" variant="primary" size="md" className="w-full">
-                  Subscribe Now
-                </Button>
-                <label className="flex items-start gap-2 text-blue-300 text-xs">
-                  <input
-                    type="checkbox"
-                    checked={agreedToTerms}
-                    onChange={(e) => setAgreedToTerms(e.target.checked)}
-                    className="mt-1"
-                  />
-                  <span>I agree to the terms & conditions</span>
-                </label>
-              </form>
-            </div>
+          <div className="border-gray-200 lg:col-span-3 lg:border-l lg:pl-6">
+            <div className="lg:sticky lg:top-24">
+            {/* Newsletter */}
+            <NewsletterCard />
 
             {sidebarCategory && (
               <>
                 <SectionTitle title={sidebarCategory.category.category} />
-                <div className="space-y-6 mt-6">
+                <div className="mt-6 space-y-6">
                   {sidebarCategory.articles.slice(0, 3).map((article) => (
                     <BusinessSidebarItem
                       key={article.id}
@@ -281,21 +321,39 @@ export default function WorldTopNews({
                     >
                       <div className="relative size-16 shrink-0 overflow-hidden rounded bg-gray-100">
                         {mag.coverImage ? (
-                          <Image src={mag.coverImage} alt={mag.title} fill className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="64px" />
+                          <Image
+                            src={mag.coverImage}
+                            alt={mag.title}
+                            fill
+                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            sizes="64px"
+                          />
                         ) : (
-                          <div className="flex h-full items-center justify-center"><BookOpen className="size-6 text-gray-300" /></div>
+                          <div className="flex h-full items-center justify-center">
+                            <BookOpen className="size-6 text-gray-300" />
+                          </div>
                         )}
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Magazine</span>
-                        <h4 className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-navy transition-colors group-hover:text-coral">{mag.title}</h4>
+                      <div className="min-w-0 flex-1">
+                        <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                          Magazine
+                        </span>
+                        <h4 className="text-navy group-hover:text-coral mt-0.5 line-clamp-2 text-sm leading-snug font-bold transition-colors">
+                          {mag.title}
+                        </h4>
                         {mag.publishDate && (
-                          <p className="mt-1 flex items-center gap-1 text-xs text-gray-400"><Calendar className="size-3" />{mag.publishDate}</p>
+                          <p className="mt-1 flex items-center gap-1 text-xs text-gray-400">
+                            <Calendar className="size-3" />
+                            {mag.publishDate}
+                          </p>
                         )}
                       </div>
                     </Link>
                   ))}
-                  <Link href="/magazine" className="inline-flex items-center gap-1 text-xs font-bold text-coral hover:underline">
+                  <Link
+                    href="/magazine"
+                    className="text-coral inline-flex items-center gap-1 text-xs font-bold hover:underline"
+                  >
                     View all editions <ArrowRight className="size-3" />
                   </Link>
                 </div>
@@ -310,15 +368,31 @@ export default function WorldTopNews({
                     <div key={p.documentId} className="flex items-start gap-3">
                       <div className="relative size-16 shrink-0 overflow-hidden rounded bg-gray-100">
                         {p.image ? (
-                          <Image src={p.image} alt={p.title} fill className="object-cover" sizes="64px" />
+                          <Image
+                            src={p.image}
+                            alt={p.title}
+                            fill
+                            className="object-cover"
+                            sizes="64px"
+                          />
                         ) : (
-                          <div className="flex h-full items-center justify-center"><Layers className="size-6 text-gray-300" /></div>
+                          <div className="flex h-full items-center justify-center">
+                            <Layers className="size-6 text-gray-300" />
+                          </div>
                         )}
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Project</span>
-                        <h4 className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-navy">{p.title}</h4>
-                        {p.description && <p className="mt-0.5 line-clamp-2 text-xs text-gray-500">{p.description}</p>}
+                      <div className="min-w-0 flex-1">
+                        <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                          Project
+                        </span>
+                        <h4 className="text-navy mt-0.5 line-clamp-2 text-sm leading-snug font-bold">
+                          {p.title}
+                        </h4>
+                        {p.description && (
+                          <p className="mt-0.5 line-clamp-2 text-xs text-gray-500">
+                            {p.description}
+                          </p>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -334,16 +408,31 @@ export default function WorldTopNews({
                     <div key={r.documentId} className="flex items-start gap-3">
                       <div className="relative size-16 shrink-0 overflow-hidden rounded bg-gray-100">
                         {r.image ? (
-                          <Image src={r.image} alt={r.title} fill className="object-cover" sizes="64px" />
+                          <Image
+                            src={r.image}
+                            alt={r.title}
+                            fill
+                            className="object-cover"
+                            sizes="64px"
+                          />
                         ) : (
-                          <div className="flex h-full items-center justify-center"><FileText className="size-6 text-gray-300" /></div>
+                          <div className="flex h-full items-center justify-center">
+                            <FileText className="size-6 text-gray-300" />
+                          </div>
                         )}
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Report</span>
-                        <h4 className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-navy">{r.title}</h4>
+                      <div className="min-w-0 flex-1">
+                        <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                          Report
+                        </span>
+                        <h4 className="text-navy mt-0.5 line-clamp-2 text-sm leading-snug font-bold">
+                          {r.title}
+                        </h4>
                         {r.date && (
-                          <p className="mt-1 flex items-center gap-1 text-xs text-gray-400"><Calendar className="size-3" />{r.date}</p>
+                          <p className="mt-1 flex items-center gap-1 text-xs text-gray-400">
+                            <Calendar className="size-3" />
+                            {r.date}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -351,6 +440,7 @@ export default function WorldTopNews({
                 </div>
               </div>
             )}
+            </div>
           </div>
         </div>
       </Container>

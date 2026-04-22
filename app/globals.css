@@ -3,15 +3,18 @@
 :root {
   --brand-ink: #382010;
   --brand-bronze: #8a6728;
-  --brand-gold: #a88848;
+  --brand-gold: #a88848; /* ★ Golden – headline / accent colour */
   --brand-sand: #ccb285;
   --brand-cream: #efe2c4;
-  --brand-navy: #00054b;
+  --brand-navy: #081121; /* ★ Royal Blue – Trending bar & primary dark bg */
   --brand-beige: #f2ede6;
+  --brand-body: #8f8c89; /* ★ Grey – body / paragraph text */
+  --brand-ticker-bg: #d3daf2; /* ★ Light Blue – Latest News ticker band */
+  --brand-meta: #9d9994; /* ★ Light Grey – date, time & metadata labels */
 
   --background: #ffffff;
-  --foreground: var(--brand-ink);
-  --navy: var(--brand-ink);
+  --foreground: var(--brand-body);
+  --navy: var(--brand-navy);
   --coral: var(--brand-gold);
   --gray-900: #183354;
   --gray-700: #545e69;
@@ -35,6 +38,9 @@
   --color-brand-bronze: var(--brand-bronze);
   --color-brand-navy: var(--brand-navy);
   --color-brand-beige: var(--brand-beige);
+  --color-brand-body: var(--brand-body);
+  --color-brand-ticker-bg: var(--brand-ticker-bg);
+  --color-brand-meta: var(--brand-meta);
   --color-gray-900: var(--gray-900);
   --color-gray-700: var(--gray-700);
   --color-gray-500: var(--gray-500);
@@ -73,8 +79,12 @@ html {
 }
 
 @keyframes news-ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 .animate-news-ticker {
   animation: news-ticker 40s linear infinite;
@@ -84,12 +94,20 @@ html {
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(calc(-100% - var(--gap))); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
 }
 @keyframes marquee-reverse {
-  from { transform: translateX(calc(-100% - var(--gap))); }
-  to   { transform: translateX(0); }
+  from {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 .animate-marquee {
   animation: marquee var(--duration, 30s) linear infinite;
@@ -103,16 +121,29 @@ html {
 }
 
 @keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 @keyframes spin-slow-reverse {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
 }
 @keyframes gradient-x {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .animate-spin-slow {

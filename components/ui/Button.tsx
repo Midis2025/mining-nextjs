@@ -11,7 +11,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { variant = "primary", size = "md", rounded = "default", asChild = false, className = "", children, ...props },
+    {
+      variant = "primary",
+      size = "md",
+      rounded = "default",
+      asChild = false,
+      className = "",
+      children,
+      ...props
+    },
     ref
   ) => {
     const Comp = asChild ? Slot : "button";
@@ -43,7 +51,13 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         ref={ref}
-        className={cn(baseStyles, variants[variant], sizes[size], roundedStyles[rounded], className)}
+        className={cn(
+          baseStyles,
+          variants[variant],
+          sizes[size],
+          roundedStyles[rounded],
+          className
+        )}
         {...props}
       >
         {children}
