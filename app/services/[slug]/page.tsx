@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Globe, Users, TrendingUp, MousePointer2, Layers, Star, Zap, Shield } from "lucide-react";
@@ -12,7 +13,7 @@ interface Service {
   id: string;
   title: string;
   description: string;
-  icon: JSX.Element;
+  icon: ReactNode;
   color: "navy" | "gold";
   fullDescription: string;
   benefits: string[];
