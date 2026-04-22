@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Globe, Users, TrendingUp, MousePointer2, Layers, Star, Zap, Shield } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
+import PageHero from "@/components/ui/PageHero";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 // Define service type
 interface Service {
@@ -216,126 +218,97 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* ── HERO SECTION ── */}
-      <section className={`relative min-h-[70vh] overflow-hidden flex items-center ${isGold ? 'bg-brand-gold' : 'bg-navy'}`}>
-        {/* Decorative Background Elements */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-0 h-full w-full bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.1)_0%,transparent_50%)]" />
-          <div className="absolute bottom-0 right-0 h-full w-full bg-[radial-gradient(circle_at_80%_70%,rgba(255,255,255,0.1)_0%,transparent_50%)]" />
-        </div>
+      <PageHero
+        eyebrow="Our Services"
+        title={service.title}
+        description={service.description}
+      />
 
-        {/* Floating Geometric Shapes */}
-        <div className="absolute right-[-10%] top-[10%] size-[500px] rounded-full border border-white/10 animate-spin-slow pointer-events-none" />
-        <div className="absolute left-[-5%] bottom-[-10%] size-[300px] rounded-full border border-white/10 animate-spin-slow-reverse pointer-events-none" />
-
-        <Container className="relative z-10 py-20">
+      {/* ── FULL DESCRIPTION ── */}
+      <section className="py-12 bg-white">
+        <Container>
           <div className="max-w-4xl">
-            {/* Icon */}
-            <div className={`size-16 rounded-full flex items-center justify-center mb-8 ${isGold
-              ? 'bg-navy text-brand-gold'
-              : 'bg-brand-gold text-navy'
-              }`}>
-              {service.icon}
+            <SectionTitle title="About This Service" />
+            <div className="mt-8 space-y-6 text-base leading-relaxed font-medium text-gray-600">
+              <p>{service.fullDescription}</p>
             </div>
-
-            {/* Title */}
-            <h1 className={`text-6xl md:text-7xl font-black text-white leading-[0.9] tracking-tighter mb-8 uppercase`}>
-              {service.title}
-            </h1>
-
-            {/* Description */}
-            <p className={`text-xl leading-relaxed max-w-2xl ${isGold ? 'text-navy/70' : 'text-gray-300'}`}>
-              {service.description}
-            </p>
           </div>
         </Container>
       </section>
 
-      {/* ── FULL DESCRIPTION ── */}
-      <section className="py-24 bg-white">
+      {/* ── KEY BENEFITS ── */}
+      <section className="py-12">
         <Container>
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-black text-navy uppercase tracking-tighter mb-8">
-              About This <span className="text-brand-gold">Service</span>
-            </h2>
-            <p className="text-lg text-gray-700 leading-relaxed mb-12">
-              {service.fullDescription}
-            </p>
-
-            {/* Key Benefits */}
-            <div className="mt-16">
-              <h3 className="text-2xl font-black text-navy uppercase tracking-tighter mb-10">
-                Key <span className="text-brand-gold">Benefits</span>
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {service.benefits.map((benefit, idx) => (
-                  <div key={idx} className="flex gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="flex items-center justify-center h-8 w-8 rounded-full bg-brand-gold/10 border border-brand-gold/20">
-                        <CheckCircle2 size={18} className="text-brand-gold" />
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-navy font-bold text-lg">{benefit}</p>
-                    </div>
-                  </div>
-                ))}
+          <SectionTitle title="Key Benefits" />
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {service.benefits.map((benefit, idx) => (
+              <div
+                key={idx}
+                className="hover:border-brand-gold rounded-3xl border border-gray-100 bg-gray-50/30 p-8 transition-colors hover:shadow-xl"
+              >
+                <div className="bg-brand-gold text-navy mb-6 flex size-10 items-center justify-center rounded-full font-black">
+                  <CheckCircle2 size={20} />
+                </div>
+                <p className="text-base leading-relaxed font-bold text-gray-600">{benefit}</p>
               </div>
-            </div>
+            ))}
+          </div>
+        </Container>
+      </section>
 
-            {/* Process Section */}
-            <div className="mt-20 pt-20 border-t border-gray-200">
-              <h3 className="text-2xl font-black text-navy uppercase tracking-tighter mb-10">
-                Our <span className="text-brand-gold">Process</span>
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                {[
-                  { step: "01", title: "Discovery", desc: "We understand your goals and challenges" },
-                  { step: "02", title: "Strategy", desc: "We develop a tailored approach for you" },
-                  { step: "03", title: "Execution", desc: "We implement with precision and care" },
-                  { step: "04", title: "Results", desc: "We deliver measurable outcomes" },
-                ].map((item, idx) => (
-                  <div key={idx} className="relative">
-                    <div className="text-5xl font-black text-brand-gold/10 mb-4">{item.step}</div>
-                    <h4 className="text-lg font-black text-navy mb-2 uppercase">{item.title}</h4>
-                    <p className="text-sm text-gray-600">{item.desc}</p>
-                    {idx < 3 && (
-                      <div className="hidden md:block absolute top-8 -right-3 w-6 h-0.5 bg-brand-gold/20" />
-                    )}
-                  </div>
-                ))}
+      {/* ── OUR PROCESS ── */}
+      <section className="bg-navy relative overflow-hidden py-24">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 h-full w-full bg-[radial-gradient(circle_at_50%_50%,#a88848_0%,transparent_70%)]" />
+        </div>
+        <Container className="relative z-10">
+          <SectionTitle title="Our Process" className="[&_h2]:text-white [&_span]:text-white" />
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { step: "01", title: "Discovery", desc: "We understand your goals and challenges." },
+              { step: "02", title: "Strategy", desc: "We develop a tailored approach for you." },
+              { step: "03", title: "Execution", desc: "We implement with precision and care." },
+              { step: "04", title: "Results", desc: "We deliver measurable, sustainable outcomes." },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="group rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm transition-all hover:bg-white/10"
+              >
+                <div className="bg-brand-gold text-navy mb-6 flex size-10 items-center justify-center rounded-full font-black">
+                  {idx + 1}
+                </div>
+                <h4 className="mb-4 text-xl font-black tracking-tighter text-white uppercase">
+                  {item.title}
+                </h4>
+                <p className="text-sm leading-relaxed font-medium text-gray-400">{item.desc}</p>
               </div>
-            </div>
+            ))}
           </div>
         </Container>
       </section>
 
       {/* ── RELATED SERVICES ── */}
-      <section className="py-24 bg-navy">
+      <section className="py-12">
         <Container>
-          <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-16">
-            Other <span className="text-brand-gold">Services</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <SectionTitle title="Other Services" />
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
             {relatedServices.map((relatedService, idx) => (
               <Link key={idx} href={`/services/${relatedService.id}`}>
-                <div className={`group relative p-8 rounded-sm transition-all duration-300 h-full hover:-translate-y-2 cursor-pointer ${relatedService.color === 'gold'
-                    ? 'bg-brand-gold border border-brand-gold/20'
-                    : 'bg-white/5 border border-white/10 hover:border-brand-gold/50'
+                <div className="group hover:shadow-brand-gold/10 relative flex w-full flex-col gap-6 overflow-hidden rounded-3xl border border-gray-100 bg-white p-10 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl h-full">
+                  <div className="bg-brand-gold/5 group-hover:bg-brand-gold/10 absolute top-0 right-0 -mt-12 -mr-12 h-24 w-24 rounded-bl-full transition-colors" />
+                  <div className={`size-14 rounded-2xl flex items-center justify-center shadow-lg ${
+                    relatedService.color === 'gold' ? 'bg-brand-gold text-navy' : 'bg-navy text-white'
                   }`}>
-                  <div className={`size-10 rounded-full flex items-center justify-center mb-6 ${relatedService.color === 'gold'
-                      ? 'bg-navy text-brand-gold'
-                      : 'bg-brand-gold text-navy'
-                    }`}>
                     {relatedService.icon}
                   </div>
-                  <h3 className={`text-xl font-black uppercase tracking-tighter mb-3 ${relatedService.color === 'gold' ? 'text-navy' : 'text-white'
-                    }`}>
-                    {relatedService.title}
-                  </h3>
-                  <p className={`text-sm leading-relaxed ${relatedService.color === 'gold' ? 'text-navy/60' : 'text-gray-400'
-                    }`}>
-                    {relatedService.description}
-                  </p>
+                  <div>
+                    <h3 className="text-navy mb-3 text-2xl font-black tracking-tighter uppercase">
+                      {relatedService.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed font-medium text-gray-600 line-clamp-3">
+                      {relatedService.description}
+                    </p>
+                  </div>
                 </div>
               </Link>
             ))}
@@ -344,20 +317,19 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* ── CTA SECTION ── */}
-      <section className="py-24">
+      <section className="py-12">
         <Container>
-          <div className="bg-brand-gold p-16 md:p-24 rounded-sm text-navy text-center relative overflow-hidden group shadow-2xl">
-            <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-700" />
-            <div className="relative z-10">
-              <h2 className="text-5xl md:text-6xl font-black leading-[0.9] tracking-tighter uppercase mb-8">
-                Ready to Get <br /> Started?
-              </h2>
-              <p className="text-navy/70 text-lg font-bold max-w-xl mx-auto mb-12">
+          <div className="bg-brand-gold relative overflow-hidden rounded-3xl p-16 shadow-2xl lg:p-24 text-left">
+            <SectionTitle title="Ready to Get Started?" className="[&_h2]:text-navy [&_span]:text-navy" />
+            <div className="relative z-10 max-w-4xl">
+              <p className="mb-12 text-base leading-relaxed font-medium text-navy/80">
                 Let us help you implement this service and transform your business with Mining Discovery.
               </p>
-              <Link href="/contact" className="inline-block px-12 py-6 bg-navy text-white font-black uppercase tracking-[0.2em] text-sm rounded-sm hover:scale-105 transition-all shadow-2xl">
-                Schedule a Consultation
-              </Link>
+              <div className="flex flex-wrap items-center gap-6">
+                <Button asChild className="bg-navy shadow-navy/20 px-12 py-8 text-sm font-black tracking-widest text-white uppercase shadow-xl transition-all hover:scale-105">
+                  <Link href="/contact">Schedule a Consultation</Link>
+                </Button>
+              </div>
             </div>
           </div>
         </Container>

@@ -113,27 +113,27 @@ export default async function NewsPage({ searchParams }: CategoriesPageProps) {
 
           <aside className="space-y-8 border-gray-200 lg:border-l lg:pl-8">
             <div className="sticky top-24 space-y-8">
-            <div>
-              <SectionTitle title="More News" />
-              {latestNews.map((article) => (
-                <MoreNewsItem key={article.id} article={article} />
-              ))}
-            </div>
-
-            {projects.length > 0 && (
               <div>
-                <SectionTitle title="Projects" />
-                {projects.map((project) => (
-                  <ProjectItem key={project.id} project={project} />
+                <SectionTitle title="More News" />
+                {latestNews.map((article) => (
+                  <MoreNewsItem key={article.id} article={article} />
                 ))}
               </div>
-            )}
 
-            {ads.length > 0 && (
-              <div className="relative mt-12 h-80 w-full lg:h-[500px]">
-                <AnimatedAdBanner ads={ads} className="h-full" />
-              </div>
-            )}
+              {projects.length > 0 && (
+                <div>
+                  <SectionTitle title="Projects" />
+                  {projects.map((project) => (
+                    <ProjectItem key={project.id} project={project} />
+                  ))}
+                </div>
+              )}
+
+              {ads.length > 0 && (
+                <div className="relative mt-12 h-80 w-full lg:h-[500px]">
+                  <AnimatedAdBanner ads={ads} className="h-full" />
+                </div>
+              )}
             </div>
           </aside>
         </div>

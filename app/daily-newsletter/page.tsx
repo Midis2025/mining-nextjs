@@ -12,8 +12,8 @@ import type { NewsArticle } from "@/services/api/news";
 import type { Project } from "@/services/api/projects";
 
 export const metadata: Metadata = {
-  title: "Evening Chatter",
-  description: "The latest Evening Chatter news from Mining Discovery.",
+  title: "Daily Newsletter",
+  description: "The latest Daily Newsletter from Mining Discovery.",
 };
 
 function MoreNewsItem({ article }: { article: NewsArticle }) {
@@ -60,7 +60,7 @@ function ProjectItem({ project }: { project: Project }) {
   );
 }
 
-export default async function EveningChatterPage() {
+export default async function DailyNewsletterPage() {
   const [firstPage, latestNews, projects, ads] = await Promise.all([
     getNewsArticlesPaginated(1, 10, "evening-chatter"),
     getNewsArticles(8),
@@ -73,14 +73,14 @@ export default async function EveningChatterPage() {
       <Container className="py-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_360px]">
           <div>
-            <SectionTitle title="Evening Chatter" as="h1" />
+            <SectionTitle title="Daily Newsletter" as="h1" />
 
             <InfiniteFeed
               type="article"
               initialItems={firstPage.articles}
               initialTotal={firstPage.total}
               initialPageCount={firstPage.pageCount}
-              categorySlug="evening-chatter"
+              categorySlug="daily-newsletter"
             />
           </div>
 

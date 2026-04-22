@@ -69,6 +69,7 @@ body {
 }
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 *:focus-visible {
   outline: 2px solid var(--coral);
@@ -81,6 +82,20 @@ html {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--gray-200);
+  border-radius: 20px;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--gray-300);
 }
 
 @keyframes news-ticker {

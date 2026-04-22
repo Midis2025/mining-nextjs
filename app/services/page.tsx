@@ -312,7 +312,7 @@ export default function ServicesPage() {
 
       {/* ── FAQ SECTION ── */}
       <section className="py-12 bg-surface-muted">
-        <Container size="narrow">
+        <Container>
           <SectionTitle title="Partnership Questions" className="mb-12" />
           <ServicesFAQ items={faqs} />
         </Container>

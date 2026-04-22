@@ -11,16 +11,19 @@ interface PageHeroProps {
 }
 
 /**
- * Renders a title string with its second character highlighted in brand-gold.
- * e.g. "About Us" → A<gold>b</gold>out Us
+ * Renders a title string where the last word is highlighted in brand-gold.
+ * e.g. "About Us" → About <gold>Us</gold>
+ * Single-word titles render fully in white.
  */
 function GoldenTitle({ text, className }: { text: string; className: string }) {
-  if (text.length < 2) return <span className={className}>{text}</span>;
+  const words = text.trim().split(/\s+/);
+  if (words.length === 1) return <span className={className}>{text}</span>;
+  const firstPart = words.slice(0, -1).join(" ");
+  const lastWord = words[words.length - 1];
   return (
     <span className={className}>
-      {text[0]}
-      <span className="text-brand-gold">{text[1]}</span>
-      {text.slice(2)}
+      {firstPart}{" "}
+      <span className="text-coral">{lastWord}</span>
     </span>
   );
 }
@@ -30,7 +33,7 @@ function GoldenTitle({ text, className }: { text: string; className: string }) {
  * Matches the Magazine page header style (eyebrow + h1 + body text).
  * The second letter of every title is rendered in brand-gold (#A88848).
  *
- * Excluded pages: /categories, /evening-chatter
+ * Excluded pages: /categories, /daily-newsletter
  */
 export default function PageHero({ eyebrow, title, description }: PageHeroProps) {
   return (

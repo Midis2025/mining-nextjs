@@ -45,54 +45,69 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-      <Input
-        type="text"
-        id="fullName"
-        name="fullName"
-        value={formData.fullName}
-        onChange={(e) => setFormData((prev) => ({ ...prev, fullName: e.target.value }))}
-        placeholder="Full Name"
-        required
-        variant="underline"
-        inputSize="lg"
-        className="text-brand-navy placeholder:text-brand-navy/50"
-      />
+    <form onSubmit={handleSubmit} className="flex flex-col gap-7">
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="fullName" className="text-xs font-semibold uppercase tracking-widest text-navy">
+          Your Name
+        </label>
+        <Input
+          type="text"
+          id="fullName"
+          name="fullName"
+          value={formData.fullName}
+          onChange={(e) => setFormData((prev) => ({ ...prev, fullName: e.target.value }))}
+          placeholder="John Doe"
+          required
+          variant="underline"
+          inputSize="lg"
+          className="text-navy placeholder:text-gray-400"
+        />
+      </div>
 
-      <Input
-        type="email"
-        id="email"
-        name="email"
-        value={formData.email}
-        onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-        placeholder="E-mail"
-        required
-        variant="underline"
-        inputSize="lg"
-        className="text-brand-navy placeholder:text-brand-navy/50"
-      />
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="email" className="text-xs font-semibold uppercase tracking-widest text-navy">
+          Email
+        </label>
+        <Input
+          type="email"
+          id="email"
+          name="email"
+          value={formData.email}
+          onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
+          placeholder="you@example.com"
+          required
+          variant="underline"
+          inputSize="lg"
+          className="text-navy placeholder:text-gray-400"
+        />
+      </div>
 
-      <Textarea
-        id="message"
-        name="message"
-        value={formData.message}
-        onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
-        placeholder="Message"
-        rows={1}
-        required
-        variant="underline"
-        className="text-brand-navy placeholder:text-brand-navy/50"
-      />
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="message" className="text-xs font-semibold uppercase tracking-widest text-navy">
+          Write Your Message
+        </label>
+        <Textarea
+          id="message"
+          name="message"
+          value={formData.message}
+          onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
+          placeholder="Message"
+          rows={3}
+          required
+          variant="underline"
+          className="text-navy placeholder:text-gray-400"
+        />
+      </div>
 
       <Button
         type="submit"
         disabled={isSubmitting}
-        variant="primary"
+        variant="navy"
         size="lg"
         rounded="default"
-        className="mt-2 w-fit"
+        className="mt-2 w-full"
       >
-        {isSubmitting ? "Sending..." : "Contact Us"}
+        {isSubmitting ? "Sending..." : "Send Message"}
       </Button>
     </form>
   );

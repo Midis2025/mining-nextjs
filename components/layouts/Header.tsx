@@ -115,39 +115,25 @@ export default async function Header() {
                     </Link>
 
                     <div
-                      className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 overflow-hidden rounded-xl border border-gray-100 bg-white opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100"
-                      style={{ width: "720px" }}
+                      className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 rounded-b-lg border border-t-0 border-gray-100 bg-white opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100"
+                      style={{ minWidth: "220px" }}
                     >
-                      {/* Header bar */}
-                      <div className="bg-navy flex items-center justify-between px-7 py-4">
-                        <span className="text-micro font-black tracking-[0.3em] text-white uppercase">
-                          Browse by Category
-                        </span>
+                      <div className="space-y-1 px-2 py-3">
                         <Link
                           href="/news"
-                          className="text-brand-gold hover:text-brand-sand text-micro font-black tracking-widest uppercase transition-colors"
+                          className="text-navy hover:text-coral block rounded-md px-4 py-2 text-xs font-extrabold tracking-widest uppercase transition-colors hover:bg-gray-50"
                         >
-                          View All →
+                          View All
                         </Link>
-                      </div>
-
-                      {/* Category pills */}
-                      <div className="p-7">
-                        {categories.length > 0 ? (
-                          <div className="flex flex-wrap gap-2.5">
-                            {categories.map((cat) => (
-                              <Link
-                                key={cat.id}
-                                href={`/news?category=${cat.slug}`}
-                                className="text-navy hover:border-coral hover:bg-coral rounded-full border border-gray-200 bg-gray-50 px-4 py-1.5 text-xs font-bold capitalize transition-all duration-150 hover:text-white"
-                              >
-                                {cat.category}
-                              </Link>
-                            ))}
-                          </div>
-                        ) : (
-                          <p className="text-sm text-gray-400">No categories found</p>
-                        )}
+                        {categories.map((cat) => (
+                          <Link
+                            key={cat.id}
+                            href={`/news?category=${cat.slug}`}
+                            className="text-navy hover:text-coral block rounded-md px-4 py-2 text-xs font-extrabold tracking-widest uppercase transition-colors hover:bg-gray-50"
+                          >
+                            {cat.category}
+                          </Link>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -167,9 +153,15 @@ export default async function Header() {
 
                     <div
                       className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 rounded-b-lg border border-t-0 border-gray-100 bg-white opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100"
-                      style={{ minWidth: "200px" }}
+                      style={{ minWidth: "220px" }}
                     >
                       <div className="space-y-1 px-2 py-3">
+                        <Link
+                          href="/magazine"
+                          className="text-navy hover:text-coral block rounded-md px-4 py-2 text-xs font-extrabold tracking-widest uppercase transition-colors hover:bg-gray-50"
+                        >
+                          Magazine
+                        </Link>
                         <Link
                           href="/newsletter"
                           className="text-navy hover:text-coral block rounded-md px-4 py-2 text-xs font-extrabold tracking-widest uppercase transition-colors hover:bg-gray-50"
@@ -186,7 +178,7 @@ export default async function Header() {
                           href="/company-profiles"
                           className="text-navy hover:text-coral block rounded-md px-4 py-2 text-xs font-extrabold tracking-widest uppercase transition-colors hover:bg-gray-50"
                         >
-                          Company Profiles
+                          Company Profile
                         </Link>
                       </div>
                     </div>

@@ -153,7 +153,10 @@ export default function EditorsPicks({ articles = [] }: EditorsPicksProps) {
       <Container>
         <div className="mb-8">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-navy text-2xl font-bold capitalize">Editors&apos; Picks</h2>
+            <h2 className="text-navy text-2xl font-bold">
+              Editor&apos;s{" "}
+              <span className="text-brand-gold">Picks</span>
+            </h2>
 
             <div className="flex shrink-0 gap-2">
               <button
@@ -177,8 +180,9 @@ export default function EditorsPicks({ articles = [] }: EditorsPicksProps) {
             </div>
           </div>
 
-          <div className="relative mt-4 h-1 border-t border-b border-gray-200">
-            <div className="bg-coral absolute -top-px left-0 h-1 w-10" />
+          <div className="mt-3 flex items-center">
+            <div className="size-2.5 shrink-0 rounded-full bg-brand-gold" />
+            <div className="h-px w-40 bg-linear-to-r from-navy to-transparent" />
           </div>
         </div>
 

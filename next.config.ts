@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
         hostname: "*.strapiapp.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "maps.googleapis.com",
+        pathname: "/maps/api/staticmap/**",
+      },
     ],
   },
 };

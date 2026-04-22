@@ -47,7 +47,7 @@ export default async function RootLayout({
       className={`${manrope.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
-      <body className="bg-background text-foreground font-sans overflow-x-hidden">
+      <body className="bg-background text-foreground font-sans overflow-x-clip">
         <div className="flex min-h-screen w-full flex-col">
           <Header />
           <Ticker />

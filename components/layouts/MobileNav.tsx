@@ -124,6 +124,13 @@ export default function MobileNav({ categories }: MobileNavProps) {
                   </Link>
                   <div className="ml-4 flex flex-col space-y-2 border-l-2 border-gray-100 py-2 pl-4">
                     <Link
+                      href="/magazine"
+                      onClick={closeMenu}
+                      className="hover:text-coral text-sm font-semibold text-gray-600 transition-colors"
+                    >
+                      Magazine
+                    </Link>
+                    <Link
                       href="/newsletter"
                       onClick={closeMenu}
                       className="hover:text-coral text-sm font-semibold text-gray-600 transition-colors"
@@ -142,7 +149,7 @@ export default function MobileNav({ categories }: MobileNavProps) {
                       onClick={closeMenu}
                       className="hover:text-coral text-sm font-semibold text-gray-600 transition-colors"
                     >
-                      Company Profiles
+                      Company Profile
                     </Link>
                   </div>
                 </div>

@@ -5,12 +5,14 @@ interface SectionTitleProps {
 }
 
 function GoldenTitle({ text }: { text: string }) {
-  if (text.length < 2) return <>{text}</>;
+  const words = text.trim().split(/\s+/);
+  if (words.length === 1) return <>{text}</>;
+  const firstPart = words.slice(0, -1).join(" ");
+  const lastWord = words[words.length - 1];
   return (
     <>
-      {text[0]}
-      <span className="text-brand-gold">{text[1]}</span>
-      {text.slice(2)}
+      {firstPart}{" "}
+      <span className="text-brand-gold">{lastWord}</span>
     </>
   );
 }
@@ -21,8 +23,9 @@ export default function SectionTitle({ title, className = "", as: Tag = "h2" }: 
       <Tag className="text-navy text-2xl font-bold">
         <GoldenTitle text={title} />
       </Tag>
-      <div className="relative mt-4 h-1 border-t border-b border-gray-200">
-        <div className="bg-coral absolute -top-px left-0 h-1 w-10" />
+      <div className="mt-3 flex items-center">
+        <div className="size-2.5 shrink-0 rounded-full bg-brand-gold" />
+        <div className="h-px w-40 bg-linear-to-r from-navy to-transparent" />
       </div>
     </div>
   );

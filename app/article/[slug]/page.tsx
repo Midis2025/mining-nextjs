@@ -6,7 +6,7 @@ import Container from "@/components/ui/Container";
 import RecommendedReading from "@/components/features/RecommendedReading";
 import NewsletterCard from "@/components/ui/NewsletterCard";
 import ArticleLeftSidebar from "@/components/features/ArticleLeftSidebar";
-import { getArticleByDocumentId, getNewsArticles } from "@/services/api/news";
+import { getArticleByDocumentId, getNewsArticles, getNewsByCategory } from "@/services/api/news";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { extractTOCFromHTML, injectHeadingIds } from "@/lib/toc";
 
@@ -26,10 +26,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const [article, moreArticles] = await Promise.all([
-    getArticleByDocumentId(slug),
-    getNewsArticles(5),
-  ]);
+  const article = await getArticleByDocumentId(slug);
 
   if (!article) {
     return (
@@ -55,6 +52,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const tocItems = extractTOCFromHTML(article.body);
   const processedBody = injectHeadingIds(article.body);
+
+  let moreArticles = await getNewsByCategory(article.categorySlug, 6);
+  let filteredArticles = moreArticles.filter((a) => a.documentId !== slug);
+
+  if (filteredArticles.length === 0) {
+    const fallbackArticles = await getNewsArticles(5);
+    filteredArticles = fallbackArticles.filter((a) => a.documentId !== slug);
+  }
+
+  const allLatestNews = await getNewsArticles(15);
+  const recommendedArticles = allLatestNews
+    .filter((a) => a.categorySlug !== article.categorySlug && a.documentId !== slug)
+    .slice(0, 5);
 
   return (
     <main className="bg-background py-8">
@@ -162,8 +172,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div className="sticky top-6 space-y-8">
               <div>
                 <SectionTitle title="More Stories" />
-                {moreArticles
-                  .filter((a) => a.documentId !== slug)
+                {filteredArticles
                   .slice(0, 4)
                   .map((a) => (
                     <article key={a.id} className="group border-b border-gray-200 py-4 last:border-b-0">
@@ -176,7 +185,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     </article>
                   ))}
               </div>
-              <RecommendedReading />
+              {recommendedArticles.length > 0 && (
+                <RecommendedReading articles={recommendedArticles} />
+              )}
               <NewsletterCard />
             </div>
           </aside>

@@ -28,6 +28,7 @@ export interface NewsArticle {
   readTime: string;
   image: string;
   category: string;
+  categorySlug: string;
 }
 
 function formatDate(dateStr: string | null): string {
@@ -48,6 +49,7 @@ function resolveImage(section: StrapiNewsSection): string {
 
 function toNewsArticle(item: StrapiNewsSection): NewsArticle {
   const category = item.news_categories?.[0]?.category ?? "Mining";
+  const categorySlug = item.news_categories?.[0]?.slug ?? "mining";
   return {
     id: item.id,
     documentId: item.documentId,
@@ -59,6 +61,7 @@ function toNewsArticle(item: StrapiNewsSection): NewsArticle {
     readTime: "5 Mins",
     image: resolveImage(item),
     category,
+    categorySlug,
   };
 }
 

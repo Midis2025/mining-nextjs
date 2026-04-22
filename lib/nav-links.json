@@ -1,11 +1,11 @@
 {
   "mainNav": [
-    { "href": "/evening-chatter", "label": "Evening Chatter" },
-    { "href": "/news", "label": "News" },
-    { "href": "/magazine", "label": "Magazine" },
-    { "href": "/services", "label": "Services" },
     { "href": "/about-us", "label": "About Us" },
-    { "href": "/contact", "label": "Contact" }
+    { "href": "/news", "label": "News" },
+    { "href": "/magazine", "label": "Digital Editions" },
+    { "href": "/daily-newsletter", "label": "Daily Newsletter" },
+    { "href": "/services", "label": "Services" },
+    { "href": "/contact", "label": "Contact Us" }
   ],
   "socialLinks": [
     {
@@ -33,6 +33,6 @@
   ],
   "submitNews": {
     "href": "/submit-news",
-    "label": "Submit News"
+    "label": "Submit Your Press Release"
   }
 }

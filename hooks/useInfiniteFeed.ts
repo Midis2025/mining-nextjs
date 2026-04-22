@@ -51,7 +51,7 @@ export function useInfiniteFeed<T extends { id: string | number }>(
       (entries) => {
         if (entries[0].isIntersecting) void loadMore();
       },
-      { rootMargin: "200px", threshold: 0 }
+      { rootMargin: "1500px", threshold: 0 }
     );
     observer.observe(sentinel);
     return () => observer.disconnect();

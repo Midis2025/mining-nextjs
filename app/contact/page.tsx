@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Mail, MapPin } from "lucide-react";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
-import SectionTitle from "@/components/ui/SectionTitle";
 import ContactForm from "@/components/features/ContactForm";
 import { SOCIAL_LINKS } from "@/config/constants";
 
@@ -55,61 +54,78 @@ const CONTACT_INFO = {
 export default function ContactPage() {
   return (
     <main className="bg-background">
-      {/* ── Hero ── */}
       <PageHero
         eyebrow="Mining Discovery"
         title="Contact Us"
-        description="Have a question, story lead, or partnership inquiry? We’d love to hear from you — reach out and we’ll get back to you promptly."
+        description="Have a question, story lead, or partnership inquiry? We'd love to hear from you."
       />
 
       <section className="py-16">
         <Container className="flex flex-col gap-16">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-            <div className="relative hidden lg:block">
-              <div className="relative aspect-video w-full overflow-hidden rounded-3xl lg:aspect-auto lg:h-full">
-                <Image
-                  src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?w=550&h=840&fit=crop"
-                  alt="Contact us - phone with notebook"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
+
+          {/* ── Two-panel card ── */}
+          <div className="overflow-hidden rounded-2xl shadow-xl lg:grid lg:grid-cols-2">
+
+            {/* LEFT — navy info panel */}
+            <div className="relative overflow-hidden bg-navy px-10 py-14">
+
+              {/* Decorative stacked squares (Figma bottom-left accent) */}
+              <div className="pointer-events-none absolute -bottom-8 -left-8 opacity-20">
+                <div className="size-40 rounded-lg border-2 border-white/40" />
+                <div className="absolute left-6 top-6 size-40 rounded-lg border-2 border-white/40" />
+                <div className="absolute left-12 top-12 size-40 rounded-lg bg-white/10" />
               </div>
-            </div>
 
-            <div className="flex flex-col justify-center">
-              <SectionTitle title="Contact Us" as="h1" className="mb-8" />
+              <div className="relative z-10 flex h-full flex-col gap-10">
+                {/* Heading */}
+                <div>
+                  <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
+                    Get in <span className="text-coral">Touch</span>
+                  </h2>
+                  <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
+                    Have a question, story lead, or partnership inquiry? We&apos;re here to help.
+                  </p>
+                </div>
 
-              <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-                <ContactForm />
-
-                <div className="flex flex-col gap-6">
-                  <div>
-                    <h2 className="text-brand-navy mb-1 text-base font-bold">Contact</h2>
-                    <a
-                      href={`mailto:${CONTACT_INFO.email}`}
-                      className="text-brand-navy/80 hover:text-brand-navy text-base transition-colors"
-                    >
-                      {CONTACT_INFO.email}
-                    </a>
+                {/* Contact details */}
+                <div className="flex flex-col gap-5">
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10">
+                      <Mail className="size-4 text-coral" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-white/50">Email</p>
+                      <a
+                        href={`mailto:${CONTACT_INFO.email}`}
+                        className="text-sm text-white transition-colors hover:text-coral"
+                      >
+                        {CONTACT_INFO.email}
+                      </a>
+                    </div>
                   </div>
 
-                  <div>
-                    <h2 className="text-brand-navy mb-1 text-base font-bold">Based in</h2>
-                    <p className="text-brand-navy/80 text-base">
-                      {CONTACT_INFO.locations.join(", ")}
-                    </p>
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10">
+                      <MapPin className="size-4 text-coral" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-white/50">Based in</p>
+                      <p className="text-sm text-white">{CONTACT_INFO.locations.join(", ")}</p>
+                    </div>
                   </div>
+                </div>
 
-                  <div className="mt-auto flex items-center gap-6">
+                {/* Social icons */}
+                <div className="mt-auto">
+                  <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/50">Follow Us</p>
+                  <div className="flex items-center gap-5">
                     {SOCIAL_LINKS.map((social) => (
                       <a
                         key={social.key}
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-brand-navy hover:text-brand-navy/70 transition-colors"
+                        className="text-white/60 transition-colors hover:text-coral"
                         aria-label={social.label}
                       >
                         {getSocialIcon(social.key)}
@@ -119,25 +135,18 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
+
+            {/* RIGHT — white form panel */}
+            <div className="bg-white px-10 py-14">
+              <h3 className="mb-8 text-xl font-extrabold text-navy">
+                Send a <span className="text-coral">Message</span>
+              </h3>
+              <ContactForm />
+            </div>
           </div>
-          
-          {/* ── MAP CONTAINER ── */}
-          <div className="group mt-8 flex w-full overflow-hidden rounded-3xl shadow-xl border border-gray-100 bg-brand-navy">
-            <iframe
-              title="Mining Discovery Location Map"
-              width="100%"
-              height="450"
-              className="opacity-90 transition-all duration-700 ease-in-out group-hover:opacity-100"
-              style={{
-                border: 0,
-                filter: "invert(90%) hue-rotate(200deg) contrast(110%) saturate(150%)",
-              }}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q=180%20Lafayette%20street%20Passaic%20New%20Jersey%2007055&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            />
-          </div>
+
+
+
         </Container>
       </section>
     </main>
