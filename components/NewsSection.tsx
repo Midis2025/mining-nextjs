@@ -109,7 +109,7 @@ function FeaturedArticleCard({
           <ArticleMeta author={author} date={date} readTime={readTime} justify="center" />
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-gray-500">{excerpt}</p>
           <div className="mx-auto mt-7 inline-flex items-center gap-3 rounded-full bg-navy px-8 py-3 text-xs font-bold tracking-widest text-white uppercase shadow-md transition-all duration-300 group-hover:bg-brand-gold group-hover:scale-105 group-hover:shadow-xl">
-            Read Full Story <span className="transition-transform group-hover:translate-x-1">→</span>
+            Read Full Story <span className="sr-only">about {title}</span> <span className="transition-transform group-hover:translate-x-1">→</span>
           </div>
         </div>
       </Link>

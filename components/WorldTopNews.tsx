@@ -170,7 +170,7 @@ export default function WorldTopNews({
                         href={`/article/${hero.slug}`}
                         className="text-navy hover:border-coral hover:text-coral mt-5 inline-flex w-fit items-center gap-2 rounded-sm border border-gray-300 px-[17px] py-2.5 text-sm font-medium tracking-wider uppercase transition-colors"
                       >
-                        Read More
+                        Read More <span className="sr-only">about {hero.title}</span>
                         <ArrowRight className="size-2.5" />
                       </Link>
                     </div>

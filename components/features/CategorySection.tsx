@@ -46,6 +46,7 @@ export default function CategorySection({ categoryName, articles }: CategorySect
               alt={featured.title}
               className="object-cover"
               sizes="11rem"
+              priority
             />
           </div>
 
@@ -76,7 +77,7 @@ export default function CategorySection({ categoryName, articles }: CategorySect
               href={`/article/${featured.slug}`}
               className="text-navy hover:border-coral hover:text-coral mt-4 inline-flex w-fit items-center gap-2 border border-gray-300 px-4 py-2 text-xs font-semibold tracking-widest uppercase transition-colors"
             >
-              Read More
+              Read More <span className="sr-only">about {featured.title}</span>
               <ArrowRight className="size-3" />
             </Link>
           </div>
