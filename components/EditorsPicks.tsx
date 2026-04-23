@@ -14,6 +14,7 @@ interface EditorCard {
   title: string;
   date: string;
   readTime: string;
+  excerpt?: string;
   hasVideo?: boolean;
 }
 
@@ -28,6 +29,7 @@ function EditorCard({
   title,
   date,
   readTime,
+  excerpt,
   hasVideo,
   isLast = false,
 }: EditorCard & { isLast?: boolean }) {
@@ -52,14 +54,19 @@ function EditorCard({
         )}
       </div>
 
-      <div className="pt-4">
-        <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+      <div className="flex flex-1 flex-col pt-4">
+        <span className="whitespace-nowrap text-xs font-semibold tracking-wide text-gray-600 uppercase">
           {category}
         </span>
-        <h3 className="text-navy group-hover:text-coral mt-2 text-lg leading-tight font-bold capitalize transition-colors">
+        <h3 className="text-navy group-hover:text-coral mt-2 line-clamp-2 text-lg leading-tight font-bold capitalize transition-colors">
           {title}
         </h3>
-        <div className="mt-3 flex items-center gap-4 text-xs font-semibold text-gray-500 uppercase">
+        {excerpt && (
+          <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600">
+            {excerpt}
+          </p>
+        )}
+        <div className="mt-3 flex items-center gap-4 text-xs font-semibold text-gray-600 uppercase">
           <div className="flex items-center gap-1">
             <Calendar className="h-4 w-4" />
             <span>{date}</span>
@@ -88,6 +95,7 @@ export default function EditorsPicks({ articles = [] }: EditorsPicksProps) {
     title: a.title,
     date: a.date,
     readTime: a.readTime,
+    excerpt: a.excerpt,
   }));
 
   const displayArticles = mappedArticles;
@@ -150,7 +158,7 @@ export default function EditorsPicks({ articles = [] }: EditorsPicksProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visibleArticles.map((article, index) => (
             <EditorCard key={index} {...article} isLast={index === visibleArticles.length - 1} />
           ))}

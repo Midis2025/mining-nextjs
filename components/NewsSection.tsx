@@ -107,7 +107,7 @@ function FeaturedArticleCard({
             {title}
           </h2>
           <ArticleMeta author={author} date={date} readTime={readTime} justify="center" />
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-gray-500">{excerpt}</p>
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-gray-600">{excerpt}</p>
           <div className="mx-auto mt-7 inline-flex items-center gap-3 rounded-full bg-navy px-8 py-3 text-xs font-bold tracking-widest text-white uppercase shadow-md transition-all duration-300 group-hover:bg-brand-gold group-hover:scale-105 group-hover:shadow-xl">
             Read Full Story <span className="sr-only">about {title}</span> <span className="transition-transform group-hover:translate-x-1">→</span>
           </div>
@@ -127,9 +127,9 @@ function SidebarStoryCard({ slug, category, title, date, image }: SidebarStory) 
         <span className="text-brand-meta text-xs font-semibold tracking-wide uppercase">
           {category}
         </span>
-        <h4 className="text-navy group-hover:text-coral mt-1 text-sm leading-snug font-bold capitalize transition-colors">
+        <h3 className="text-navy group-hover:text-coral mt-1 text-sm leading-snug font-bold capitalize transition-colors">
           {title}
-        </h4>
+        </h3>
         <ArticleMeta date={date} />
       </div>
       <div className="relative size-20 shrink-0 overflow-hidden rounded-full">
@@ -147,12 +147,14 @@ function SidebarStoryCard({ slug, category, title, date, image }: SidebarStory) 
 function NumberedStoryCard({ slug, number, title, date }: NumberedStory) {
   return (
     <Link href={`/article/${slug}`} className="group bg-surface-muted flex gap-4 rounded-xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:bg-white border border-transparent hover:border-gray-100">
-      <span className="text-2xl leading-none font-semibold text-gray-400">{number}.</span>
-      <div className="flex-1">
-        <h4 className="text-navy group-hover:text-coral text-base leading-snug font-semibold capitalize transition-colors">
-          {title}
-        </h4>
-        <ArticleMeta date={date} />
+      <div className="flex items-start gap-4">
+        <span className="text-2xl leading-none font-semibold text-gray-600">{number}.</span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-navy group-hover:text-coral text-base leading-snug font-semibold capitalize transition-colors">
+            {title}
+          </h3>
+          <ArticleMeta date={date} />
+        </div>
       </div>
     </Link>
   );
@@ -226,6 +228,7 @@ export default function NewsSection({
 
   return (
     <section id="top-stories" className="w-full py-12">
+      <h2 className="sr-only">Top Stories</h2>
       <Container>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-9">

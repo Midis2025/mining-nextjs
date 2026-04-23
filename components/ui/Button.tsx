@@ -28,7 +28,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       "inline-flex items-center justify-center font-bold uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sand focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60";
 
     const variants = {
-      primary: "bg-brand-gold text-white hover:bg-brand-sand",
+      primary: "bg-brand-gold text-brand-navy hover:bg-brand-sand",
       secondary: "bg-brand-bronze text-white hover:bg-navy",
       outline:
         "border-2 border-brand-sand text-brand-ink hover:border-brand-gold hover:bg-brand-gold hover:text-white",

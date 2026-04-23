@@ -46,7 +46,7 @@ function LatestEdition({ magazine }: { magazine: Magazine }) {
         </h2>
 
         {magazine.publishDate && (
-          <span className="mt-3 flex items-center gap-2 text-sm text-gray-400">
+          <span className="mt-3 flex items-center gap-2 text-sm text-gray-600">
             <Calendar className="size-4" />
             {magazine.publishDate}
           </span>
@@ -59,7 +59,7 @@ function LatestEdition({ magazine }: { magazine: Magazine }) {
         )}
 
         {magazine.features && (
-          <p className="mt-3 line-clamp-2 text-sm text-gray-400 italic">{magazine.features}</p>
+          <p className="mt-3 line-clamp-2 text-sm text-gray-600 italic">{magazine.features}</p>
         )}
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -105,7 +105,7 @@ export default async function MagazinePage() {
           {magazines.length === 0 ? (
             <div className="py-24 text-center">
               <BookOpen className="mx-auto size-16 text-gray-300" />
-              <p className="mt-4 text-sm text-gray-400">No magazine editions published yet.</p>
+              <p className="mt-4 text-sm text-gray-600">No magazine editions published yet.</p>
             </div>
           ) : (
             <>

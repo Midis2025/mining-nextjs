@@ -19,14 +19,14 @@ export const metadata: Metadata = {
 function MoreNewsItem({ article }: { article: NewsArticle }) {
   return (
     <article className="group border-b border-gray-200 py-4 last:border-b-0">
-      <span className="text-xs text-gray-400">{article.date}</span>
+      <span className="text-xs text-gray-600">{article.date}</span>
       <Link href={`/article/${article.slug}`}>
         <h4 className="text-navy group-hover:text-coral mt-1 text-sm leading-snug font-bold capitalize transition-colors">
           {article.title}
         </h4>
       </Link>
       {article.excerpt && (
-        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-500">{article.excerpt}</p>
+        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-600">{article.excerpt}</p>
       )}
     </article>
   );
@@ -51,7 +51,7 @@ function ProjectItem({ project }: { project: Project }) {
           {project.title}
         </h4>
         {project.description && (
-          <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-gray-500">
+          <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-gray-600">
             {project.description.replace(/<[^>]*>/g, "")}
           </p>
         )}

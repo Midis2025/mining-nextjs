@@ -14,13 +14,13 @@ function RightItem({ article }: { article: NewsArticle }) {
   return (
     <article className="group border-b border-gray-200 py-4 first:pt-0 last:border-b-0 last:pb-0">
       <Link href={`/article/${article.slug}`}>
-        <h4 className="text-navy group-hover:text-coral line-clamp-2 text-sm leading-snug font-semibold capitalize transition-colors">
+        <h3 className="text-navy group-hover:text-coral line-clamp-2 text-sm leading-snug font-semibold capitalize transition-colors">
           {article.title}
-        </h4>
+        </h3>
       </Link>
       <div className="mt-1.5 flex flex-col gap-0.5">
-        {article.author && <span className="text-xs text-gray-500">By {article.author}</span>}
-        <span className="text-xs text-gray-400">{article.date}</span>
+        {article.author && <span className="text-xs text-gray-600">By {article.author}</span>}
+        <span className="text-xs text-gray-600">{article.date}</span>
       </div>
     </article>
   );
@@ -53,8 +53,8 @@ export default function CategorySection({ categoryName, articles }: CategorySect
           {/* Featured article text */}
           <div className="flex min-w-0 flex-1 flex-col justify-between">
             <div>
-              <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
-                {featured.category}
+              <span className="whitespace-nowrap text-xs font-semibold tracking-wide text-gray-600 uppercase">
+                {categoryName}
               </span>
               <Link href={`/article/${featured.slug}`}>
                 <h2 className="text-navy hover:text-coral mt-2 line-clamp-3 text-lg leading-snug font-extrabold capitalize transition-colors">
@@ -63,12 +63,12 @@ export default function CategorySection({ categoryName, articles }: CategorySect
               </Link>
               <div className="mt-2 flex flex-col gap-0.5">
                 {featured.author && (
-                  <span className="text-xs text-gray-500">By {featured.author}</span>
+                  <span className="text-xs text-gray-600">By {featured.author}</span>
                 )}
-                <span className="text-xs text-gray-400">{featured.date}</span>
+                <span className="text-xs text-gray-600">{featured.date}</span>
               </div>
               {featured.excerpt && (
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-500">
+                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-600">
                   {featured.excerpt}
                 </p>
               )}

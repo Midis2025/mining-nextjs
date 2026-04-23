@@ -78,14 +78,14 @@ export default async function HomepageLatestMagazine() {
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                  <span className="text-xs font-bold tracking-wider text-gray-600 uppercase">
                     Magazine
                   </span>
-                  <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-sm leading-snug font-bold transition-colors">
+                  <h3 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-sm leading-snug font-bold transition-colors">
                     {mag.title}
-                  </h4>
+                  </h3>
                   {mag.publishDate && (
-                    <p className="mt-1.5 flex items-center gap-1 text-xs text-gray-400">
+                    <p className="mt-1.5 flex items-center gap-1 text-xs text-gray-600">
                       <Calendar className="size-3.5" />
                       {mag.publishDate}
                     </p>

@@ -50,7 +50,7 @@ export default function ArticleCard({
       </Link>
 
       <div className="pt-3">
-        <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+        <span className="text-xs font-semibold tracking-wide text-gray-600 uppercase">
           {category}
         </span>
         <Link href={`/article/${slug}`}>
@@ -64,7 +64,7 @@ export default function ArticleCard({
           author={author}
           date={date}
           justify={author ? "between" : "start"}
-          className="text-xs tracking-wide text-gray-500"
+          className="text-xs tracking-wide text-gray-600"
         />
       </div>
     </article>

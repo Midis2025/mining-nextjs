@@ -70,7 +70,7 @@ export default function ServicesPage() {
                     </h3>
                   </div>
 
-                  <p className={`text-sm leading-relaxed mb-10 flex-grow ${service.color === 'gold' ? 'text-navy/70' : 'text-gray-400'
+                  <p className={`text-sm leading-relaxed mb-10 flex-grow ${service.color === 'gold' ? 'text-navy/70' : 'text-gray-600'
                     }`}>
                     {service.description}
                   </p>
@@ -107,7 +107,7 @@ export default function ServicesPage() {
                 <span className="text-brand-gold">INTERSECTION</span> OF <br />
                 MEDIA & CAPITAL.
               </h2>
-              <p className="mb-12 max-w-lg text-lg text-gray-400">
+              <p className="mb-12 max-w-lg text-lg text-gray-600">
                 Our approach is data-driven and results-oriented. We provide the clarity required
                 for complex mineral investment decisions.
               </p>
@@ -121,7 +121,7 @@ export default function ServicesPage() {
                   <div key={i} className="flex flex-col gap-3">
                     <div className="text-brand-gold">{item.icon}</div>
                     <div className="text-3xl font-black text-white">{item.val}</div>
-                    <div className="text-micro font-black tracking-[0.3em] text-gray-500 uppercase">
+                    <div className="text-micro font-black tracking-[0.3em] text-gray-600 uppercase">
                       {item.label}
                     </div>
                   </div>

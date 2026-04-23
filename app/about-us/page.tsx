@@ -150,7 +150,7 @@ export default function AboutUs() {
                 <h4 className="mb-4 text-xl font-black tracking-tighter text-white uppercase">
                   {p.title}
                 </h4>
-                <p className="text-sm leading-relaxed font-medium text-gray-400">{p.desc}</p>
+                <p className="text-sm leading-relaxed font-medium text-gray-600">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -185,7 +185,7 @@ export default function AboutUs() {
                 <h4 className="text-navy mb-3 text-lg font-black tracking-tighter uppercase">
                   {p.title}
                 </h4>
-                <p className="text-xs leading-relaxed font-bold text-gray-500">{p.desc}</p>
+                <p className="text-xs leading-relaxed font-bold text-gray-600">{p.desc}</p>
               </div>
             ))}
           </div>

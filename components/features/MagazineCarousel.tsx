@@ -78,7 +78,7 @@ export default function MagazineCarousel({ magazines }: MagazineCarouselProps) {
             <ChevronRight className="text-navy group-disabled:text-navy size-4 group-hover:text-white" />
           </button>
         </div>
-        <span className="text-xs text-gray-400">
+        <span className="text-xs text-gray-600">
           {index + 1}–{Math.min(index + perPage, magazines.length)} of {magazines.length}
         </span>
       </div>

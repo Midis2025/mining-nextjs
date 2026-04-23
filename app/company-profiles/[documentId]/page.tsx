@@ -32,7 +32,7 @@ export default async function CompanyProfileReaderPage({ params }: ReaderProps) 
           <div className="text-center">
             <Building2 className="mx-auto size-16 text-gray-300" />
             <h1 className="text-navy mt-4 text-2xl font-bold">Profile Not Found</h1>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-gray-600">
               This company profile doesn&apos;t exist or has been removed.
             </p>
             <Link
@@ -60,7 +60,7 @@ export default async function CompanyProfileReaderPage({ params }: ReaderProps) 
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/company-profiles"
-            className="hover:text-coral inline-flex items-center gap-2 text-sm text-gray-500 transition-colors"
+            className="hover:text-coral inline-flex items-center gap-2 text-sm text-gray-600 transition-colors"
           >
             <ArrowLeft className="size-4" />
             Back to Profiles

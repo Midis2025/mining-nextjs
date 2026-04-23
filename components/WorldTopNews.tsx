@@ -39,9 +39,9 @@ function SmallArticleCard({ slug, image, category, title, date }: SmallArticlePr
         <span className="text-brand-meta text-mini font-semibold tracking-wide uppercase">
           {category}
         </span>
-        <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-fluid-base leading-[1.4] font-semibold capitalize transition-colors">
+        <h3 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-fluid-base leading-[1.4] font-semibold capitalize transition-colors">
           {title}
-        </h4>
+        </h3>
         <div className="text-brand-meta mt-1.5 flex items-center gap-1 text-mini font-semibold tracking-wide uppercase">
           <Calendar className="size-3.5 shrink-0" />
           <span>{date}</span>
@@ -74,12 +74,12 @@ function BusinessSidebarItem({ slug, category, title, date, image }: BusinessIte
           />
         </div>
       )}
-      <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+      <span className="whitespace-nowrap text-xs font-semibold tracking-wide text-gray-600 uppercase">
         {category}
       </span>
-      <h4 className="text-navy group-hover:text-coral mt-2 text-lg leading-tight font-bold capitalize transition-colors">
+      <h3 className="text-navy group-hover:text-coral mt-2 text-lg leading-tight font-bold capitalize transition-colors">
         {title}
-      </h4>
+      </h3>
       <div className="text-brand-meta mt-3 flex items-center gap-1 text-xs uppercase">
         <Calendar className="h-4 w-4" />
         <span>{date}</span>
@@ -141,15 +141,15 @@ export default function WorldTopNews({
 
                     {/* Right: text */}
                     <div className="flex flex-col justify-center">
-                      <span className="text-mini font-semibold tracking-wide text-gray-500 uppercase">
-                        {hero.category}
+                      <span className="whitespace-nowrap text-mini font-semibold tracking-wide text-gray-600 uppercase">
+                        {cat.category.category}
                       </span>
                       <Link href={`/article/${hero.slug}`}>
                         <h2 className="text-navy hover:text-coral mt-2 line-clamp-2 text-2xl leading-[1.3] font-bold capitalize transition-colors">
                           {hero.title}
                         </h2>
                       </Link>
-                      <div className="mt-3 flex items-center gap-5 text-mini font-semibold tracking-wide text-gray-500 uppercase">
+                      <div className="mt-3 flex items-center gap-5 text-mini font-semibold tracking-wide text-gray-600 uppercase">
                         <div className="flex items-center gap-1.5">
                           <Calendar className="size-3.5 shrink-0" />
                           <span>{hero.date}</span>
@@ -162,7 +162,7 @@ export default function WorldTopNews({
                         )}
                       </div>
                       {hero.excerpt && (
-                        <p className="mt-4 line-clamp-4 text-base leading-7 text-gray-500">
+                        <p className="mt-4 line-clamp-4 text-base leading-7 text-gray-600">
                           {hero.excerpt}
                         </p>
                       )}
@@ -186,13 +186,13 @@ export default function WorldTopNews({
                           className="group flex items-start gap-4"
                         >
                           <div className="min-w-0 flex-1">
-                            <span className="text-mini font-semibold tracking-wide text-gray-500 uppercase">
-                              {article.category}
+                            <span className="whitespace-nowrap text-mini font-semibold tracking-wide text-gray-600 uppercase">
+                              {cat.category.category}
                             </span>
-                            <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-fluid-base leading-[1.4] font-semibold capitalize transition-colors">
+                            <h3 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-fluid-base leading-[1.4] font-semibold capitalize transition-colors">
                               {article.title}
-                            </h4>
-                            <div className="mt-1.5 flex items-center gap-1.5 text-mini font-semibold tracking-wide text-gray-500 uppercase">
+                            </h3>
+                            <div className="mt-1.5 flex items-center gap-1.5 text-mini font-semibold tracking-wide text-gray-600 uppercase">
                               <Calendar className="size-3.5 shrink-0" />
                               <span>{article.date}</span>
                             </div>
@@ -214,7 +214,7 @@ export default function WorldTopNews({
             })}
 
             {categoryData.length === 0 && (
-              <p className="text-sm text-gray-400">No categories found.</p>
+              <p className="text-sm text-gray-600">No categories found.</p>
             )}
 
             {/* Ad banner between regular categories and sponsored post */}
@@ -250,8 +250,8 @@ export default function WorldTopNews({
                           </div>
                         </Link>
                         <div className="mt-4">
-                          <span className="text-mini font-semibold tracking-wide text-gray-500 uppercase">
-                            {hero.category}
+                          <span className="whitespace-nowrap text-mini font-semibold tracking-wide text-gray-600 uppercase">
+                            {sponsoredCategory.category.category}
                           </span>
                           <Link href={`/article/${hero.slug}`}>
                             <h2 className="text-navy hover:text-coral mt-2 line-clamp-2 text-2xl leading-tight font-extrabold capitalize transition-colors">
@@ -260,9 +260,9 @@ export default function WorldTopNews({
                           </Link>
                           <div className="mt-2 flex flex-col gap-0.5">
                             {hero.author && (
-                              <span className="text-xs text-gray-500">By {hero.author}</span>
+                              <span className="text-xs text-gray-600">By {hero.author}</span>
                             )}
-                            <span className="text-xs text-gray-400">{hero.date}</span>
+                            <span className="text-xs text-gray-600">{hero.date}</span>
                           </div>
                         </div>
                       </article>
@@ -300,7 +300,7 @@ export default function WorldTopNews({
                       key={article.id}
                       slug={article.slug}
                       image={article.image}
-                      category={article.category}
+                      category={sidebarCategory.category.category}
                       title={article.title}
                       date={article.date}
                     />
@@ -335,14 +335,14 @@ export default function WorldTopNews({
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                        <span className="text-xs font-bold tracking-wider text-gray-600 uppercase">
                           Magazine
                         </span>
-                        <h4 className="text-navy group-hover:text-coral mt-0.5 line-clamp-2 text-sm leading-snug font-bold transition-colors">
+                        <h3 className="text-navy group-hover:text-coral mt-0.5 line-clamp-2 text-sm leading-snug font-bold transition-colors">
                           {mag.title}
-                        </h4>
+                        </h3>
                         {mag.publishDate && (
-                          <p className="mt-1 flex items-center gap-1 text-xs text-gray-400">
+                          <p className="mt-1 flex items-center gap-1 text-xs text-gray-600">
                             <Calendar className="size-3" />
                             {mag.publishDate}
                           </p>
@@ -352,7 +352,7 @@ export default function WorldTopNews({
                   ))}
                   <Link
                     href="/magazine"
-                    className="text-coral inline-flex items-center gap-1 text-xs font-bold hover:underline"
+                    className="text-navy inline-flex items-center gap-1 text-xs font-bold hover:underline"
                   >
                     View all editions <ArrowRight className="size-3" />
                   </Link>
@@ -382,14 +382,14 @@ export default function WorldTopNews({
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                        <span className="text-xs font-bold tracking-wider text-gray-600 uppercase">
                           Project
                         </span>
-                        <h4 className="text-navy mt-0.5 line-clamp-2 text-sm leading-snug font-bold">
+                        <h3 className="text-navy mt-0.5 line-clamp-2 text-sm leading-snug font-bold">
                           {p.title}
-                        </h4>
+                        </h3>
                         {p.description && (
-                          <p className="mt-0.5 line-clamp-2 text-xs text-gray-500">
+                          <p className="mt-0.5 line-clamp-2 text-xs text-gray-600">
                             {p.description}
                           </p>
                         )}
@@ -422,14 +422,14 @@ export default function WorldTopNews({
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                        <span className="text-xs font-bold tracking-wider text-gray-600 uppercase">
                           Report
                         </span>
                         <h4 className="text-navy mt-0.5 line-clamp-2 text-sm leading-snug font-bold">
                           {r.title}
                         </h4>
                         {r.date && (
-                          <p className="mt-1 flex items-center gap-1 text-xs text-gray-400">
+                          <p className="mt-1 flex items-center gap-1 text-xs text-gray-600">
                             <Calendar className="size-3" />
                             {r.date}
                           </p>

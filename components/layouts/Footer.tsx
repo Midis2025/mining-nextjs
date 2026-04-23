@@ -3,6 +3,7 @@ import BrandLogo from "./BrandLogo";
 import Container from "../ui/Container";
 import { contentLinks, profileLinks, companyLinks } from "@/config/content/footer";
 import { SOCIAL_LINKS } from "@/config/constants";
+import { getSocialIcon } from "@/config/content/social-icons";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -87,20 +88,20 @@ export default function Footer() {
               <div className="bg-coral mb-2 h-1 w-8" />
               <h3 className="text-navy text-xl font-extrabold capitalize">Follow Us</h3>
             </div>
-            <ul className="space-y-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {SOCIAL_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-coral text-sm font-medium text-gray-700 capitalize transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
+                <a
+                  key={link.key}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.label}
+                  className="hover:text-coral -m-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-3 text-gray-500 transition-colors"
+                >
+                  {getSocialIcon(link.key, 16)}
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 

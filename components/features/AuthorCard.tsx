@@ -41,7 +41,7 @@ export default function AuthorCard({
         </div>
         <div>
           <p className="text-brand-ink font-semibold">{name}</p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-600">
             {role} • {date}
           </p>
         </div>
@@ -51,7 +51,7 @@ export default function AuthorCard({
         <button
           type="button"
           onClick={handleShare}
-          className="hover:border-brand-gold hover:text-brand-gold flex size-10 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition-colors"
+          className="hover:border-brand-gold hover:text-brand-gold flex size-10 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-colors"
           aria-label="Share article"
         >
           <Share2 size={16} />

@@ -55,7 +55,7 @@ export default function TableOfContents({ sections = defaultSections }: TableOfC
       <div className="border-r border-gray-100 pr-6">
         <div className="mb-6">
           <h2 className="text-brand-ink text-sm font-bold">TABLE OF CONTENTS</h2>
-          <p className="mt-1 text-xs tracking-wider text-gray-500 uppercase">Article Sections</p>
+          <p className="mt-1 text-xs tracking-wider text-gray-600 uppercase">Article Sections</p>
         </div>
 
         <ul className="space-y-4">
@@ -68,11 +68,11 @@ export default function TableOfContents({ sections = defaultSections }: TableOfC
                   className={`flex w-full items-center gap-2 border-l-2 pl-4 text-left text-xs tracking-wider uppercase transition-colors ${
                     isActive
                       ? "border-brand-ink text-brand-ink font-semibold"
-                      : "hover:text-brand-ink border-transparent text-gray-500"
+                      : "hover:text-brand-ink border-transparent text-gray-600"
                   }`}
                 >
                   {section.icon && (
-                    <span className={isActive ? "text-brand-ink" : "text-gray-400"}>
+                    <span className={isActive ? "text-brand-ink" : "text-gray-600"}>
                       {section.icon}
                     </span>
                   )}

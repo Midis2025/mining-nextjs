@@ -36,17 +36,17 @@ export default async function ProjectsSection() {
               </div>
 
               <div className="min-w-0 flex-1">
-                <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                <span className="text-xs font-bold tracking-wider text-gray-600 uppercase">
                   Project
                 </span>
                 <h3 className="text-navy mt-1 line-clamp-2 text-sm leading-snug font-bold">
                   {project.title}
                 </h3>
                 {project.description && (
-                  <p className="mt-1 line-clamp-2 text-xs text-gray-500">{project.description}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-gray-600">{project.description}</p>
                 )}
                 {project.author && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs text-gray-400">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs text-gray-600">
                     <Calendar className="size-3.5" />
                     {project.author}
                   </p>

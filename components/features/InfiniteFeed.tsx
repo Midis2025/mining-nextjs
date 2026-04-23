@@ -42,13 +42,13 @@ function ArticleRow({ article }: { article: FeedArticle }) {
             <Link href={`/article/${article.slug}`}>{article.title}</Link>
           </h3>
           {article.excerpt && (
-            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-500">
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-600">
               {article.excerpt}
             </p>
           )}
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-semibold tracking-wide text-gray-400 uppercase">
+        <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-semibold tracking-wide text-gray-600 uppercase">
           <span className="flex items-center gap-1">
             <CalendarDays className="size-3.5" />
             {article.date}
@@ -152,7 +152,7 @@ export default function InfiniteFeed({
   if (items.length === 0) {
     if (type === "article") {
       return (
-        <p className="py-12 text-center text-sm text-gray-400">
+        <p className="py-12 text-center text-sm text-gray-600">
           No articles found for this category.
         </p>
       );
@@ -163,7 +163,7 @@ export default function InfiniteFeed({
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <span className="text-xs font-bold tracking-widest text-gray-400 uppercase">
+        <span className="text-xs font-bold tracking-widest text-gray-600 uppercase">
           {initialTotal} item{initialTotal !== 1 ? "s" : ""}
         </span>
       </div>
@@ -225,7 +225,7 @@ export default function InfiniteFeed({
       {loading && (
         <div className="flex items-center justify-center gap-2 py-10">
           <Loader2 className="text-coral size-5 animate-spin" />
-          <span className="text-sm font-medium text-gray-400">Loading more…</span>
+          <span className="text-sm font-medium text-gray-600">Loading more…</span>
         </div>
       )}
 

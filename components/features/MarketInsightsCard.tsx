@@ -21,7 +21,7 @@ export default function MarketInsightsCard({
   return (
     <div className="rounded-lg border border-gray-200 bg-white">
       <div className="border-b border-gray-100 p-4">
-        <h3 className="text-xs font-semibold tracking-wider text-gray-500 uppercase">
+        <h3 className="text-xs font-semibold tracking-wider text-gray-600 uppercase">
           Market Insights
         </h3>
       </div>
@@ -39,15 +39,15 @@ export default function MarketInsightsCard({
 
         <div className="mt-4 space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-500">Market Cap:</span>
+            <span className="text-gray-600">Market Cap:</span>
             <span className="text-brand-ink font-semibold">{company.marketCap}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-500">52W Range:</span>
+            <span className="text-gray-600">52W Range:</span>
             <span className="text-brand-ink font-semibold">{company.priceRange}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-500">Stage:</span>
+            <span className="text-gray-600">Stage:</span>
             <Link href="#" className="text-brand-gold font-semibold hover:underline">
               {company.stage}
             </Link>
@@ -61,7 +61,7 @@ export default function MarketInsightsCard({
       </div>
 
       <div className="p-4">
-        <h4 className="mb-3 text-xs font-semibold tracking-wider text-gray-500 uppercase">
+        <h4 className="mb-3 text-xs font-semibold tracking-wider text-gray-600 uppercase">
           Related Companies
         </h4>
         <div className="flex flex-wrap gap-2">

@@ -132,7 +132,7 @@ export default async function ServiceDetailPage({
                 <h4 className="mb-4 text-xl font-black tracking-tighter text-white uppercase">
                   {item.title}
                 </h4>
-                <p className="text-sm leading-relaxed font-medium text-gray-400">{item.desc}</p>
+                <p className="text-sm leading-relaxed font-medium text-gray-600">{item.desc}</p>
               </div>
             ))}
           </div>

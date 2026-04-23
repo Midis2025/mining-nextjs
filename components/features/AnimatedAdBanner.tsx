@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { Advertisement } from "@/services/api/advertisements";
+import { cn } from "@/lib/utils";
 
 interface AnimatedAdBannerProps {
   ads: Advertisement[];
@@ -54,7 +55,9 @@ export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBann
           return (
             <div
               key={ad.id}
-              className="absolute inset-0 overflow-hidden rounded-lg shadow-md"
+              className={cn("absolute inset-0 overflow-hidden rounded-lg shadow-md", {
+                "pointer-events-none": !isTop
+              })}
               style={{
                 zIndex,
                 transform: `translateX(${translateX}) translateY(${translateY}) scale(${scale})`,
@@ -71,6 +74,8 @@ export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBann
                 rel="noopener noreferrer"
                 className="relative block h-full w-full"
                 aria-label={ad.altText}
+                tabIndex={isTop ? 0 : -1}
+                aria-hidden={!isTop}
               >
                 <Image
                   src={ad.image}
@@ -100,13 +105,17 @@ export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBann
                   setIsExiting(false);
                 }, 450);
               }}
-              className="h-1.5 rounded-full transition-all duration-300"
-              style={{
-                width: i === currentIndex ? "1.5rem" : "0.375rem",
-                backgroundColor:
-                  i === currentIndex ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.45)",
-              }}
-            />
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center"
+            >
+              <span
+                className="h-1.5 rounded-full transition-all duration-300"
+                style={{
+                  width: i === currentIndex ? "1.5rem" : "0.375rem",
+                  backgroundColor:
+                    i === currentIndex ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.45)",
+                }}
+              />
+            </button>
           ))}
         </div>
       )}

@@ -102,7 +102,7 @@ export default function DocumentCard({
 
         <div className="flex flex-1 flex-col p-4">
           {description && (
-            <p className="line-clamp-3 text-xs leading-relaxed text-gray-500">{description}</p>
+            <p className="line-clamp-3 text-xs leading-relaxed text-gray-600">{description}</p>
           )}
 
           <div className="mt-auto flex items-center justify-between pt-4">
@@ -137,7 +137,7 @@ export default function DocumentCard({
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              className="hover:text-navy absolute top-4 right-4 z-10 rounded-full bg-gray-100 p-2 text-gray-500 transition-colors hover:bg-gray-200"
+              className="hover:text-navy absolute top-4 right-4 z-10 rounded-full bg-gray-100 p-2 text-gray-600 transition-colors hover:bg-gray-200"
               onClick={() => setIsOpen(false)}
             >
               <X className="size-5" />

@@ -53,7 +53,7 @@ export default async function NewsletterPage({ searchParams }: PageProps) {
           {newsletters.length === 0 ? (
             <div className="mt-12 flex flex-col items-center gap-3 py-20 text-center">
               <FileText className="size-12 text-gray-300" />
-              <p className="text-sm font-semibold text-gray-400">
+              <p className="text-sm font-semibold text-gray-600">
                 No newsletters found{activeSlug ? " for this category" : ""}.
               </p>
             </div>

@@ -102,7 +102,7 @@ export default function MagazineFlipBook({
     return (
       <div className="flex flex-col items-center gap-4 py-16 text-center">
         <BookOpen className="size-14 text-gray-300" />
-        <p className="text-sm text-gray-400">No PDF available for this edition.</p>
+        <p className="text-sm text-gray-600">No PDF available for this edition.</p>
         {fallbackLink && (
           <a
             href={fallbackLink}
@@ -121,7 +121,7 @@ export default function MagazineFlipBook({
   return (
     <div className="flex w-full flex-col items-center gap-6">
       {loading && !error && (
-        <div className="flex items-center gap-2 text-gray-400">
+        <div className="flex items-center gap-2 text-gray-600">
           <Loader2 className="size-5 animate-spin" />
           <span className="text-sm">Loading PDF…</span>
         </div>
@@ -130,7 +130,7 @@ export default function MagazineFlipBook({
       {error && (
         <div className="flex flex-col items-center gap-3 py-10 text-center">
           <BookOpen className="size-12 text-gray-300" />
-          <p className="text-sm text-gray-500">Unable to load the PDF.</p>
+          <p className="text-sm text-gray-600">Unable to load the PDF.</p>
           <a
             href={pdfUrl}
             download
@@ -212,7 +212,7 @@ export default function MagazineFlipBook({
                   <ChevronLeft className="size-5" />
                 </button>
 
-                <span className="min-w-[180px] text-center text-sm font-medium text-gray-500">
+                <span className="min-w-[180px] text-center text-sm font-medium text-gray-600">
                   {spreadLabel(rawIdx, numPages)}
                 </span>
 
@@ -228,7 +228,7 @@ export default function MagazineFlipBook({
               </div>
 
               <div className="flex items-center gap-4">
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-600">
                   Click the page edge or use arrows to flip
                 </p>
                 <a

@@ -32,7 +32,7 @@ export default async function NewsletterReaderPage({ params }: ReaderProps) {
           <div className="text-center">
             <BookOpen className="mx-auto size-16 text-gray-300" />
             <h1 className="text-navy mt-4 text-2xl font-bold">Newsletter Not Found</h1>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-gray-600">
               This newsletter doesn&apos;t exist or has been removed.
             </p>
             <Link
@@ -60,12 +60,12 @@ export default async function NewsletterReaderPage({ params }: ReaderProps) {
         <div className="mb-6 flex items-center justify-between">
           <Link
             href="/newsletter"
-            className="hover:text-coral inline-flex items-center gap-2 text-sm text-gray-500 transition-colors"
+            className="hover:text-coral inline-flex items-center gap-2 text-sm text-gray-600 transition-colors"
           >
             <ArrowLeft className="size-4" />
             Back to Newsletters
           </Link>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-gray-600">
             {newsletter.date && `Published ${newsletter.date}`}
           </p>
         </div>

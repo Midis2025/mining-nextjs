@@ -12,9 +12,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     const variants = {
       default:
-        "rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-700 placeholder:text-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-sand/50",
+        "rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-700 placeholder:text-gray-600 focus:border-brand-gold focus:ring-2 focus:ring-brand-sand/50",
       underline:
-        "border-b border-gray-300 pb-3 text-foreground placeholder:text-gray-500 focus:border-brand-gold",
+        "border-b border-gray-300 pb-3 text-foreground placeholder:text-gray-600 focus:border-brand-gold",
     };
 
     const errorStyles = error ? "border-red-500 focus:border-red-500 focus:ring-red-500/50" : "";

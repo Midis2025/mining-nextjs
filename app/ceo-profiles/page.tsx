@@ -32,7 +32,7 @@ export default async function CeoProfilesPage() {
           {profiles.length === 0 ? (
             <div className="flex flex-col items-center gap-3 py-24 text-center">
               <User className="size-12 text-gray-300" />
-              <p className="text-sm text-gray-400">No CEO profiles found.</p>
+              <p className="text-sm text-gray-600">No CEO profiles found.</p>
             </div>
           ) : (
             <InfiniteFeed

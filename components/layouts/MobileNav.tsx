@@ -73,7 +73,7 @@ export default function MobileNav({ categories }: MobileNavProps) {
           <h2 className="text-navy text-xl font-black tracking-widest uppercase">Navigation</h2>
           <button
             onClick={closeMenu}
-            className="hover:text-coral rounded-full p-2 text-gray-400 transition-all hover:bg-red-50 hover:rotate-90 active:scale-95"
+            className="hover:text-coral rounded-full p-3 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-gray-600 transition-all hover:bg-red-50 hover:rotate-90 active:scale-95"
             aria-label="Close menu"
           >
             <X className="size-6" />

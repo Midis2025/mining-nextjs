@@ -8,9 +8,9 @@
   --brand-cream: #efe2c4;
   --brand-navy: #081121; /* ★ Royal Blue – Trending bar & primary dark bg */
   --brand-beige: #f2ede6;
-  --brand-body: #8f8c89; /* ★ Grey – body / paragraph text */
+  --brand-body: #4b5563; /* ★ Grey – body / paragraph text (updated for WCAG AA contrast) */
   --brand-ticker-bg: #d3daf2; /* ★ Light Blue – Latest News ticker band */
-  --brand-meta: #9d9994; /* ★ Light Grey – date, time & metadata labels */
+  --brand-meta: #4b5563; /* ★ Light Grey – date, time & metadata labels (updated for WCAG AA contrast) */
 
   --background: #ffffff;
   --foreground: var(--brand-body);
@@ -175,4 +175,17 @@ html {
 .animate-gradient-x {
   background-size: 200% 200%;
   animation: gradient-x 5s ease infinite;
+}
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-slide-in {
+  animation: fade-slide-in 0.5s ease 0.15s both;
 }

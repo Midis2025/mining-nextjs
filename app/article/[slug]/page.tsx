@@ -34,7 +34,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <Container>
           <div className="text-center">
             <h1 className="text-4xl font-bold text-navy">Article Not Found</h1>
-            <p className="mt-4 text-gray-500">
+            <p className="mt-4 text-gray-600">
               The article you&apos;re looking for doesn&apos;t exist.
             </p>
             <Link
@@ -71,7 +71,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <Container>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-coral"
+          className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-coral"
         >
           <ArrowLeft size={16} />
           Back to Articles
@@ -126,7 +126,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <div className="min-w-0 flex-1">
 
                 {/* Mobile: date + read time */}
-                <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-gray-500 lg:hidden">
+                <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-gray-600 lg:hidden">
                   {article.date && (
                     <span className="flex items-center gap-1.5">
                       <Calendar className="size-4" />
@@ -151,7 +151,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     dangerouslySetInnerHTML={{ __html: processedBody }}
                   />
                 ) : (
-                  <p className="italic text-gray-400">No article body available.</p>
+                  <p className="italic text-gray-600">No article body available.</p>
                 )}
 
                 <footer className="mt-12 border-t border-gray-200 pt-8">
@@ -176,7 +176,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   .slice(0, 4)
                   .map((a) => (
                     <article key={a.id} className="group border-b border-gray-200 py-4 last:border-b-0">
-                      <span className="text-xs text-gray-400">{a.date}</span>
+                      <span className="text-xs text-gray-600">{a.date}</span>
                       <Link href={`/article/${a.slug}`}>
                         <h4 className="mt-1 text-sm font-bold capitalize leading-snug text-navy transition-colors group-hover:text-coral">
                           {a.title}

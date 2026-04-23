@@ -36,17 +36,17 @@ export default async function ReportsSection() {
               </div>
 
               <div className="min-w-0 flex-1">
-                <span className="text-xs font-bold tracking-wider text-gray-400 uppercase">
+                <span className="text-xs font-bold tracking-wider text-gray-600 uppercase">
                   Report
                 </span>
                 <h3 className="text-navy mt-1 line-clamp-2 text-sm leading-snug font-bold">
                   {report.title}
                 </h3>
                 {report.description && (
-                  <p className="mt-1 line-clamp-2 text-xs text-gray-500">{report.description}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-gray-600">{report.description}</p>
                 )}
                 {report.date && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs text-gray-400">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs text-gray-600">
                     <Calendar className="size-3.5" />
                     {report.date}
                   </p>

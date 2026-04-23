@@ -75,8 +75,8 @@ export default function ArticleLeftSidebar({
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-navy">{author}</p>
-          <p className="text-xs text-gray-500">{role}</p>
-          <p className="mt-0.5 text-xs text-gray-400">{date}</p>
+          <p className="text-xs text-gray-600">{role}</p>
+          <p className="mt-0.5 text-xs text-gray-600">{date}</p>
         </div>
       </div>
 
@@ -86,7 +86,7 @@ export default function ArticleLeftSidebar({
           type="button"
           onClick={handleShare}
           aria-label="Share article"
-          className="flex size-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition-colors hover:border-coral hover:text-coral"
+          className="flex size-9 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-colors hover:border-coral hover:text-coral"
         >
           <Share2 size={15} />
         </button>

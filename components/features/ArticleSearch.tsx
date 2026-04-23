@@ -86,7 +86,7 @@ export default function ArticleSearch() {
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-gray-100 px-4 py-2">
+      <div className="flex items-center gap-2 border-b border-gray-300 pb-2 transition-colors focus-within:border-brand-gold">
         {loading ? (
           <Loader2 className="size-4 shrink-0 animate-spin text-gray-400" />
         ) : (
@@ -100,7 +100,7 @@ export default function ArticleSearch() {
           placeholder="Search articles..."
           aria-label="Search articles"
           autoComplete="off"
-          className="w-40 bg-transparent text-sm text-gray-700 placeholder:text-gray-500 focus:outline-none"
+          className="w-40 bg-transparent text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none"
         />
         {query && (
           <button
@@ -117,42 +117,53 @@ export default function ArticleSearch() {
       {open && (
         <div className="absolute top-full left-0 z-50 mt-2 w-80 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
           {results.length === 0 ? (
-            <p className="px-4 py-5 text-center text-sm text-gray-400">
+            <p className="px-4 py-4 text-center text-sm text-gray-500">
               No articles found for &ldquo;{query}&rdquo;
             </p>
           ) : (
-            <ul>
-              {results.map((article) => (
-                <li key={article.documentId}>
-                  <button
-                    type="button"
-                    onClick={() => handleSelect(article.documentId)}
-                    className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-gray-50"
-                  >
-                    {article.image && (
-                      <div className="relative size-12 shrink-0 overflow-hidden rounded-md bg-gray-100">
-                        <Image
-                          src={article.image}
-                          alt={article.title}
-                          fill
-                          className="object-cover"
-                          sizes="48px"
-                        />
+            <>
+              <ul className="max-h-64 overflow-y-auto overscroll-contain divide-y divide-gray-100">
+                {results.slice(0, 4).map((article) => (
+                  <li key={article.documentId}>
+                    <button
+                      type="button"
+                      onClick={() => handleSelect(article.documentId)}
+                      className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-gray-50"
+                    >
+                      {article.image && (
+                        <div className="relative size-10 shrink-0 overflow-hidden rounded-md bg-gray-100">
+                          <Image
+                            src={article.image}
+                            alt={article.title}
+                            fill
+                            className="object-cover"
+                            sizes="40px"
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <p className="text-coral text-[10px] font-bold tracking-wider uppercase">
+                          {article.category}
+                        </p>
+                        <p className="text-navy mt-0.5 line-clamp-1 text-sm font-semibold leading-snug">
+                          {article.title}
+                        </p>
+                        {article.date && (
+                          <p className="mt-0.5 text-xs text-gray-400">{article.date}</p>
+                        )}
                       </div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="text-coral text-xs font-bold tracking-wider uppercase">
-                        {article.category}
-                      </p>
-                      <p className="text-navy mt-0.5 line-clamp-2 text-sm leading-snug font-semibold">
-                        {article.title}
-                      </p>
-                      {article.date && <p className="mt-1 text-xs text-gray-400">{article.date}</p>}
-                    </div>
-                  </button>
-                </li>
-              ))}
-            </ul>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {results.length > 4 && (
+                <div className="border-t border-gray-100 px-4 py-2.5 text-center">
+                  <span className="text-xs text-gray-400">
+                    Showing 4 of {results.length} results
+                  </span>
+                </div>
+              )}
+            </>
           )}
         </div>
       )}

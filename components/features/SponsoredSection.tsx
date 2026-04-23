@@ -25,15 +25,15 @@ function SidebarItem({ article }: { article: NewsArticle }) {
         />
       </Link>
       <div className="min-w-0 flex-1">
-        <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+        <span className="text-xs font-semibold tracking-wide text-gray-600 uppercase">
           {article.category}
         </span>
         <Link href={`/article/${article.slug}`}>
-          <h4 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-sm leading-snug font-semibold capitalize transition-colors">
+          <h3 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-sm leading-snug font-semibold capitalize transition-colors">
             {article.title}
-          </h4>
+          </h3>
         </Link>
-        <span className="mt-1.5 block text-xs text-gray-400">{article.date}</span>
+        <span className="mt-1.5 block text-xs text-gray-600">{article.date}</span>
       </div>
     </article>
   );
@@ -67,7 +67,7 @@ export default function SponsoredSection({ articles }: SponsoredSectionProps) {
               </div>
             </Link>
             <div className="mt-4">
-              <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <span className="text-xs font-semibold tracking-wide text-gray-600 uppercase">
                 {featured.category}
               </span>
               <Link href={`/article/${featured.slug}`}>
@@ -75,7 +75,7 @@ export default function SponsoredSection({ articles }: SponsoredSectionProps) {
                   {featured.title}
                 </h2>
               </Link>
-              <span className="mt-2 block text-xs text-gray-400">{featured.date}</span>
+              <span className="mt-2 block text-xs text-gray-600">{featured.date}</span>
             </div>
           </article>
 

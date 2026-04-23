@@ -37,7 +37,7 @@ export default function SubmitNewsPage() {
                   onClick={() => setBillingCycle(cycle)}
                   className={`rounded-lg px-8 py-3 text-micro font-black tracking-[0.2em] uppercase transition-all duration-300 ${billingCycle === cycle
                     ? "bg-brand-gold shadow-brand-gold/20 scale-105 text-white shadow-lg"
-                    : "hover:text-navy text-gray-400"
+                    : "hover:text-navy text-gray-600"
                     }`}
                 >
                   {cycle}
@@ -64,7 +64,7 @@ export default function SubmitNewsPage() {
                       ${plan.price[billingCycle]}
                     </span>
                   </div>
-                  <p className="mt-3 text-[9px] font-black tracking-widest text-gray-400 uppercase">
+                  <p className="mt-3 text-[9px] font-black tracking-widest text-gray-600 uppercase">
                     per distribution cycle
                   </p>
                 </div>
@@ -110,7 +110,7 @@ export default function SubmitNewsPage() {
                       ${plan.price[billingCycle]}
                     </span>
                   </div>
-                  <p className="mt-3 text-[9px] font-black tracking-widest text-gray-400 uppercase">
+                  <p className="mt-3 text-[9px] font-black tracking-widest text-gray-600 uppercase">
                     per distribution cycle
                   </p>
                 </div>
@@ -169,7 +169,7 @@ export default function SubmitNewsPage() {
                   <h4 className="text-navy group-hover:text-brand-gold mb-4 text-xl font-black tracking-tighter uppercase transition-colors">
                     {item.title}
                   </h4>
-                  <p className="mx-auto max-w-[250px] text-sm leading-relaxed font-medium text-gray-500">
+                  <p className="mx-auto max-w-[250px] text-sm leading-relaxed font-medium text-gray-600">
                     {item.desc}
                   </p>
                 </div>
@@ -221,7 +221,7 @@ export default function SubmitNewsPage() {
               <h3 className="mb-4 text-3xl font-black tracking-tighter text-white uppercase lg:text-4xl">
                 Looking for marketing services?
               </h3>
-              <p className="text-sm font-bold text-gray-400">
+              <p className="text-sm font-bold text-gray-600">
                 Our expert team is standing by to help you craft the perfect distribution strategy.
               </p>
             </div>
