@@ -3,11 +3,10 @@ import type { MetalPrice } from "@/services/api/metal-prices";
 
 export default async function Ticker() {
   const metals = await getMetalPrices();
-  const precious = metals.filter((m) => m.group === "precious");
 
-  if (precious.length === 0) return null;
+  if (metals.length === 0) return null;
 
-  const items = [...precious, ...precious];
+  const items = [...metals, ...metals];
 
   return (
     <div className="flex w-full items-stretch overflow-hidden border-b border-gray-200">

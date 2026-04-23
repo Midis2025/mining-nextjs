@@ -14,11 +14,17 @@ export interface MetalPrice {
   direction: "up" | "down" | "neutral";
 }
 
-interface MetalApiResponse {
-  success: boolean;
-  base: string;
-  timestamp: number;
-  rates: Record<string, number>;
+interface RapidApiEntry {
+  current?: number;
+  prev?: number;
+  open?: number;
+  high?: number;
+  low?: number;
+}
+
+interface RapidApiResponse {
+  success?: boolean;
+  rates?: Record<string, RapidApiEntry>;
 }
 
 interface MetalMeta {
@@ -178,10 +184,19 @@ const METAL_META: Record<string, MetalMeta> = {
   },
 };
 
-const FREE_CURRENCIES = Object.entries(METAL_META)
-  .filter(([, m]) => m.free)
-  .map(([sym]) => sym)
-  .join(",");
+// Maps RapidAPI symbol names → our METAL_META keys
+const SYMBOL_MAP: Record<string, string> = {
+  XAU: "XAU",
+  XAG: "XAG",
+  XPD: "XPD",
+  XPT: "XPT",
+  XCU: "XCU",
+  NI: "XNI",
+  ZNC: "XZN",
+  ALU: "XAL",
+};
+
+const RAPIDAPI_SYMBOLS = Object.keys(SYMBOL_MAP).join(",");
 
 function formatPrice(price: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -190,19 +205,6 @@ function formatPrice(price: number): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(price);
-}
-
-function yesterdayDateString(): string {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return d.toISOString().split("T")[0];
-}
-
-function extractPrice(rates: Record<string, number>, symbol: string): number {
-  const directKey = `USD${symbol}`;
-  if (rates[directKey] && rates[directKey] > 0) return rates[directKey];
-  if (rates[symbol] && rates[symbol] > 0) return 1 / rates[symbol];
-  return 0;
 }
 
 function fallback(): MetalPrice[] {
@@ -224,55 +226,68 @@ function fallback(): MetalPrice[] {
 }
 
 export async function getMetalPrices(): Promise<MetalPrice[]> {
-  const apiKey = process.env.METAL_PRICE_API_KEY;
+  const apiKey = process.env.RAPIDAPI_METALS_KEY;
   if (!apiKey) return fallback();
 
   try {
-    const yesterday = yesterdayDateString();
+    const res = await fetch(
+      `https://metals-apised.p.rapidapi.com/v1/market-data?symbols=${RAPIDAPI_SYMBOLS}&base=USD`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "x-rapidapi-host": "metals-apised.p.rapidapi.com",
+          "x-rapidapi-key": apiKey,
+        },
+        // 4-hour cache → 6 calls/day × 30 days = 180 calls/month (within 200 limit)
+        next: { revalidate: 14400 },
+      }
+    );
 
-    const [todayRes, yestRes] = await Promise.all([
-      fetch(
-        `https://api.metalpriceapi.com/v1/latest?api_key=${apiKey}&base=USD&currencies=${FREE_CURRENCIES}`,
-        { next: { revalidate: 43200 } } // 12 h → 60 req/month
-      ),
-      fetch(
-        `https://api.metalpriceapi.com/v1/${yesterday}?api_key=${apiKey}&base=USD&currencies=${FREE_CURRENCIES}`,
-        { next: { revalidate: 86400 } } // 24 h → 30 req/month
-      ),
-    ]);
+    if (!res.ok) return fallback();
 
-    if (!todayRes.ok) return fallback();
+    const json: RapidApiResponse = await res.json();
+    if (!json.success || !json.rates) return fallback();
 
-    const todayData: MetalApiResponse = await todayRes.json();
-    if (!todayData.success || !todayData.rates) return fallback();
+    const entries = json.rates;
 
-    const yestRates: Record<string, number> = yestRes.ok
-      ? (((await yestRes.json()) as MetalApiResponse).rates ?? {})
-      : {};
+    return Object.entries(SYMBOL_MAP).map(([apiSymbol, metaKey]) => {
+      const meta = METAL_META[metaKey];
+      if (!meta) return null;
 
-    return Object.entries(METAL_META).map(([symbol, meta]) => {
-      const price = extractPrice(todayData.rates, symbol);
-      const prevPrice = extractPrice(yestRates, symbol);
+      const entry = entries[apiSymbol];
+      const price = entry?.current ?? 0;
+      const prev = entry?.prev ?? 0;
 
-      const diff = price > 0 && prevPrice > 0 ? price - prevPrice : null;
-      const pct = diff !== null && prevPrice > 0 ? (diff / prevPrice) * 100 : null;
+      const rawChange = price > 0 && prev > 0 ? price - prev : null;
+      const pct = rawChange !== null && prev > 0 ? (rawChange / prev) * 100 : null;
 
       return {
         name: meta.name,
-        symbol,
+        symbol: metaKey,
         element: meta.element,
         atomicNumber: meta.atomicNumber,
         price: price > 0 ? formatPrice(price) : "—",
         unit: meta.unit,
         bgColor: meta.bgColor,
         textColor: meta.textColor,
-        live: meta.free && price > 0,
+        live: price > 0,
         group: meta.group,
-        change: diff !== null ? (diff >= 0 ? "+" : "") + formatPrice(diff) : null,
-        changePercent: pct !== null ? (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%" : null,
-        direction: diff === null ? "neutral" : diff > 0 ? "up" : diff < 0 ? "down" : "neutral",
-      };
-    });
+        change:
+          rawChange !== null
+            ? (rawChange >= 0 ? "+" : "") + formatPrice(rawChange)
+            : null,
+        changePercent:
+          pct !== null ? (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%" : null,
+        direction:
+          rawChange === null
+            ? "neutral"
+            : rawChange > 0
+              ? "up"
+              : rawChange < 0
+                ? "down"
+                : "neutral",
+      } satisfies MetalPrice;
+    }).filter((m): m is MetalPrice => m !== null);
   } catch {
     return fallback();
   }
