@@ -1,8 +1,15 @@
 const STRAPI_URL = process.env.STRAPI_API_URL || "http://localhost:1337";
+const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN;
 
 interface FetchOptions {
   params?: Record<string, string | number | boolean>;
   next?: NextFetchRequestConfig;
+}
+
+/** Returns Authorization header only when a token is configured */
+function authHeaders(): Record<string, string> {
+  if (!STRAPI_TOKEN) return {};
+  return { Authorization: `Bearer ${STRAPI_TOKEN}` };
 }
 
 export async function strapiGet<T>(path: string, options: FetchOptions = {}): Promise<T> {
@@ -15,7 +22,10 @@ export async function strapiGet<T>(path: string, options: FetchOptions = {}): Pr
   }
 
   const res = await fetch(url.toString(), {
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...authHeaders(),
+    },
     next: options.next ?? { revalidate: 60 },
   });
 
@@ -26,7 +36,11 @@ export async function strapiGet<T>(path: string, options: FetchOptions = {}): Pr
   return res.json() as Promise<T>;
 }
 
-export async function strapiPost<T>(path: string, body: Record<string, unknown>, options: FetchOptions = {}): Promise<T> {
+export async function strapiPost<T>(
+  path: string,
+  body: Record<string, unknown>,
+  options: FetchOptions = {}
+): Promise<T> {
   const url = new URL(`${STRAPI_URL}/api${path}`);
 
   if (options.params) {
@@ -37,9 +51,11 @@ export async function strapiPost<T>(path: string, body: Record<string, unknown>,
 
   const res = await fetch(url.toString(), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...authHeaders(),
+    },
     body: JSON.stringify(body),
-    // next configs not usually applied to POST but allowing it just in case
     ...(options.next && { next: options.next }),
   });
 
@@ -49,6 +65,7 @@ export async function strapiPost<T>(path: string, body: Record<string, unknown>,
 
   return res.json() as Promise<T>;
 }
+
 export function getStrapiImageUrl(url: string | null | undefined): string {
   if (!url) return "";
   if (url.startsWith("http")) return url;
