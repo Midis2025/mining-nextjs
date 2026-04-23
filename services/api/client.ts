@@ -26,7 +26,7 @@ export async function strapiGet<T>(path: string, options: FetchOptions = {}): Pr
   return res.json() as Promise<T>;
 }
 
-export async function strapiPost<T>(path: string, body: Record<string, any>, options: FetchOptions = {}): Promise<T> {
+export async function strapiPost<T>(path: string, body: Record<string, unknown>, options: FetchOptions = {}): Promise<T> {
   const url = new URL(`${STRAPI_URL}/api${path}`);
 
   if (options.params) {

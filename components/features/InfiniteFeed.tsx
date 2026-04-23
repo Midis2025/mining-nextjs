@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Loader2, CalendarDays, User } from "lucide-react";
 import { useInfiniteFeed } from "@/hooks/useInfiniteFeed";
 import DocumentCard from "@/components/ui/DocumentCard";
-import type { NewsArticle } from "@/services/api/news";
+
 import { fetchMoreArticles } from "@/app/actions/news";
 import {
   fetchMoreCeoProfiles,

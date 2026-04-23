@@ -74,57 +74,21 @@ function EditorCard({
   );
 }
 
-const FALLBACK_EDITOR_ARTICLES: EditorCard[] = [
-  {
-    slug: "",
-    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400",
-    category: "Sports",
-    title: "Everything Developers Must Know About Figma",
-    date: "27 August, 2024",
-    readTime: "20 Mins",
-    hasVideo: true,
-  },
-  {
-    slug: "",
-    image: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=400",
-    category: "Tech",
-    title: "Phone Numbers For Web Designers",
-    date: "27 August, 2024",
-    readTime: "20 Mins",
-  },
-  {
-    slug: "",
-    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400",
-    category: "Food",
-    title: "How To Create Dynamic Donut Tailwind React",
-    date: "27 August, 2024",
-    readTime: "20 Mins",
-    hasVideo: true,
-  },
-  {
-    slug: "",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400",
-    category: "News",
-    title: "An Introduction To Context Propagation In JavaScript",
-    date: "27 August, 2024",
-    readTime: "20 Mins",
-  },
-];
-
 export default function EditorsPicks({ articles = [] }: EditorsPicksProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const mappedArticles: EditorCard[] =
-    articles.length > 0
-      ? articles.map((a) => ({
-          slug: a.slug,
-          image: a.image,
-          category: a.category,
-          title: a.title,
-          date: a.date,
-          readTime: a.readTime,
-        }))
-      : FALLBACK_EDITOR_ARTICLES;
+  if (!articles || articles.length === 0) {
+    return null;
+  }
+
+  const mappedArticles: EditorCard[] = articles.map((a) => ({
+    slug: a.slug,
+    image: a.image,
+    category: a.category,
+    title: a.title,
+    date: a.date,
+    readTime: a.readTime,
+  }));
 
   const displayArticles = mappedArticles;
   const canPaginate = displayArticles.length > 4;

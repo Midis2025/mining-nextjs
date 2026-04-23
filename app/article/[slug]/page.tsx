@@ -53,7 +53,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const tocItems = extractTOCFromHTML(article.body);
   const processedBody = injectHeadingIds(article.body);
 
-  let moreArticles = await getNewsByCategory(article.categorySlug, 6);
+  const moreArticles = await getNewsByCategory(article.categorySlug, 6);
   let filteredArticles = moreArticles.filter((a) => a.documentId !== slug);
 
   if (filteredArticles.length === 0) {

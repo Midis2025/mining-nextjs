@@ -23,7 +23,7 @@ export default function ArticleMeta({
 
   return (
     <div
-      className={`text-brand-meta mt-3 flex w-full flex-nowrap items-center gap-4 text-xs font-semibold tracking-wide uppercase ${justifyClasses[justify]} ${className}`}
+      className={`text-brand-meta mt-3 flex w-full flex-wrap items-center gap-4 text-xs font-semibold tracking-wide uppercase ${justifyClasses[justify]} ${className}`}
     >
       {author ? (
         <div className="flex shrink-0 items-center gap-1 whitespace-nowrap">

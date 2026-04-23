@@ -1,122 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { Check } from "lucide-react";
+import Accordion from "@/components/ui/Accordion";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import PageHero from "@/components/ui/PageHero";
 import Button from "@/components/ui/Button";
 
-const pricingPlans = [
-  {
-    name: "Budget",
-    price: { monthly: "457", quarterly: "1,235", yearly: "4,385" },
-    description: "Ideal for local reach and startups.",
-    features: [
-      "Google News & Bing News",
-      "250+ Media Outlets",
-      "Social Media Sharing",
-      "Basic Analytics Report",
-      "48-Hour Turnaround",
-      "Standard Support",
-    ],
-    highlight: false,
-  },
-  {
-    name: "National",
-    price: { monthly: "853", quarterly: "2,300", yearly: "8,190" },
-    description: "Our most popular package for growing firms.",
-    features: [
-      "Everything in Budget",
-      "500+ Media Outlets",
-      "Major News Networks",
-      "Industry Specific Portals",
-      "Editorial Review",
-      "24-Hour Turnaround",
-    ],
-    highlight: true,
-  },
-  {
-    name: "AI Premium",
-    price: { monthly: "1,295", quarterly: "3,500", yearly: "12,430" },
-    description: "AI-powered reach for maximum impact.",
-    features: [
-      "Everything in National",
-      "750+ Media Outlets",
-      "AI Writing Assistant",
-      "Global Press Reach",
-      "Video Embedding",
-      "VIP Support",
-    ],
-    highlight: false,
-  },
-  {
-    name: "Multi State",
-    price: { monthly: "599", quarterly: "1,620", yearly: "5,750" },
-    description: "Targeted reach across multiple regions.",
-    features: [
-      "Regional News Focus",
-      "350+ Media Outlets",
-      "State-Level Targeting",
-      "Local Industry Reach",
-      "Detailed Regional Data",
-      "Standard Support",
-    ],
-    highlight: false,
-  },
-  {
-    name: "International",
-    price: { monthly: "2,495", quarterly: "6,740", yearly: "23,950" },
-    description: "Global distribution for major players.",
-    features: [
-      "Global News Syndication",
-      "1200+ Media Outlets",
-      "Multi-Language Support",
-      "International Press Release",
-      "Global PR Strategy",
-      "24/7 Priority Support",
-    ],
-    highlight: false,
-  },
-  {
-    name: "Custom",
-    price: { monthly: "12,495", quarterly: "33,730", yearly: "119,950" },
-    description: "Bespoke solutions for enterprise needs.",
-    features: [
-      "Tailored Distribution",
-      "Full PR Management",
-      "Dedicated Account Manager",
-      "Custom Reporting",
-      "Exclusive Media Access",
-      "Priority Placement",
-    ],
-    highlight: false,
-  },
-];
-
-const faqs = [
-  {
-    question: "Where does my news go?",
-    answer:
-      "Your news is distributed to a global network of over 1,200 media outlets, including Google News, Bing News, AP, and industry-specific portals relevant to your sector.",
-  },
-  {
-    question: "What is the typical turnaround time?",
-    answer:
-      "Standard turnaround is 48 hours. Our National and Premium plans offer accelerated distribution within 24 hours.",
-  },
-  {
-    question: "Can I track the performance of my release?",
-    answer:
-      "Yes, all plans include an analytics report. Higher-tier plans provide more granular data including regional reach and engagement metrics.",
-  },
-  {
-    question: "Do you offer editorial support?",
-    answer:
-      "Our National and International plans include editorial review to ensure your press release meets professional standards.",
-  },
-];
+import { pricingPlans, faqs } from "@/config/content/submit-news";
 
 type BillingCycle = "monthly" | "quarterly" | "yearly";
 
@@ -142,11 +35,10 @@ export default function SubmitNewsPage() {
                 <button
                   key={cycle}
                   onClick={() => setBillingCycle(cycle)}
-                  className={`rounded-lg px-8 py-3 text-micro font-black tracking-[0.2em] uppercase transition-all duration-300 ${
-                    billingCycle === cycle
-                      ? "bg-brand-gold shadow-brand-gold/20 scale-105 text-white shadow-lg"
-                      : "hover:text-navy text-gray-400"
-                  }`}
+                  className={`rounded-lg px-8 py-3 text-micro font-black tracking-[0.2em] uppercase transition-all duration-300 ${billingCycle === cycle
+                    ? "bg-brand-gold shadow-brand-gold/20 scale-105 text-white shadow-lg"
+                    : "hover:text-navy text-gray-400"
+                    }`}
                 >
                   {cycle}
                 </button>
@@ -158,11 +50,10 @@ export default function SubmitNewsPage() {
             {pricingPlans.slice(0, 3).map((plan, idx) => (
               <div
                 key={idx}
-                className={`relative flex flex-col rounded-2xl border p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${
-                  plan.highlight || billingCycle !== "monthly"
-                    ? "border-brand-gold ring-brand-gold shadow-brand-gold/5 bg-white shadow-xl ring-1"
-                    : "border-gray-100 bg-white shadow-lg"
-                }`}
+                className={`relative flex flex-col rounded-2xl border p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${plan.highlight || billingCycle !== "monthly"
+                  ? "border-brand-gold ring-brand-gold shadow-brand-gold/5 bg-white shadow-xl ring-1"
+                  : "border-gray-100 bg-white shadow-lg"
+                  }`}
               >
                 <div className="mb-10 text-center">
                   <h3 className="text-navy mb-4 text-xl font-black tracking-tighter uppercase">
@@ -193,11 +84,10 @@ export default function SubmitNewsPage() {
 
                 <Button
                   asChild
-                  className={`w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95 ${
-                    plan.highlight || billingCycle !== "monthly"
-                      ? "bg-brand-gold text-white"
-                      : "bg-navy text-white"
-                  }`}
+                  className={`w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95 ${plan.highlight || billingCycle !== "monthly"
+                    ? "bg-brand-gold text-white"
+                    : "bg-navy text-white"
+                    }`}
                 >
                   <Link href="/contact">Select Package</Link>
                 </Button>
@@ -291,28 +181,9 @@ export default function SubmitNewsPage() {
 
       {/* ── FAQ SECTION ── */}
       <section className="py-12 bg-white border-t border-gray-100">
-        <Container size="narrow">
+        <Container >
           <SectionTitle title="Common Questions" className="mb-12" />
-          <div className="space-y-4">
-            {faqs.map((faq, i) => (
-              <div key={i} className="border-b border-gray-100 last:border-0">
-                <button className="group flex w-full items-center justify-between py-8 text-left">
-                  <span className="text-navy group-hover:text-brand-gold text-lg font-black tracking-tighter uppercase transition-colors">
-                    {faq.question}
-                  </span>
-                  <div className="text-brand-gold group-hover:bg-brand-gold flex size-8 items-center justify-center rounded-full bg-gray-50 transition-all group-hover:text-white">
-                    <ChevronDown
-                      size={18}
-                      className="transition-transform group-hover:rotate-180"
-                    />
-                  </div>
-                </button>
-                <div className="pb-8 text-base leading-relaxed font-medium text-gray-500">
-                  {faq.answer}
-                </div>
-              </div>
-            ))}
-          </div>
+          <Accordion items={faqs} numbered defaultOpen={0} />
         </Container>
       </section>
 
@@ -360,6 +231,6 @@ export default function SubmitNewsPage() {
           </div>
         </Container>
       </section>
-    </main>
+    </main >
   );
 }

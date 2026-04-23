@@ -1,37 +1,11 @@
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 import Container from "../ui/Container";
+import { contentLinks, profileLinks, companyLinks } from "@/config/content/footer";
+import { SOCIAL_LINKS } from "@/config/constants";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-
-  const contentLinks = [
-    { label: "Services", href: "/services" },
-    { label: "Submit News", href: "/submit-news" },
-    { label: "Newsletter", href: "/newsletter" },
-    { label: "Magazine", href: "/magazine" },
-    { label: "News", href: "/news" },
-  ];
-
-  const profileLinks = [
-    { label: "CEO Profiles", href: "/ceo-profiles" },
-    { label: "Company Profiles", href: "/company-profiles" },
-  ];
-
-  const companyLinks = [
-    { label: "About Us", href: "/about-us" },
-    { label: "Management", href: "/management" },
-    { label: "Contact", href: "/contact" },
-  ];
-
-  const socialLinks = [
-    { label: "Facebook", href: "https://www.facebook.com/share/17woBUaJqG/?mibextid=wwXIfr" },
-    { label: "Twitter / X", href: "https://x.com/MiningDiscovery?s=20" },
-    { label: "Instagram", href: "https://www.instagram.com/miningdiscovery?igsh=cGp6ZzdtNWJlbHUw" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/miningdiscovery/" },
-    { label: "YouTube", href: "https://www.youtube.com/@miningdiscovery" },
-    { label: "Substack", href: "https://miningdiscovery.substack.com/?utm_source=global-search" },
-  ];
 
   return (
     <footer className="w-full bg-white pt-16 pb-8">
@@ -114,7 +88,7 @@ export default function Footer() {
               <h3 className="text-navy text-xl font-extrabold capitalize">Follow Us</h3>
             </div>
             <ul className="space-y-3">
-              {socialLinks.map((link) => (
+              {SOCIAL_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}

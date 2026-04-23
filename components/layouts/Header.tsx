@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search, TrendingUp, ChevronDown } from "lucide-react";
+import { TrendingUp, ChevronDown } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import Container from "../ui/Container";
 import { NAVIGATION_LINKS, SOCIAL_LINKS, SUBMIT_NEWS_LINK } from "@/config/constants";
@@ -53,8 +53,8 @@ export default async function Header() {
     <header className="w-full">
       {/* ── Top bar: Trending / Royal Blue (#081121) ── */}
       <div className="bg-brand-navy w-full">
-        <Container className="flex h-12 items-center justify-between">
-          <div className="flex min-w-0 flex-1 items-center gap-4">
+        <Container className="flex h-12 items-center justify-between gap-2 sm:gap-4">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
             <div className="flex shrink-0 items-center gap-2">
               <div className="bg-coral flex size-7 items-center justify-center rounded-full">
                 <TrendingUp className="size-3 text-white" />
@@ -71,11 +71,11 @@ export default async function Header() {
             )}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             <span className="text-brand-meta hidden text-xs font-bold tracking-wider uppercase sm:block">
               Follow Us:
             </span>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.key}
@@ -94,7 +94,7 @@ export default async function Header() {
       </div>
 
       <div className="w-full border-b border-gray-200 bg-white">
-        <Container className="flex min-h-20 items-center justify-between gap-6 py-4">
+        <Container className="flex min-h-20 items-center justify-between gap-3 sm:gap-6 py-4">
           <BrandLogo
             className="w-32 shrink-0 sm:w-40 lg:w-44"
             imageClassName="drop-shadow-md"
@@ -108,7 +108,7 @@ export default async function Header() {
                   <div key={link.href} className="group relative flex h-16 items-center">
                     <Link
                       href={link.href}
-                      className="text-navy hover:text-coral group-hover:text-coral flex h-full items-center gap-1 px-3 text-sm font-bold whitespace-nowrap transition-colors"
+                      className="text-navy hover:text-coral group-hover:text-coral flex h-full items-center gap-1 px-2 xl:px-3 text-xs xl:text-sm font-bold whitespace-nowrap transition-colors"
                     >
                       {link.label}
                       <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
@@ -145,7 +145,7 @@ export default async function Header() {
                   <div key={link.href} className="group relative flex h-16 items-center">
                     <Link
                       href={link.href}
-                      className="text-navy hover:text-coral group-hover:text-coral flex h-full items-center gap-1 px-3 text-sm font-bold whitespace-nowrap transition-colors"
+                      className="text-navy hover:text-coral group-hover:text-coral flex h-full items-center gap-1 px-2 xl:px-3 text-xs xl:text-sm font-bold whitespace-nowrap transition-colors"
                     >
                       {link.label}
                       <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
@@ -190,7 +190,7 @@ export default async function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-navy hover:text-coral flex h-16 items-center px-3 text-sm font-bold whitespace-nowrap transition-colors"
+                  className="text-navy hover:text-coral flex h-16 items-center px-2 xl:px-3 text-xs xl:text-sm font-bold whitespace-nowrap transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -204,9 +204,10 @@ export default async function Header() {
 
           <Link
             href={SUBMIT_NEWS_LINK.href}
-            className="bg-coral hover:bg-coral/80 hidden shrink-0 items-center rounded-sm px-4 py-2 text-xs font-bold tracking-wider text-white uppercase transition-colors lg:flex"
+            className="bg-coral hover:bg-coral/80 hidden shrink-0 items-center rounded-sm px-3 py-1.5 text-[10px] xl:px-4 xl:py-2 xl:text-xs font-bold tracking-wider text-white uppercase transition-colors lg:flex"
           >
-            {SUBMIT_NEWS_LINK.label}
+            <span className="xl:hidden">Submit PR</span>
+            <span className="hidden xl:inline">{SUBMIT_NEWS_LINK.label}</span>
           </Link>
 
 

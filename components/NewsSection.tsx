@@ -158,80 +158,7 @@ function NumberedStoryCard({ slug, number, title, date }: NumberedStory) {
   );
 }
 
-const FALLBACK_LEFT_ARTICLES: LeftArticle[] = [
-  {
-    slug: "",
-    image: "https://www.figma.com/api/mcp/asset/30dd1d61-8364-4807-b71c-1953421a8480",
-    category: "Business",
-    title: "A Pragmatist's Guide To Theire Lean User Research",
-    author: "Admin",
-    date: "27 August, 2024",
-  },
-  {
-    slug: "",
-    image: "https://www.figma.com/api/mcp/asset/7599163b-188b-4ca0-8b0c-2e1a49fd8774",
-    category: "Tech",
-    title: "Five Data-Loading Patterns To Boost Web Performance",
-    author: "Admin",
-    date: "27 August, 2024",
-  },
-];
 
-const FALLBACK_FEATURED: FeaturedArticle = {
-  slug: "",
-  image: "https://www.figma.com/api/mcp/asset/853930b3-c2c5-4c7b-83f9-b62ba5462bf2",
-  category: "Politics",
-  title: "Beyond Algorithms Skills Of Designers That AI Can't Replicate",
-  author: "Admin",
-  date: "27 August, 2024",
-  readTime: "20 Mins",
-  excerpt:
-    "Browned Butter And Brown Sugar Caramelly Goodness, Crispy Edgend Software Centers And Melty Little Puddles Of Chocolate First Favorite.",
-};
-
-const FALLBACK_SIDEBAR: SidebarStory[] = [
-  {
-    slug: "",
-    category: "Politics",
-    title: "Lessons Learned As A Designer-Founder",
-    date: "27 August, 2024",
-    image: "https://www.figma.com/api/mcp/asset/a5906e7d-98df-45b2-bf80-892e316c30a0",
-  },
-  {
-    slug: "",
-    category: "Modern",
-    title: "A Complete Guide To Live Validation UX",
-    date: "27 August, 2024",
-    image: "https://www.figma.com/api/mcp/asset/4da424d4-5e7a-4c18-b1ae-1d66c3a95787",
-  },
-  {
-    slug: "",
-    category: "Sports",
-    title: "Building A Retro Draggable Web",
-    date: "27 August, 2024",
-    image: "https://www.figma.com/api/mcp/asset/b41dd751-60c1-4255-aa87-50a9573626e0",
-  },
-  {
-    slug: "",
-    category: "Fashion",
-    title: "Rethinking Star Ratings For Readers",
-    date: "27 August, 2024",
-    image: "https://www.figma.com/api/mcp/asset/acddac1f-78e8-4a3b-88ea-97310d97bcdd",
-  },
-];
-
-const FALLBACK_NUMBERED: NumberedStory[] = [
-  { slug: "", number: 1, title: "Awersing Instagram Tawo Promote Your", date: "27 August, 2024" },
-  { slug: "", number: 2, title: "Rethinking Star Ratings For Readers", date: "27 August, 2024" },
-  { slug: "", number: 3, title: "Headless In Times Of Accessibility", date: "27 August, 2024" },
-  {
-    slug: "",
-    number: 4,
-    title: "Making S WAI-ARIA A Comprehensive Guide",
-    date: "27 August, 2024",
-  },
-  { slug: "", number: 5, title: "UX Checklists For Interface Designers", date: "27 August, 2024" },
-];
 
 interface NewsSectionProps {
   articles?: NewsArticle[];
@@ -274,14 +201,14 @@ export default function NewsSection({
   categoryData = [],
   ads = [],
 }: NewsSectionProps) {
-  const hasData = articles.length > 0;
+  if (!articles || articles.length === 0) {
+    return null;
+  }
 
-  const leftArticles: LeftArticle[] = hasData
-    ? articles.slice(0, 2).map(mapApiToLeftArticle)
-    : FALLBACK_LEFT_ARTICLES;
+  const leftArticles: LeftArticle[] = articles.slice(0, 2).map(mapApiToLeftArticle);
 
-  const featuredArticle: FeaturedArticle =
-    hasData && articles[2]
+  const featuredArticle: FeaturedArticle | null =
+    articles[2]
       ? {
           slug: articles[2].slug,
           image: articles[2].image,
@@ -292,15 +219,10 @@ export default function NewsSection({
           readTime: articles[2].readTime,
           excerpt: articles[2].excerpt,
         }
-      : FALLBACK_FEATURED;
+      : null;
 
-  const sidebarStories: SidebarStory[] = hasData
-    ? articles.slice(3, 7).map(mapApiToSidebarStory)
-    : FALLBACK_SIDEBAR;
-
-  const numberedStories: NumberedStory[] = hasData
-    ? articles.slice(7, 12).map(mapApiToNumberedStory)
-    : FALLBACK_NUMBERED;
+  const sidebarStories: SidebarStory[] = articles.slice(3, 7).map(mapApiToSidebarStory);
+  const numberedStories: NumberedStory[] = articles.slice(7, 12).map((a, i) => mapApiToNumberedStory(a, i));
 
   return (
     <section id="top-stories" className="w-full py-12">
@@ -324,7 +246,7 @@ export default function NewsSection({
               </div>
 
               <div className="lg:col-span-5">
-                <FeaturedArticleCard {...featuredArticle} />
+                {featuredArticle && <FeaturedArticleCard {...featuredArticle} />}
               </div>
             </div>
 

@@ -87,7 +87,7 @@ export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBann
       </div>
 
       {ads.length > 1 && (
-        <div className="absolute right-3 bottom-2 z-40 flex gap-1.5">
+        <div className="absolute right-3 bottom-2 z-40 flex max-w-[80%] flex-wrap justify-end gap-1.5">
           {ads.map((_, i) => (
             <button
               key={i}

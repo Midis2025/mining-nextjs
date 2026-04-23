@@ -10,7 +10,7 @@ export function useInfiniteFeed<T extends { id: string | number }>(
   initialTotal: number,
   initialPageCount: number,
   fetchFn: (page: number) => Promise<FeedResult<T>>,
-  resetDeps: any[] = []
+  resetDeps: unknown[] = []
 ) {
   const [items, setItems] = useState<T[]>(initialItems);
   const [page, setPage] = useState(1);
