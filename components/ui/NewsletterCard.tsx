@@ -8,19 +8,21 @@ import { toast } from "sonner";
 
 export default function NewsletterCard() {
   const [email, setEmail] = useState("");
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [selections, setSelections] = useState({
-    corporateNews: true,
-    magazine: true,
-    dailyNews: true,
-    weeklyNews: true,
+    corporateNews: false,
+    magazine: false,
+    dailyNews: false,
+    weeklyNews: false,
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const hasSelection = Object.values(selections).some(Boolean);
+  const canSubmit = email.trim() !== "" && hasSelection && !isSubmitting;
+
   const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email || !agreedToTerms) return;
+    if (!canSubmit) return;
 
     setIsSubmitting(true);
 
@@ -36,11 +38,11 @@ export default function NewsletterCard() {
     if (result.success) {
       toast.success(result.message);
       setEmail("");
-      setAgreedToTerms(false);
+      setSelections({ corporateNews: false, magazine: false, dailyNews: false, weeklyNews: false });
     } else {
       toast.error(result.message);
     }
-    
+
     setIsSubmitting(false);
   };
 
@@ -63,7 +65,7 @@ export default function NewsletterCard() {
       </div>
 
       <h3 className="mb-1 text-center text-lg font-extrabold tracking-tight text-white uppercase">
-        Daily Newsletter
+        Daily <span className="text-brand-gold">Newsletter</span>
       </h3>
       <p className="mb-6 text-center text-sm text-white/50">
         Get the top mining stories delivered to your inbox.
@@ -79,39 +81,43 @@ export default function NewsletterCard() {
           onChange={(e) => setEmail(e.target.value)}
           className="focus-visible:ring-brand-gold w-full rounded-sm border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 focus-visible:ring-1 focus-visible:outline-none"
         />
-        <Button type="submit" variant="primary" size="md" className="w-full" disabled={!agreedToTerms || isSubmitting}>
-          {isSubmitting ? "Subscribing..." : "Subscribe Now"}
-        </Button>
 
-        {/* Subscription Options */}
-        <div className="space-y-3 pt-4">
+        {/* Subscription Options — 2×2 checkbox grid */}
+        <div className="space-y-3 pt-2">
           {[
             { id: "corporateNews", label: "Corporate News" },
             { id: "magazine", label: "Magazine" },
             { id: "dailyNews", label: "Daily Newsletter" },
             { id: "weeklyNews", label: "Weekly Newsletter" },
           ].map((option) => (
-            <label key={option.id} className="flex cursor-pointer items-center gap-3 text-xs font-medium text-white transition-colors hover:text-white">
+            <label
+              key={option.id}
+              className={`flex cursor-pointer items-center gap-2.5 text-xs font-medium transition-colors ${
+                selections[option.id as keyof typeof selections]
+                  ? "text-brand-gold"
+                  : "text-white hover:text-brand-gold"
+              }`}
+            >
               <input
                 type="checkbox"
                 checked={selections[option.id as keyof typeof selections]}
                 onChange={() => toggleSelection(option.id as keyof typeof selections)}
-                className="accent-brand-gold size-4 rounded-sm border-white/20 bg-white/5"
+                className="accent-brand-gold size-4 shrink-0"
               />
               <span>{option.label}</span>
             </label>
           ))}
         </div>
 
-        <label className="mt-6 flex cursor-pointer items-start gap-3 text-xs text-white">
-          <input
-            type="checkbox"
-            checked={agreedToTerms}
-            onChange={(e) => setAgreedToTerms(e.target.checked)}
-            className="accent-brand-gold mt-0.5"
-          />
-          <span>I agree to the terms &amp; conditions</span>
-        </label>
+        <Button
+          type="submit"
+          variant="primary"
+          size="md"
+          className="w-full"
+          disabled={!canSubmit}
+        >
+          {isSubmitting ? "Subscribing..." : "Subscribe Now"}
+        </Button>
       </form>
     </div>
   );

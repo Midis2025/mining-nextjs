@@ -70,11 +70,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* ── HERO SECTION ── */}
-      <PageHero
-        eyebrow="Our Services"
-        title={service.title}
-        description={service.description}
-      />
+      <PageHero        title={service.title}      />
 
       {/* ── FULL DESCRIPTION ── */}
       <section className="py-12 bg-white">

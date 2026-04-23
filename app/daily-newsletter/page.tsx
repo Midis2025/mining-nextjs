@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
+import PageHero from "@/components/ui/PageHero";
 import { getNewsArticlesPaginated, getNewsArticles } from "@/services/api/news";
 import { getProjects } from "@/services/api/projects";
 import { getAdvertisements } from "@/services/api/advertisements";
@@ -70,10 +71,11 @@ export default async function DailyNewsletterPage() {
 
   return (
     <main className="bg-background min-h-screen">
+      <PageHero title="Daily Newsletter" />
       <Container className="py-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_360px]">
           <div>
-            <SectionTitle title="Daily Newsletter" as="h1" />
+            <SectionTitle title="Daily Newsletter" as="h2" />
 
             <InfiniteFeed
               type="article"

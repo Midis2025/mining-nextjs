@@ -24,11 +24,7 @@ export default function ServicesPage() {
   return (
     <main className="bg-background min-h-screen">
       {/* ── HERO ── */}
-      <PageHero
-        eyebrow="Mining Discovery"
-        title="Our Services"
-        description="Bespoke media and marketing solutions that bridge resource discovery and investor realization — through sophisticated editorial, digital, and PR strategies."
-      />
+      <PageHero        title="Our Services"      />
 
       {/* ── CORE SOLUTIONS GRID ── */}
       <section id="solutions" className="py-12 bg-white">

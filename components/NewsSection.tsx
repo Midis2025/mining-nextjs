@@ -99,15 +99,15 @@ function FeaturedArticleCard({
             priority
           />
         </div>
-        <div className="pt-6 text-center">
-          <span className="border-navy text-navy inline-block border px-4 py-1.5 text-xs font-semibold tracking-wide uppercase">
+        <div className="pt-6 ">
+          <span className="border-navy  text-navy inline-block border px-4 py-1.5 text-xs font-semibold tracking-wide uppercase">
             {category}
           </span>
           <h2 className="text-navy group-hover:text-coral mt-4 text-2xl leading-tight font-bold capitalize transition-colors">
             {title}
           </h2>
-          <ArticleMeta author={author} date={date} readTime={readTime} justify="center" />
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-gray-600">{excerpt}</p>
+          <ArticleMeta author={author} date={date} readTime={readTime} />
+          <p className=" mt-4 max-w-md text-sm leading-relaxed text-gray-600">{excerpt}</p>
           <div className="mx-auto mt-7 inline-flex items-center gap-3 rounded-full bg-navy px-8 py-3 text-xs font-bold tracking-widest text-white uppercase shadow-md transition-all duration-300 group-hover:bg-brand-gold group-hover:scale-105 group-hover:shadow-xl">
             Read Full Story <span className="sr-only">about {title}</span> <span className="transition-transform group-hover:translate-x-1">→</span>
           </div>
@@ -212,15 +212,15 @@ export default function NewsSection({
   const featuredArticle: FeaturedArticle | null =
     articles[2]
       ? {
-          slug: articles[2].slug,
-          image: articles[2].image,
-          category: articles[2].category,
-          title: articles[2].title,
-          author: articles[2].author,
-          date: articles[2].date,
-          readTime: articles[2].readTime,
-          excerpt: articles[2].excerpt,
-        }
+        slug: articles[2].slug,
+        image: articles[2].image,
+        category: articles[2].category,
+        title: articles[2].title,
+        author: articles[2].author,
+        date: articles[2].date,
+        readTime: articles[2].readTime,
+        excerpt: articles[2].excerpt,
+      }
       : null;
 
   const sidebarStories: SidebarStory[] = articles.slice(3, 7).map(mapApiToSidebarStory);
@@ -261,13 +261,13 @@ export default function NewsSection({
             <div>
               {categoryData.length > 0
                 ? categoryData.map((cat) => (
-                    <CategorySection
-                      key={cat.category.id}
-                      categoryName={cat.category.category}
-                      categorySlug={cat.category.slug}
-                      articles={cat.articles}
-                    />
-                  ))
+                  <CategorySection
+                    key={cat.category.id}
+                    categoryName={cat.category.category}
+                    categorySlug={cat.category.slug}
+                    articles={cat.articles}
+                  />
+                ))
                 : null}
             </div>
           </div>

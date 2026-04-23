@@ -28,11 +28,7 @@ export default async function NewsletterPage({ searchParams }: PageProps) {
   return (
     <main className="bg-background">
       {/* ── Hero ── */}
-      <PageHero
-        eyebrow="Stay Informed"
-        title="Mining Discovery Newsletter"
-        description="Curated mining news, analysis, and insights delivered to your inbox. Browse past issues or subscribe to never miss an update."
-      />
+      <PageHero        title="Mining Discovery Newsletter"      />
 
       {/* ── Category Filter Tabs ── */}
       <CategoryTabBar

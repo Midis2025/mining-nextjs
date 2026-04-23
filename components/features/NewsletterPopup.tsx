@@ -14,12 +14,15 @@ export default function NewsletterPopup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [selections, setSelections] = useState({
-    corporateNews: true,
-    magazine: true,
-    dailyNews: true,
-    weeklyNews: true,
+    corporateNews: false,
+    magazine: false,
+    dailyNews: false,
+    weeklyNews: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const hasSelection = Object.values(selections).some(Boolean);
+  const canSubmit = email.trim() !== "" && hasSelection && !isSubmitting;
 
   useEffect(() => {
     setIsMounted(true);
@@ -39,7 +42,7 @@ export default function NewsletterPopup() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email) return;
+    if (!canSubmit) return;
 
     setIsSubmitting(true);
 
@@ -144,8 +147,8 @@ export default function NewsletterPopup() {
                 />
               </div>
 
-              {/* Pill-style Selections */}
-              <div className="flex flex-wrap gap-3 pt-2">
+              {/* Pill-style Selections — 2×2 grid */}
+              <div className="grid grid-cols-2 gap-3 pt-2">
                 {[
                   { id: "corporateNews", label: "Corporate News" },
                   { id: "magazine", label: "Magazine" },
@@ -156,10 +159,10 @@ export default function NewsletterPopup() {
                     key={option.id}
                     type="button"
                     onClick={() => toggleSelection(option.id as keyof typeof selections)}
-                    className={`flex items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-all duration-500 ${
+                    className={`flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-[10px] font-black tracking-widest uppercase transition-all duration-300 ${
                       selections[option.id as keyof typeof selections]
-                        ? "bg-brand-gold border-brand-gold text-navy shadow-lg shadow-brand-gold/10"
-                        : "border-white/10 bg-white/5 text-white/40 hover:border-white/20"
+                        ? "bg-brand-gold border-brand-gold text-navy shadow-lg shadow-brand-gold/20"
+                        : "border-white/10 bg-white/5 text-white/40 hover:border-white/30 hover:text-white/60"
                     }`}
                   >
                     {selections[option.id as keyof typeof selections] && <Check size={10} strokeWidth={4} />}
@@ -171,9 +174,9 @@ export default function NewsletterPopup() {
               <div className="pt-4">
                 <Button 
                   type="submit" 
-                  variant="primary" 
-                  disabled={isSubmitting} 
-                  className="bg-brand-gold w-full rounded-2xl py-8 text-sm font-black tracking-[0.2em] text-navy uppercase shadow-2xl transition-transform active:scale-95"
+                  variant="primary"
+                  disabled={!canSubmit} 
+                  className="w-full rounded-2xl py-8 text-sm font-black tracking-[0.2em] uppercase shadow-2xl transition-transform active:scale-95"
                 >
                   {isSubmitting ? "Processing..." : "Subscribe Now"}
                 </Button>

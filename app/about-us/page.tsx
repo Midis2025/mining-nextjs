@@ -17,11 +17,7 @@ export default function AboutUs() {
   return (
     <main className="bg-background min-h-screen">
       {/* ── HERO ── */}
-      <PageHero
-        eyebrow="Mining Discovery"
-        title="About Us"
-        description="Mining Discovery is the trusted global voice in mining — founded to bring clarity, depth, and transparency to the stories that matter."
-      />
+      <PageHero        title="About Us"      />
 
       {/* ── ORIGIN ── */}
       <section className="py-12">

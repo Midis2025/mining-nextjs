@@ -18,11 +18,7 @@ export default async function CompanyProfilesPage() {
   return (
     <main className="bg-background">
       {/* ── Hero ── */}
-      <PageHero
-        eyebrow="Mining Companies"
-        title="Company Profiles"
-        description="Detailed profiles of leading mining and exploration companies — their flagship projects, growth strategy, and commitment to responsible resource development."
-      />
+      <PageHero        title="Company Profiles"      />
 
       {/* ── Grid ── */}
       <section className="py-14">

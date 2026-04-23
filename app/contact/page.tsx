@@ -20,11 +20,7 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-gray-50">
 
-      <PageHero
-        eyebrow="Mining Discovery"
-        title="Contact Us"
-        description="Any question or remarks? Just write us a message!"
-      />
+      <PageHero        title="Contact Us"      />
 
       {/* ── Main card ── */}
       <section className="py-14 pb-20">

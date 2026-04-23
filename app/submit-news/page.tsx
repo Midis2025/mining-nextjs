@@ -19,11 +19,7 @@ export default function SubmitNewsPage() {
   return (
     <main className="overflow-x-hidden bg-white">
       {/* ── Hero ── */}
-      <PageHero
-        eyebrow="Mining Discovery"
-        title="Submit Your News"
-        description="Distribute your press release to 1,200+ global media outlets — including Google News, Bing, AP, and Reuters — and reach millions of industry readers worldwide."
-      />
+      <PageHero        title="Submit Your News"      />
 
       {/* ── PRICING SECTION ── */}
       <section className="py-12 bg-white">

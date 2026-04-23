@@ -84,11 +84,7 @@ export default async function NewsPage({ searchParams }: CategoriesPageProps) {
   return (
     <main className="bg-background min-h-screen">
       {/* ── Hero ── */}
-      <PageHero
-        eyebrow="Latest Updates"
-        title="Mining Discovery News"
-        description="Stay up to date with the latest news, analysis, and insights from the mining industry. Filter by category below."
-      />
+      <PageHero        title="Mining Discovery News"      />
 
       {/* ── Category Filter Tabs ── */}
       <CategoryTabBar

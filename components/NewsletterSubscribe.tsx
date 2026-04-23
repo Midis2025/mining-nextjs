@@ -13,17 +13,20 @@ export default function NewsletterSubscribe() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [selections, setSelections] = useState({
-    corporateNews: true,
-    magazine: true,
-    dailyNews: true,
-    weeklyNews: true,
+    corporateNews: false,
+    magazine: false,
+    dailyNews: false,
+    weeklyNews: false,
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const hasSelection = Object.values(selections).some(Boolean);
+  const canSubmit = email.trim() !== "" && hasSelection && !isSubmitting;
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email) return;
+    if (!canSubmit) return;
 
     setIsSubmitting(true);
 
@@ -44,7 +47,7 @@ export default function NewsletterSubscribe() {
     } else {
       toast.error(result.message);
     }
-    
+
     setIsSubmitting(false);
   };
 
@@ -69,10 +72,10 @@ export default function NewsletterSubscribe() {
         </div>
 
         <p className="text-brand-gold mb-2 text-center text-xs font-bold tracking-[0.3em] uppercase">
-          Stay Informed
+          News &amp; Updates
         </p>
         <h2 className="mb-10 text-center text-3xl font-extrabold tracking-tight text-white uppercase md:text-4xl">
-          Subscribe to Our Latest News &amp; Updates
+          Subscribe to Our Latest  <span className="text-brand-gold">News &amp; Updates</span>
         </h2>
 
         <div className="mx-auto max-w-3xl">
@@ -106,25 +109,31 @@ export default function NewsletterSubscribe() {
               className="border-white/20 text-white placeholder:text-white/40 sm:flex-1"
             />
 
-            <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full shrink-0 sm:w-auto">
-              {isSubmitting ? "Subscribing..." : "Submit Now"}
+            <Button type="submit" variant="primary" size="lg" disabled={!canSubmit} className="w-full shrink-0 sm:w-auto">
+              {isSubmitting ? "Subscribing..." : "Subscribe Now"}
             </Button>
           </form>
 
-          {/* Subscription Options */}
-          <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
+          {/* Subscription Options — 2×2 checkbox grid */}
+          <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">
             {[
               { id: "corporateNews", label: "Corporate News" },
               { id: "magazine", label: "Magazine" },
               { id: "dailyNews", label: "Daily Newsletter" },
               { id: "weeklyNews", label: "Weekly Newsletter" },
             ].map((option) => (
-              <label key={option.id} className="flex cursor-pointer items-center gap-3 text-xs font-medium text-white transition-colors hover:text-brand-gold">
+              <label
+                key={option.id}
+                className={`flex cursor-pointer items-center gap-3 text-xs font-medium transition-colors ${selections[option.id as keyof typeof selections]
+                  ? "text-brand-gold"
+                  : "text-white hover:text-brand-gold"
+                  }`}
+              >
                 <input
                   type="checkbox"
                   checked={selections[option.id as keyof typeof selections]}
                   onChange={() => toggleSelection(option.id as keyof typeof selections)}
-                  className="accent-brand-gold size-4 rounded-sm border-white/20 bg-white/5"
+                  className="accent-brand-gold size-4 shrink-0 rounded-sm border-white/20 bg-white/5"
                 />
                 <span>{option.label}</span>
               </label>

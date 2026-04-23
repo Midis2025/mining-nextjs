@@ -94,11 +94,7 @@ export default async function MagazinePage() {
   return (
     <main className="bg-background min-h-screen">
       {/* ── Hero header ── */}
-      <PageHero
-        eyebrow="Mining Discovery"
-        title="Magazine"
-        description="In-depth analysis, exclusive interviews, and expert insight on the global mining industry — available in print and digital editions."
-      />
+      <PageHero        title="Magazine"      />
 
       <section className="py-12">
         <Container>
