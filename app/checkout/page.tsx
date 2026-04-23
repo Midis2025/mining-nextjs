@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, Suspense, type FormEvent } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { loadStripe } from "@stripe/stripe-js";
 import {
@@ -91,7 +91,7 @@ function CheckoutForm({ planName, amount, cycle }: CheckoutFormProps) {
   );
 }
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -220,5 +220,19 @@ export default function CheckoutPage() {
         </div>
       </Container>
     </main>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-gray-50/50">
+          <div className="size-8 animate-spin rounded-full border-2 border-gray-200 border-t-brand-gold" />
+        </main>
+      }
+    >
+      <CheckoutContent />
+    </Suspense>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -28,7 +28,7 @@ function parsePriceInCents(priceStr: string | number): number {
   return Math.round(parseFloat(numeric) * 100);
 }
 
-export default function SubmitNewsPage() {
+function SubmitNewsContent() {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
   const searchParams = useSearchParams();
 
@@ -220,5 +220,19 @@ export default function SubmitNewsPage() {
         </Container>
       </section>
     </main >
+  );
+}
+
+export default function SubmitNewsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-gray-50/50">
+          <div className="size-8 animate-spin rounded-full border-2 border-gray-200 border-t-brand-gold" />
+        </div>
+      }
+    >
+      <SubmitNewsContent />
+    </Suspense>
   );
 }
