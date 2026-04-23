@@ -9,6 +9,12 @@ import { toast } from "sonner";
 export default function NewsletterCard() {
   const [email, setEmail] = useState("");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [selections, setSelections] = useState({
+    corporateNews: true,
+    magazine: true,
+    dailyNews: true,
+    weeklyNews: true,
+  });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -20,6 +26,10 @@ export default function NewsletterCard() {
 
     const formData = new FormData();
     formData.append("email", email);
+    formData.append("corporateNews", String(selections.corporateNews));
+    formData.append("magazine", String(selections.magazine));
+    formData.append("dailyNews", String(selections.dailyNews));
+    formData.append("weeklyNews", String(selections.weeklyNews));
 
     const result = await submitNewsletter(formData);
 
@@ -32,6 +42,10 @@ export default function NewsletterCard() {
     }
     
     setIsSubmitting(false);
+  };
+
+  const toggleSelection = (key: keyof typeof selections) => {
+    setSelections(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
   return (
@@ -55,7 +69,7 @@ export default function NewsletterCard() {
         Get the top mining stories delivered to your inbox.
       </p>
 
-      <form onSubmit={handleSubscribe} className="space-y-3">
+      <form onSubmit={handleSubscribe} className="space-y-4">
         <input
           type="email"
           name="sidebar-email"
@@ -68,7 +82,28 @@ export default function NewsletterCard() {
         <Button type="submit" variant="primary" size="md" className="w-full" disabled={!agreedToTerms || isSubmitting}>
           {isSubmitting ? "Subscribing..." : "Subscribe Now"}
         </Button>
-        <label className="flex cursor-pointer items-start gap-2 text-xs text-white/40">
+
+        {/* Subscription Options */}
+        <div className="space-y-3 pt-4">
+          {[
+            { id: "corporateNews", label: "Corporate News" },
+            { id: "magazine", label: "Magazine" },
+            { id: "dailyNews", label: "Daily Newsletter" },
+            { id: "weeklyNews", label: "Weekly Newsletter" },
+          ].map((option) => (
+            <label key={option.id} className="flex cursor-pointer items-center gap-3 text-xs font-medium text-white transition-colors hover:text-white">
+              <input
+                type="checkbox"
+                checked={selections[option.id as keyof typeof selections]}
+                onChange={() => toggleSelection(option.id as keyof typeof selections)}
+                className="accent-brand-gold size-4 rounded-sm border-white/20 bg-white/5"
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </div>
+
+        <label className="mt-6 flex cursor-pointer items-start gap-3 text-xs text-white">
           <input
             type="checkbox"
             checked={agreedToTerms}

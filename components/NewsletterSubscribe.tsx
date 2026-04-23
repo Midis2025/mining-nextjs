@@ -12,6 +12,12 @@ import { toast } from "sonner";
 export default function NewsletterSubscribe() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [selections, setSelections] = useState({
+    corporateNews: true,
+    magazine: true,
+    dailyNews: true,
+    weeklyNews: true,
+  });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -23,6 +29,11 @@ export default function NewsletterSubscribe() {
 
     const formData = new FormData();
     formData.append("email", email);
+    formData.append("name", name);
+    formData.append("corporateNews", String(selections.corporateNews));
+    formData.append("magazine", String(selections.magazine));
+    formData.append("dailyNews", String(selections.dailyNews));
+    formData.append("weeklyNews", String(selections.weeklyNews));
 
     const result = await submitNewsletter(formData);
 
@@ -35,6 +46,10 @@ export default function NewsletterSubscribe() {
     }
     
     setIsSubmitting(false);
+  };
+
+  const toggleSelection = (key: keyof typeof selections) => {
+    setSelections(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
   return (
@@ -60,42 +75,64 @@ export default function NewsletterSubscribe() {
           Subscribe to Our Latest News &amp; Updates
         </h2>
 
-        <form
-          onSubmit={handleSubmit}
-          className="mx-auto flex max-w-3xl flex-col items-center justify-center gap-4 sm:flex-row"
-        >
-          <Input
-            type="text"
-            name="name"
-            autoComplete="name"
-            placeholder="Your Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-            variant="underline"
-            inputSize="lg"
-            className="border-white/20 text-white placeholder:text-white/40 sm:flex-1"
-          />
+        <div className="mx-auto max-w-3xl">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
+            <Input
+              type="text"
+              name="name"
+              autoComplete="name"
+              placeholder="Your Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              variant="underline"
+              inputSize="lg"
+              className="border-white/20 text-white placeholder:text-white/40 sm:flex-1"
+            />
 
-          <Input
-            type="email"
-            name="email"
-            autoComplete="email"
-            placeholder="Your E-mail"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            variant="underline"
-            inputSize="lg"
-            className="border-white/20 text-white placeholder:text-white/40 sm:flex-1"
-          />
+            <Input
+              type="email"
+              name="email"
+              autoComplete="email"
+              placeholder="Your E-mail"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              variant="underline"
+              inputSize="lg"
+              className="border-white/20 text-white placeholder:text-white/40 sm:flex-1"
+            />
 
-          <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full shrink-0 sm:w-auto">
-            {isSubmitting ? "Subscribing..." : "Submit Now"}
-          </Button>
-        </form>
+            <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full shrink-0 sm:w-auto">
+              {isSubmitting ? "Subscribing..." : "Submit Now"}
+            </Button>
+          </form>
 
-        <div className="mt-8 flex justify-center">
+          {/* Subscription Options */}
+          <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
+            {[
+              { id: "corporateNews", label: "Corporate News" },
+              { id: "magazine", label: "Magazine" },
+              { id: "dailyNews", label: "Daily Newsletter" },
+              { id: "weeklyNews", label: "Weekly Newsletter" },
+            ].map((option) => (
+              <label key={option.id} className="flex cursor-pointer items-center gap-3 text-xs font-medium text-white transition-colors hover:text-brand-gold">
+                <input
+                  type="checkbox"
+                  checked={selections[option.id as keyof typeof selections]}
+                  onChange={() => toggleSelection(option.id as keyof typeof selections)}
+                  className="accent-brand-gold size-4 rounded-sm border-white/20 bg-white/5"
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-12 flex justify-center border-t border-white/5 pt-8">
           <Link
             href="/newsletter"
             className="hover:text-brand-gold inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-white/50 uppercase transition-colors"

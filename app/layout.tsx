@@ -5,6 +5,7 @@ import Header from "@/components/layouts/Header";
 import Footer from "@/components/layouts/Footer";
 import Ticker from "@/components/CryptoTicker";
 import NewsletterSubscribe from "@/components/NewsletterSubscribe";
+import NewsletterPopup from "@/components/features/NewsletterPopup";
 import NewsTicker from "@/components/features/NewsTicker";
 import TrustedBrands from "@/components/features/TrustedBrands";
 import { getNewsArticles } from "@/services/api/news";
@@ -46,6 +47,7 @@ export default async function RootLayout({
       lang="en"
       className={`${manrope.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <body className="bg-background text-foreground font-sans overflow-x-clip">
         <div className="flex min-h-screen w-full flex-col">
@@ -58,6 +60,7 @@ export default async function RootLayout({
           <Footer />
         </div>
         <Toaster position="bottom-right" richColors closeButton />
+        <NewsletterPopup />
       </body>
     </html>
   );

@@ -33,14 +33,14 @@ export default function ContactForm() {
     formDataToSubmit.append("subject", "Contact Form Inquiry");
 
     const result = await submitContact(formDataToSubmit);
-    
+
     if (result.success) {
       toast.success(result.message);
       setFormData({ fullName: "", email: "", message: "" });
     } else {
       toast.error(result.message);
     }
-    
+
     setIsSubmitting(false);
   };
 

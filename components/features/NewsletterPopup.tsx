@@ -1,0 +1,200 @@
+"use client";
+
+import { useState, useEffect, type FormEvent } from "react";
+import { X, Mail, Check, Bell } from "lucide-react";
+import Image from "next/image";
+import Button from "@/components/ui/Button";
+import Input from "@/components/ui/Input";
+import { submitNewsletter } from "@/app/actions/forms";
+import { toast } from "sonner";
+
+export default function NewsletterPopup() {
+  const [isMounted, setIsMounted] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [selections, setSelections] = useState({
+    corporateNews: true,
+    magazine: true,
+    dailyNews: true,
+    weeklyNews: true,
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const hasShown = sessionStorage.getItem("newsletter-popup-shown-v10");
+    if (!hasShown) {
+      const timer = setTimeout(() => {
+        setIsOpen(true);
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleClose = () => {
+    setIsOpen(false);
+    sessionStorage.setItem("newsletter-popup-shown-v10", "true");
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setIsSubmitting(true);
+
+    const formData = new FormData();
+    formData.append("email", email);
+    formData.append("name", name);
+    formData.append("corporateNews", String(selections.corporateNews));
+    formData.append("magazine", String(selections.magazine));
+    formData.append("dailyNews", String(selections.dailyNews));
+    formData.append("weeklyNews", String(selections.weeklyNews));
+
+    const result = await submitNewsletter(formData);
+
+    if (result.success) {
+      toast.success(result.message);
+      handleClose();
+    } else {
+      toast.error(result.message);
+    }
+    
+    setIsSubmitting(false);
+  };
+
+  const toggleSelection = (key: keyof typeof selections) => {
+    setSelections(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  if (!isMounted || !isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      {/* Dynamic Overlay with high-end blur */}
+      <div 
+        className="absolute inset-0 bg-navy/60 backdrop-blur-md transition-opacity animate-in fade-in duration-700"
+        onClick={handleClose}
+      />
+
+      {/* Main Popup Container */}
+      <div className="relative flex w-full max-w-[900px] overflow-hidden rounded-[2.5rem] bg-navy border border-white/5 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] transition-all animate-in zoom-in-95 fade-in duration-700 lg:h-[600px]">
+        
+        {/* Left Side: Cinematic Visual */}
+        <div className="relative hidden w-2/5 lg:block">
+          <Image
+            src="/bull.jpeg"
+            alt="Mining Newsletter"
+            fill
+            className="object-cover"
+            priority
+            sizes="(max-width: 1024px) 100vw, 40vw"
+          />
+          {/* Brand Overlay Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-navy" />
+          
+          <div className="absolute bottom-12 left-12 right-12">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-gold/20 px-3 py-1 backdrop-blur-md">
+              <Bell className="text-brand-gold size-3" />
+              <span className="text-brand-gold text-[10px] font-black tracking-widest uppercase">Global Updates</span>
+            </div>
+            <h3 className="text-2xl font-black leading-tight text-white uppercase">
+              Stay ahead <br/> 
+              <span className="text-brand-gold">of the curve.</span>
+            </h3>
+          </div>
+        </div>
+
+        {/* Right Side: Sophisticated Form */}
+        <div className="flex flex-1 flex-col justify-center p-8 sm:p-12 lg:p-16">
+          <button 
+            onClick={handleClose}
+            className="absolute top-8 right-8 text-white/30 transition-all hover:rotate-90 hover:text-white"
+          >
+            <X size={24} />
+          </button>
+
+          <div className="relative">
+            <h2 className="text-3xl font-black tracking-tighter text-white uppercase sm:text-4xl">
+              The Insight <br/>
+              <span className="text-brand-gold">Community.</span>
+            </h2>
+            <p className="mt-4 text-sm font-medium leading-relaxed text-white/50">
+              Get premium mining intelligence, digital magazines, and corporate news delivered to you first.
+            </p>
+
+            <form onSubmit={handleSubmit} className="mt-10 space-y-6">
+              <div className="grid gap-6 sm:grid-cols-2">
+                <Input
+                  type="text"
+                  placeholder="Full Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  variant="underline"
+                  className="border-white/10 py-4 text-white placeholder:text-white/20 focus:border-brand-gold"
+                />
+                <Input
+                  type="email"
+                  placeholder="Email Address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  variant="underline"
+                  className="border-white/10 py-4 text-white placeholder:text-white/20 focus:border-brand-gold"
+                />
+              </div>
+
+              {/* Pill-style Selections */}
+              <div className="flex flex-wrap gap-3 pt-2">
+                {[
+                  { id: "corporateNews", label: "Corporate News" },
+                  { id: "magazine", label: "Magazine" },
+                  { id: "dailyNews", label: "Daily Newsletter" },
+                  { id: "weeklyNews", label: "Weekly Newsletter" },
+                ].map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => toggleSelection(option.id as keyof typeof selections)}
+                    className={`flex items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-black tracking-widest uppercase transition-all duration-500 ${
+                      selections[option.id as keyof typeof selections]
+                        ? "bg-brand-gold border-brand-gold text-navy shadow-lg shadow-brand-gold/10"
+                        : "border-white/10 bg-white/5 text-white/40 hover:border-white/20"
+                    }`}
+                  >
+                    {selections[option.id as keyof typeof selections] && <Check size={10} strokeWidth={4} />}
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="pt-4">
+                <Button 
+                  type="submit" 
+                  variant="primary" 
+                  disabled={isSubmitting} 
+                  className="bg-brand-gold w-full rounded-2xl py-8 text-sm font-black tracking-[0.2em] text-navy uppercase shadow-2xl transition-transform active:scale-95"
+                >
+                  {isSubmitting ? "Processing..." : "Subscribe Now"}
+                </Button>
+                
+                <p className="mt-6 text-center text-[10px] font-medium text-white/20">
+                  By subscribing, you agree to our terms and privacy policy. 
+                  <button 
+                    type="button" 
+                    onClick={handleClose} 
+                    className="ml-1 inline-block text-white/40 underline hover:text-white"
+                  >
+                    Maybe later
+                  </button>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
