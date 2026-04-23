@@ -78,7 +78,7 @@ export default function NewsletterPopup() {
       />
 
       {/* Main Popup Container */}
-      <div className="relative flex w-full max-w-[900px] overflow-hidden rounded-[2.5rem] bg-navy border border-white/5 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] transition-all animate-in zoom-in-95 fade-in duration-700 lg:h-[600px]">
+      <div className="relative flex w-full max-w-[900px] overflow-hidden rounded-[2.5rem] bg-navy border border-white/5 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] transition-all animate-in zoom-in-95 duration-700 lg:h-[600px]">
         
         {/* Left Side: Cinematic Visual */}
         <div className="relative hidden w-2/5 lg:block">
@@ -91,8 +91,6 @@ export default function NewsletterPopup() {
             sizes="(max-width: 1024px) 100vw, 40vw"
           />
           {/* Brand Overlay Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-navy" />
           
           <div className="absolute bottom-12 left-12 right-12">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-gold/20 px-3 py-1 backdrop-blur-md">
