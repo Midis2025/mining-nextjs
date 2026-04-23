@@ -31,6 +31,7 @@ export interface PricingCardProps extends VariantProps<typeof cardVariants> {
   buttonText: string;
   isCurrentPlan?: boolean;
   icon?: React.ReactNode;
+  onSelect?: () => void;
 }
 
 const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
@@ -46,9 +47,14 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
       buttonText,
       isCurrentPlan = false,
       icon,
+      onSelect,
     },
     ref
   ) => {
+    const handleClick = () => {
+      onSelect?.();
+    };
+
     return (
       <motion.div
         ref={ref}
@@ -85,6 +91,7 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
           className="w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95"
           variant={isCurrentPlan ? 'secondary' : variant === 'popular' ? 'primary' : 'outline'}
           disabled={isCurrentPlan}
+          onClick={handleClick}
         >
           {isCurrentPlan ? 'Current plan' : buttonText}
         </Button>

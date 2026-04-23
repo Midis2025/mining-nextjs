@@ -3,9 +3,10 @@ import { FileText } from "lucide-react";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import CategoryTabBar from "@/components/ui/CategoryTabBar";
+import SectionTitle from "@/components/ui/SectionTitle";
 import { getNewsCategories } from "@/services/api/news";
 import { getPostNewslettersPaginated } from "@/services/api/newsletters";
-import InfiniteFeed from "@/components/features/InfiniteFeed";
+import NewsletterBookshelf from "@/components/features/NewsletterBookshelf";
 
 export const metadata: Metadata = {
   title: "Newsletter",
@@ -25,10 +26,14 @@ export default async function NewsletterPage({ searchParams }: PageProps) {
     getPostNewslettersPaginated(1, 12, activeSlug),
   ]);
 
+  const heading = activeSlug
+    ? (categories.find((c) => c.slug === activeSlug)?.category ?? "Newsletter")
+    : "All Issues";
+
   return (
     <main className="bg-background">
       {/* ── Hero ── */}
-      <PageHero        title="Mining Discovery Newsletter"      />
+      <PageHero title="Mining Discovery Newsletter" />
 
       {/* ── Category Filter Tabs ── */}
       <CategoryTabBar
@@ -37,14 +42,10 @@ export default async function NewsletterPage({ searchParams }: PageProps) {
         basePath="/newsletter"
       />
 
-      {/* ── Newsletter Grid ── */}
+      {/* ── Bookshelf ── */}
       <section className="py-14">
         <Container>
-          <h2 className="text-navy text-3xl font-extrabold">
-            {activeSlug
-              ? (categories.find((c) => c.slug === activeSlug)?.category ?? "Newsletter")
-              : "Latest Issues"}
-          </h2>
+          <SectionTitle title={heading} />
 
           {newsletters.length === 0 ? (
             <div className="mt-12 flex flex-col items-center gap-3 py-20 text-center">
@@ -54,13 +55,14 @@ export default async function NewsletterPage({ searchParams }: PageProps) {
               </p>
             </div>
           ) : (
-            <InfiniteFeed
-              type="newsletter"
-              initialItems={newsletters}
-              initialTotal={total}
-              initialPageCount={pageCount}
-              categorySlug={activeSlug}
-            />
+            <div className="mt-8">
+              <NewsletterBookshelf
+                initialItems={newsletters}
+                initialTotal={total}
+                initialPageCount={pageCount}
+                categorySlug={activeSlug}
+              />
+            </div>
           )}
         </Container>
       </section>

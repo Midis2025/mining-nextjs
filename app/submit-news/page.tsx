@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { toast } from "sonner";
 import {
   TrendingUp,
   Globe,
@@ -21,8 +23,32 @@ import { pricingPlans, faqs } from "@/config/content/submit-news";
 
 type BillingCycle = "monthly" | "quarterly" | "yearly";
 
+function parsePriceInCents(priceStr: string | number): number {
+  const numeric = String(priceStr).replace(/,/g, "");
+  return Math.round(parseFloat(numeric) * 100);
+}
+
 export default function SubmitNewsPage() {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.get("success") === "true") {
+      const plan = searchParams.get("plan") ?? "your plan";
+      toast.success(`Payment successful! ${plan} package is now active.`);
+    } else if (searchParams.get("canceled") === "true") {
+      toast.error("Checkout was canceled. Your package has not been activated.");
+    }
+  }, [searchParams]);
+
+  const router = useRouter();
+
+  const handleSelectPlan = (planName: string, priceStr: string | number) => () => {
+    const amount = parsePriceInCents(priceStr);
+    router.push(
+      `/checkout?plan=${encodeURIComponent(planName)}&amount=${amount}&cycle=${billingCycle}`
+    );
+  };
 
   return (
     <main className="overflow-x-hidden bg-white">
@@ -73,6 +99,7 @@ export default function SubmitNewsPage() {
                       features={plan.features}
                       buttonText="Select Package"
                       icon={planIcons[idx]}
+                      onSelect={handleSelectPlan(plan.name, plan.price[billingCycle])}
                     />
                   ))}
                 </div>
@@ -88,6 +115,7 @@ export default function SubmitNewsPage() {
                       features={plan.features}
                       buttonText="Select Package"
                       icon={planIcons[idx + 3]}
+                      onSelect={handleSelectPlan(plan.name, plan.price[billingCycle])}
                     />
                   ))}
                 </div>

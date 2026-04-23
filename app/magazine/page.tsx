@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Calendar, BookOpen, ExternalLink } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import PageHero from "@/components/ui/PageHero";
-import MagazineCarousel from "@/components/features/MagazineCarousel";
+import DigitalBookshelf from "@/components/features/DigitalBookshelf";
 import { getMagazines } from "@/services/api/magazines";
 import type { Magazine } from "@/services/api/magazines";
 
@@ -14,29 +13,83 @@ export const metadata: Metadata = {
   description: "Browse the latest Mining Discovery magazine editions.",
 };
 
-function LatestEdition({ magazine }: { magazine: Magazine }) {
+// ─── Latest edition: single large featured 3-D book ──────────────────────────
+function FeaturedBook({ magazine }: { magazine: Magazine }) {
   const ctaLabel = magazine.buttonText || "Read Latest Edition";
 
   return (
-    <article className="grid grid-cols-1 gap-8 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md lg:grid-cols-[300px_1fr]">
-      <div className="relative min-h-80 overflow-hidden bg-gray-100 lg:min-h-full">
-        {magazine.coverImage ? (
-          <Image
-            src={magazine.coverImage}
-            alt={magazine.title}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 1024px) 100vw, 300px"
+    <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-start lg:gap-16">
+      {/* ── 3-D book ── */}
+      <Link
+        href={`/magazine/${magazine.documentId}`}
+        className="group shrink-0"
+        aria-label={`Read ${magazine.title}`}
+        style={{ perspective: "900px" }}
+      >
+        <div
+          className="relative"
+          style={{
+            width: "clamp(180px, 22vw, 260px)",
+            transition: "transform .35s cubic-bezier(.34,1.56,.64,1), filter .35s ease",
+            transform: "rotateY(-12deg)",
+            filter: "drop-shadow(8px 16px 24px rgba(0,0,0,0.45))",
+          }}
+        >
+          {/* Spine */}
+          <div
+            className="absolute inset-y-0 left-[-22px] w-[22px] rounded-l-sm"
+            style={{
+              background:
+                "linear-gradient(90deg,#3a2a12 0%,#6b4e20 40%,#8b6830 60%,#5a3e18 100%)",
+              boxShadow: "-2px 0 8px rgba(0,0,0,.45) inset",
+            }}
           />
-        ) : (
-          <div className="flex h-full min-h-80 items-center justify-center">
-            <BookOpen className="size-20 text-gray-300" />
-          </div>
-        )}
-      </div>
 
-      <div className="flex flex-col justify-center p-8">
+          {/* Cover */}
+          <div
+            className="relative overflow-hidden rounded-r-sm"
+            style={{ aspectRatio: "2/3", background: "#1a2a4a" }}
+          >
+            {magazine.coverImage ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={magazine.coverImage}
+                alt={magazine.title}
+                className="h-full w-full object-cover"
+                style={{ display: "block" }}
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center">
+                <BookOpen className="size-16 text-brand-gold" />
+              </div>
+            )}
+
+            {/* Hover overlay */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-navy/85 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <BookOpen className="size-8 text-brand-gold" />
+              <span className="text-xs font-extrabold uppercase tracking-widest text-white">
+                Read Now
+              </span>
+            </div>
+
+            {/* Sheen */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white/20 to-transparent" />
+          </div>
+
+          {/* Page stack */}
+          <div
+            className="absolute inset-y-[1px] right-[-8px] w-[8px] rounded-r-sm"
+            style={{
+              background:
+                "linear-gradient(90deg,#f0ebe0 0%,#e8e0d0 50%,#ddd5c0 100%)",
+              boxShadow: "3px 0 6px rgba(0,0,0,.22)",
+            }}
+          />
+        </div>
+      </Link>
+
+      {/* ── Text info ── */}
+      <div className="flex flex-col justify-center">
         <span className="bg-coral inline-block self-start rounded px-3 py-1 text-xs font-extrabold tracking-widest text-white uppercase">
           Latest Edition
         </span>
@@ -46,20 +99,20 @@ function LatestEdition({ magazine }: { magazine: Magazine }) {
         </h2>
 
         {magazine.publishDate && (
-          <span className="mt-3 flex items-center gap-2 text-sm text-gray-600">
+          <span className="mt-3 flex items-center gap-2 text-sm text-gray-500">
             <Calendar className="size-4" />
             {magazine.publishDate}
           </span>
         )}
 
         {magazine.description && (
-          <p className="mt-4 line-clamp-4 text-base leading-relaxed text-gray-600">
+          <p className="mt-4 line-clamp-4 max-w-xl text-base leading-relaxed text-gray-600">
             {magazine.description}
           </p>
         )}
 
         {magazine.features && (
-          <p className="mt-3 line-clamp-2 text-sm text-gray-600 italic">{magazine.features}</p>
+          <p className="mt-2 line-clamp-2 text-sm text-gray-500 italic">{magazine.features}</p>
         )}
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -82,19 +135,19 @@ function LatestEdition({ magazine }: { magazine: Magazine }) {
           )}
         </div>
       </div>
-    </article>
+    </div>
   );
 }
 
-export default async function MagazinePage() {
-  const magazines = await getMagazines(20);
+// ─── Page ─────────────────────────────────────────────────────────────────────
 
-  const [latest, ...rest] = magazines;
+export default async function MagazinePage() {
+  const magazines = await getMagazines(40);
+  const [latest] = magazines;
 
   return (
     <main className="bg-background min-h-screen">
-      {/* ── Hero header ── */}
-      <PageHero        title="Magazine"      />
+      <PageHero title="Magazine" />
 
       <section className="py-12">
         <Container>
@@ -105,15 +158,19 @@ export default async function MagazinePage() {
             </div>
           ) : (
             <>
+              {/* ── Latest Edition — featured 3-D book ── */}
               <SectionTitle title="Latest Edition" />
               <div className="mt-8">
-                <LatestEdition magazine={latest} />
+                <FeaturedBook magazine={latest} />
               </div>
 
-              {rest.length > 0 && (
-                <div className="mt-14">
+              {/* ── All Editions — carousel bookshelf ── */}
+              {magazines.length > 1 && (
+                <div className="mt-16">
                   <SectionTitle title="Previous Editions" />
-                  <MagazineCarousel magazines={rest} />
+                  <div>
+                    <DigitalBookshelf magazines={magazines.slice(1)} mode="carousel" />
+                  </div>
                 </div>
               )}
             </>
