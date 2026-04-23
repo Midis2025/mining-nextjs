@@ -111,9 +111,10 @@ export default function NewsletterPopup() {
         <div className="flex flex-1 flex-col justify-center p-8 sm:p-12 lg:p-16">
           <button 
             onClick={handleClose}
-            className="absolute top-8 right-8 text-white/30 transition-all hover:rotate-90 hover:text-white"
+            className="absolute top-6 right-6 p-2 text-white/60 transition-all hover:rotate-90 hover:text-white"
+            aria-label="Close"
           >
-            <X size={24} />
+            <X size={22} />
           </button>
 
           <div className="relative">

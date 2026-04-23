@@ -1,13 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { Check } from "lucide-react";
+import {
+  TrendingUp,
+  Globe,
+  Sparkles,
+  Map,
+  Globe2,
+  Building2,
+} from "lucide-react";
 import Accordion from "@/components/ui/Accordion";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import PageHero from "@/components/ui/PageHero";
 import Button from "@/components/ui/Button";
+import { PricingCard } from "@/components/ui/price";
 
 import { pricingPlans, faqs } from "@/config/content/submit-news";
 
@@ -42,94 +50,50 @@ export default function SubmitNewsPage() {
             </div>
           </div>
 
-          <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {pricingPlans.slice(0, 3).map((plan, idx) => (
-              <div
-                key={idx}
-                className={`relative flex flex-col rounded-2xl border p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${plan.highlight || billingCycle !== "monthly"
-                  ? "border-brand-gold ring-brand-gold shadow-brand-gold/5 bg-white shadow-xl ring-1"
-                  : "border-gray-100 bg-white shadow-lg"
-                  }`}
-              >
-                <div className="mb-10 text-center">
-                  <h3 className="text-navy mb-4 text-xl font-black tracking-tighter uppercase">
-                    {plan.name}
-                  </h3>
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-navy text-5xl font-black tracking-tighter transition-all duration-500">
-                      ${plan.price[billingCycle]}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-[9px] font-black tracking-widest text-gray-600 uppercase">
-                    per distribution cycle
-                  </p>
-                </div>
-
-                <div className="mb-12 flex-grow space-y-4">
-                  {plan.features.map((feature, fIdx) => (
-                    <div key={fIdx} className="group/item flex items-start gap-3">
-                      <div className="border-brand-gold/20 text-brand-gold group-hover/item:bg-brand-gold mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors group-hover/item:text-white">
-                        <Check size={10} strokeWidth={4} />
-                      </div>
-                      <span className="text-sm leading-tight font-bold text-gray-600">
-                        {feature}
-                      </span>
-                    </div>
+          {(() => {
+            const planIcons = [
+              <TrendingUp key="budget" size={20} />,
+              <Globe key="national" size={20} />,
+              <Sparkles key="ai" size={20} />,
+              <Map key="multi" size={20} />,
+              <Globe2 key="intl" size={20} />,
+              <Building2 key="custom" size={20} />,
+            ];
+            return (
+              <>
+                <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                  {pricingPlans.slice(0, 3).map((plan, idx) => (
+                    <PricingCard
+                      key={idx}
+                      variant={plan.highlight ? "popular" : "default"}
+                      planName={plan.name}
+                      description={plan.description}
+                      price={plan.price[billingCycle]}
+                      billingCycle="/ distribution cycle"
+                      features={plan.features}
+                      buttonText="Select Package"
+                      icon={planIcons[idx]}
+                    />
                   ))}
                 </div>
 
-                <Button
-                  asChild
-                  className={`w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95 ${plan.highlight || billingCycle !== "monthly"
-                    ? "bg-brand-gold text-white"
-                    : "bg-navy text-white"
-                    }`}
-                >
-                  <Link href="/contact">Select Package</Link>
-                </Button>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {pricingPlans.slice(3, 6).map((plan, idx) => (
-              <div
-                key={idx}
-                className="relative flex flex-col rounded-2xl border border-gray-100 bg-white p-10 shadow-lg transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
-              >
-                <div className="mb-10 text-center">
-                  <h3 className="text-navy mb-4 text-xl font-black tracking-tighter uppercase">
-                    {plan.name}
-                  </h3>
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-navy text-5xl font-black tracking-tighter">
-                      ${plan.price[billingCycle]}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-[9px] font-black tracking-widest text-gray-600 uppercase">
-                    per distribution cycle
-                  </p>
-                </div>
-
-                <div className="mb-12 flex-grow space-y-4">
-                  {plan.features.map((feature, fIdx) => (
-                    <div key={fIdx} className="group/item flex items-start gap-3">
-                      <div className="text-brand-gold group-hover/item:border-brand-gold/50 mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-gray-100">
-                        <Check size={10} strokeWidth={4} />
-                      </div>
-                      <span className="text-sm leading-tight font-bold text-gray-600">
-                        {feature}
-                      </span>
-                    </div>
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                  {pricingPlans.slice(3, 6).map((plan, idx) => (
+                    <PricingCard
+                      key={idx}
+                      planName={plan.name}
+                      description={plan.description}
+                      price={plan.price[billingCycle]}
+                      billingCycle="/ distribution cycle"
+                      features={plan.features}
+                      buttonText="Select Package"
+                      icon={planIcons[idx + 3]}
+                    />
                   ))}
                 </div>
-
-                <Button asChild className="bg-navy w-full rounded-xl py-6 text-micro font-black tracking-widest text-white uppercase shadow-lg active:scale-95">
-                  <Link href="/contact">Select Package</Link>
-                </Button>
-              </div>
-            ))}
-          </div>
+              </>
+            );
+          })()}
         </Container>
       </section>
 
