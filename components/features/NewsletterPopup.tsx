@@ -81,7 +81,7 @@ export default function NewsletterPopup() {
       <div className="relative flex w-full max-w-[900px] overflow-hidden rounded-[2.5rem] bg-navy border border-white/5 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] transition-all animate-in zoom-in-95 duration-700 lg:h-[600px]">
         
         {/* Left Side: Cinematic Visual */}
-        <div className="relative hidden w-2/5 lg:block">
+        <div className="relative hidden w-2/5 lg:block bg-navy">
           <Image
             src="/bull.jpeg"
             alt="Mining Newsletter"
@@ -90,8 +90,9 @@ export default function NewsletterPopup() {
             priority
             sizes="(max-width: 1024px) 100vw, 40vw"
           />
-          {/* Brand Overlay Gradient */}
-          
+          {/* Edge Blending - Smoothly merges the center line and bottom into the navy background */}
+          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-r from-transparent to-navy" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" />
           <div className="absolute bottom-12 left-12 right-12">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-gold/20 px-3 py-1 backdrop-blur-md">
               <Bell className="text-brand-gold size-3" />
