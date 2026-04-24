@@ -12,7 +12,7 @@ function SidebarItem({ article }: { article: NewsArticle }) {
   return (
     <article className="group flex gap-4">
       <Link
-        href={`/article/${article.slug}`}
+        href={`/news/${article.slug}`}
         className="relative block size-24 shrink-0 overflow-hidden rounded-sm bg-gray-100"
       >
         <Image
@@ -28,7 +28,7 @@ function SidebarItem({ article }: { article: NewsArticle }) {
         <span className="text-xs font-semibold tracking-wide text-gray-600 uppercase">
           {article.category}
         </span>
-        <Link href={`/article/${article.slug}`}>
+        <Link href={`/news/${article.slug}`}>
           <h3 className="text-navy group-hover:text-coral mt-1 line-clamp-2 text-sm leading-snug font-semibold capitalize transition-colors">
             {article.title}
           </h3>
@@ -53,7 +53,7 @@ export default function SponsoredSection({ articles }: SponsoredSectionProps) {
         <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-[3fr_2fr]">
           {/* Left: large image on top + category + title + date */}
           <article className="group">
-            <Link href={`/article/${featured.slug}`} className="block">
+            <Link href={`/news/${featured.slug}`} className="block">
               <div className="relative h-72 w-full overflow-hidden rounded-sm bg-gray-100 lg:h-80">
                 <Image
                   src={featured.image}
@@ -70,7 +70,7 @@ export default function SponsoredSection({ articles }: SponsoredSectionProps) {
               <span className="text-xs font-semibold tracking-wide text-gray-600 uppercase">
                 {featured.category}
               </span>
-              <Link href={`/article/${featured.slug}`}>
+              <Link href={`/news/${featured.slug}`}>
                 <h2 className="text-navy hover:text-coral mt-2 line-clamp-2 text-2xl leading-tight font-extrabold capitalize transition-colors">
                   {featured.title}
                 </h2>

@@ -2,6 +2,7 @@ interface SectionTitleProps {
   title: string;
   className?: string;
   as?: "h1" | "h2" | "h3";
+  hideUnderline?: boolean;
 }
 
 function GoldenTitle({ text }: { text: string }) {
@@ -17,16 +18,18 @@ function GoldenTitle({ text }: { text: string }) {
   );
 }
 
-export default function SectionTitle({ title, className = "", as: Tag = "h2" }: SectionTitleProps) {
+export default function SectionTitle({ title, className = "", as: Tag = "h2", hideUnderline = false }: SectionTitleProps) {
   return (
     <div className={["mb-6", className].filter(Boolean).join(" ")}>
       <Tag className="text-navy text-2xl font-bold">
         <GoldenTitle text={title} />
       </Tag>
-      <div className="mt-3 flex items-center">
-        <div className="size-2.5 shrink-0 rounded-full bg-brand-gold" />
-        <div className="h-px w-40 bg-linear-to-r from-navy to-transparent" />
-      </div>
+      {!hideUnderline && (
+        <div className="mt-3 flex items-center">
+          <div className="size-2.5 shrink-0 rounded-full bg-brand-gold" />
+          <div className="h-px w-40 bg-linear-to-r from-navy to-transparent" />
+        </div>
+      )}
     </div>
   );
 }

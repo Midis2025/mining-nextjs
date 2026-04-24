@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Building2 } from "lucide-react";
 import Container from "@/components/ui/Container";
-import SectionTitle from "@/components/ui/SectionTitle";
 import { getCompanyProfileByDocumentId } from "@/services/api/company-profiles";
 import MagazineReaderClient from "@/app/magazine/[slug]/MagazineReaderClient";
 import type { MagazineReaderProps } from "@/app/magazine/[slug]/MagazineReaderClient";
@@ -67,7 +66,6 @@ export default async function CompanyProfileReaderPage({ params }: ReaderProps) 
           </Link>
         </div>
 
-        <SectionTitle title={profile.title} as="h1" />
 
         <div className="mt-8 flex justify-center">
           <MagazineReaderClient magazine={dummyMagazine} />

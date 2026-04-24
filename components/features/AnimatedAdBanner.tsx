@@ -90,35 +90,6 @@ export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBann
           );
         })}
       </div>
-
-      {ads.length > 1 && (
-        <div className="absolute right-3 bottom-2 z-40 flex max-w-[80%] flex-wrap justify-end gap-1.5">
-          {ads.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Go to ad ${i + 1}`}
-              onClick={() => {
-                setIsExiting(true);
-                setTimeout(() => {
-                  setCurrentIndex(i);
-                  setIsExiting(false);
-                }, 450);
-              }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center"
-            >
-              <span
-                className="h-1.5 rounded-full transition-all duration-300"
-                style={{
-                  width: i === currentIndex ? "1.5rem" : "0.375rem",
-                  backgroundColor:
-                    i === currentIndex ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.45)",
-                }}
-              />
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

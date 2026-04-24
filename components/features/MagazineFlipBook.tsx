@@ -121,9 +121,8 @@ export default function MagazineFlipBook({
   return (
     <div className="flex w-full flex-col items-center gap-6">
       {loading && !error && (
-        <div className="flex items-center gap-2 text-gray-600">
-          <Loader2 className="size-5 animate-spin" />
-          <span className="text-sm">Loading PDF…</span>
+        <div className="flex h-[70vh] w-full animate-pulse items-center justify-center rounded-sm bg-gray-100">
+          <Loader2 className="size-8 animate-spin text-gray-400" />
         </div>
       )}
 
@@ -152,8 +151,8 @@ export default function MagazineFlipBook({
             const ratio = vp.height / vp.width; // e.g. 1.414 for A4
 
             if (typeof window !== "undefined") {
-              // Reserve header + breadcrumb + controls + padding ≈ 320px
-              const maxH = Math.max(300, Math.floor(window.innerHeight - 320));
+              // Reserve header + breadcrumb + controls + padding ≈ 160px
+              const maxH = Math.max(300, Math.floor(window.innerHeight - 160));
               // Each page is half the spread; allow 90% of viewport for the full spread
               const maxPageW = Math.floor((window.innerWidth * 0.90) / 2);
               const wByHeight = Math.floor(maxH / ratio);

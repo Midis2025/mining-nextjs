@@ -9,9 +9,8 @@ export type MagazineReaderProps = Pick<Magazine, "pdfUrl" | "buttonLink" | "butt
 const MagazineFlipBook = dynamic(() => import("@/components/features/MagazineFlipBook"), {
   ssr: false,
   loading: () => (
-    <div className="flex items-center justify-center gap-2 py-24 text-white/40">
-      <Loader2 className="size-5 animate-spin" />
-      <span className="text-sm">Loading flipbook...</span>
+    <div className="flex h-[70vh] w-full animate-pulse items-center justify-center rounded-sm bg-gray-100">
+      <Loader2 className="size-8 animate-spin text-gray-400" />
     </div>
   ),
 });

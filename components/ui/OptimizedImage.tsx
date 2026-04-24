@@ -9,6 +9,7 @@ interface OptimizedImageProps {
   sizes?: string;
   priority?: boolean;
   unoptimized?: boolean;
+  loading?: "eager" | "lazy";
 }
 
 export default function OptimizedImage({
@@ -18,8 +19,11 @@ export default function OptimizedImage({
   sizes = "100vw",
   priority = false,
   unoptimized,
+  loading,
 }: OptimizedImageProps) {
   const shouldSkipOptimization = unoptimized ?? src.startsWith(FIGMA_ASSET_PREFIX);
+  // When priority is set, default loading to "eager" per Next.js LCP guidance
+  const loadingProp = loading ?? (priority ? "eager" : undefined);
 
   return (
     <Image
@@ -28,6 +32,7 @@ export default function OptimizedImage({
       alt={alt}
       sizes={sizes}
       priority={priority}
+      loading={loadingProp}
       unoptimized={shouldSkipOptimization}
       className={className}
     />

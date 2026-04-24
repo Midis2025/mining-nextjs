@@ -38,7 +38,7 @@ export default function ArticleCard({
 
   return (
     <article className={`flex flex-col ${className}`}>
-      <Link href={`/article/${slug}`} className="block">
+      <Link href={`/news/${slug}`} className="block">
         <div className={`relative overflow-hidden ${imageHeights[size]}`}>
           <OptimizedImage
             src={image}
@@ -53,7 +53,7 @@ export default function ArticleCard({
         <span className="text-xs font-semibold tracking-wide text-gray-600 uppercase">
           {category}
         </span>
-        <Link href={`/article/${slug}`}>
+        <Link href={`/news/${slug}`}>
           <h3
             className={`text-navy ${titleSizes[size]} hover:text-coral mt-2 cursor-pointer leading-tight font-bold capitalize transition-colors`}
           >

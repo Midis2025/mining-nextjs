@@ -25,6 +25,7 @@ export default function NewsletterPopup() {
   const canSubmit = email.trim() !== "" && hasSelection && !isSubmitting;
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMounted(true);
     const hasSubscribed = document.cookie.includes("newsletter_subscribed=true");
     const hasDismissed = document.cookie.includes("newsletter_dismissed=true");

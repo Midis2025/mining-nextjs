@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import SectionTitle from "./ui/SectionTitle";
 import Container from "./ui/Container";
 import ArticleMeta from "./ui/ArticleMeta";
@@ -54,7 +55,7 @@ interface NumberedStory {
 function LeftArticleCard({ slug, image, category, title, author, date }: LeftArticle) {
   return (
     <article className="group relative transition-transform duration-300 hover:-translate-y-1">
-      <Link href={`/article/${slug}`} className="block">
+      <Link href={`/news/${slug}`} className="block">
         <div className="relative h-44 overflow-hidden rounded-sm">
           <OptimizedImage
             src={image}
@@ -89,7 +90,7 @@ function FeaturedArticleCard({
 }: FeaturedArticle) {
   return (
     <article className="group relative transition-all duration-300 hover:-translate-y-1.5">
-      <Link href={`/article/${slug}`} className="block">
+      <Link href={`/news/${slug}`} className="block">
         <div className="relative h-80 overflow-hidden rounded-sm">
           <OptimizedImage
             src={image}
@@ -99,20 +100,24 @@ function FeaturedArticleCard({
             priority
           />
         </div>
-        <div className="pt-6 ">
-          <span className="border-navy  text-navy inline-block border px-4 py-1.5 text-xs font-semibold tracking-wide uppercase">
-            {category}
-          </span>
-          <h2 className="text-navy group-hover:text-coral mt-4 text-2xl leading-tight font-bold capitalize transition-colors">
-            {title}
-          </h2>
-          <ArticleMeta author={author} date={date} readTime={readTime} />
-          <p className=" mt-4 max-w-md text-sm leading-relaxed text-gray-600">{excerpt}</p>
-          <div className="mx-auto mt-7 inline-flex items-center gap-3 rounded-full bg-navy px-8 py-3 text-xs font-bold tracking-widest text-white uppercase shadow-md transition-all duration-300 group-hover:bg-brand-gold group-hover:scale-105 group-hover:shadow-xl">
-            Read Full Story <span className="sr-only">about {title}</span> <span className="transition-transform group-hover:translate-x-1">→</span>
-          </div>
-        </div>
       </Link>
+      <div className="pt-6">
+        <span className="border-navy text-navy inline-block border px-4 py-1.5 text-xs font-semibold tracking-wide uppercase">
+          {category}
+        </span>
+        <h2 className="text-navy group-hover:text-coral mt-4 text-2xl leading-tight font-bold capitalize transition-colors">
+          <Link href={`/news/${slug}`}>{title}</Link>
+        </h2>
+        <ArticleMeta author={author} date={date} readTime={readTime} />
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-gray-600">{excerpt}</p>
+        <Link
+          href={`/news/${slug}`}
+          className="text-navy hover:border-coral hover:text-coral mt-7 inline-flex w-fit items-center gap-2 rounded-sm border border-gray-300 px-[17px] py-2.5 text-sm font-medium tracking-wider uppercase transition-colors"
+        >
+          Read Full Story <span className="sr-only">about {title}</span>
+          <ArrowRight className="size-2.5" />
+        </Link>
+      </div>
     </article>
   );
 }
@@ -120,7 +125,7 @@ function FeaturedArticleCard({
 function SidebarStoryCard({ slug, category, title, date, image }: SidebarStory) {
   return (
     <Link
-      href={`/article/${slug}`}
+      href={`/news/${slug}`}
       className="group mb-2 flex gap-4 border-b border-gray-100 pb-5 pt-3 px-3 rounded-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg last:border-b-0"
     >
       <div className="min-w-0 flex-1">
@@ -146,7 +151,7 @@ function SidebarStoryCard({ slug, category, title, date, image }: SidebarStory) 
 
 function NumberedStoryCard({ slug, number, title, date }: NumberedStory) {
   return (
-    <Link href={`/article/${slug}`} className="group bg-surface-muted flex gap-4 rounded-xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:bg-white border border-transparent hover:border-gray-100">
+    <Link href={`/news/${slug}`} className="group bg-surface-muted flex gap-4 rounded-xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:bg-white border border-transparent hover:border-gray-100">
       <div className="flex items-start gap-4">
         <span className="text-2xl leading-none font-semibold text-gray-600">{number}.</span>
         <div className="min-w-0 flex-1">

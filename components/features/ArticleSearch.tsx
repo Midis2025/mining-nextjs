@@ -74,7 +74,7 @@ export default function ArticleSearch() {
   function handleSelect(documentId: string) {
     setOpen(false);
     setQuery("");
-    router.push(`/article/${documentId}`);
+    router.push(`/news/${documentId}`);
   }
 
   function handleClear() {

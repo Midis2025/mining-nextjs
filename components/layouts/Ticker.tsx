@@ -9,7 +9,7 @@ export default async function Ticker() {
   const items = [...metals, ...metals];
 
   return (
-    <div className="flex w-full items-stretch overflow-hidden border-b border-gray-200">
+    <div className="flex w-full items-stretch overflow-hidden ">
       {/* Pinned label — navy bg, golden text */}
       <div className="bg-navy flex shrink-0 items-center px-5 py-2.5">
         <span className="text-coral whitespace-nowrap text-[10px] font-extrabold uppercase tracking-widest">

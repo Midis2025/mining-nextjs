@@ -14,10 +14,12 @@ import {
   fetchMoreNewsletters,
 } from "@/app/actions/documents";
 
-function ArticleRow({ article }: { article: FeedArticle }) {
+function ArticleRow({ article, displayCategory, activeCategorySlug }: { article: FeedArticle; displayCategory?: string; activeCategorySlug?: string }) {
+  const linkHref = activeCategorySlug ? `/news/${article.slug}?category=${activeCategorySlug}` : `/news/${article.slug}`;
+
   return (
     <article className="group grid grid-cols-1 gap-5 border-b border-gray-100 py-7 last:border-b-0 sm:grid-cols-[180px_1fr]">
-      <Link href={`/article/${article.slug}`} className="block shrink-0">
+      <Link href={linkHref} className="block shrink-0">
         <div className="relative h-40 w-full overflow-hidden rounded-lg bg-gray-100 sm:h-36">
           {article.image ? (
             <Image
@@ -36,10 +38,10 @@ function ArticleRow({ article }: { article: FeedArticle }) {
       <div className="flex min-w-0 flex-col justify-between">
         <div>
           <span className="text-coral mb-2 inline-block text-[10px] font-black tracking-widest uppercase">
-            {article.category}
+            {displayCategory || article.category}
           </span>
           <h3 className="text-navy group-hover:text-coral text-base leading-snug font-bold transition-colors">
-            <Link href={`/article/${article.slug}`}>{article.title}</Link>
+            <Link href={linkHref}>{article.title}</Link>
           </h3>
           {article.excerpt && (
             <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-600">
@@ -108,6 +110,7 @@ export interface InfiniteFeedProps {
   initialTotal: number;
   initialPageCount: number;
   categorySlug?: string;
+  categoryName?: string;
   gridClassName?: string;
 }
 
@@ -120,6 +123,7 @@ export default function InfiniteFeed({
   initialTotal,
   initialPageCount,
   categorySlug,
+  categoryName,
   gridClassName = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8",
 }: InfiniteFeedProps) {
   const fetchFn = useCallback(
@@ -169,7 +173,7 @@ export default function InfiniteFeed({
       </div>
 
       {type === "article" ? (
-        items.map((item) => <ArticleRow key={item.id} article={item as FeedArticle} />)
+        items.map((item) => <ArticleRow key={item.id} article={item as FeedArticle} displayCategory={categoryName} activeCategorySlug={categorySlug} />)
       ) : (
         <div className={gridClassName}>
           {items.map((item) => {

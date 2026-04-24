@@ -54,6 +54,8 @@ export default function NewsletterBookshelf({
     <BookshelfBase
       items={items.map(toBookshelfItem)}
       variant="newsletter"
+      mode="grouped"
+      groupBy="month"
       emptyMessage="No issues on the shelf yet."
       totalCount={initialTotal}
       sentinelRef={sentinelRef}

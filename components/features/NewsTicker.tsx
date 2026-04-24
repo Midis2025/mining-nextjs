@@ -11,10 +11,10 @@ export default function NewsTicker({ articles }: NewsTickerProps) {
   const items = [...articles, ...articles];
 
   return (
-    <div className="flex w-full items-stretch overflow-hidden border-b border-gray-200 bg-white">
-      {/* "LATEST NEWS" label — Light Blue (#D3DAF2) */}
-      <div className="bg-brand-ticker-bg flex shrink-0 items-center px-5 py-2.5">
-        <span className="text-navy text-xs font-extrabold tracking-widest whitespace-nowrap uppercase">
+    <div className="flex w-full items-stretch overflow-hidden border-b border-gray-200 bg-brand-ticker-bg">
+      {/* "LATEST NEWS" label */}
+      <div className="bg-navy flex shrink-0 items-center px-5 py-2.5 z-10 relative">
+        <span className="text-white text-xs font-extrabold tracking-widest whitespace-nowrap uppercase">
           Latest News
         </span>
       </div>
@@ -24,7 +24,7 @@ export default function NewsTicker({ articles }: NewsTickerProps) {
           {items.map((article, i) => (
             <Link
               key={i}
-              href={`/article/${article.slug}`}
+              href={`/news/${article.slug}`}
               className="group flex shrink-0 items-center gap-3 px-6 py-2.5"
             >
               <span className="text-coral">&#9654;</span>

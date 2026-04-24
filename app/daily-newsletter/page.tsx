@@ -21,7 +21,7 @@ function MoreNewsItem({ article }: { article: NewsArticle }) {
   return (
     <article className="group border-b border-gray-200 py-4 last:border-b-0">
       <span className="text-xs text-gray-600">{article.date}</span>
-      <Link href={`/article/${article.slug}`}>
+      <Link href={`/news/${article.slug}`}>
         <h4 className="text-navy group-hover:text-coral mt-1 text-sm leading-snug font-bold capitalize transition-colors">
           {article.title}
         </h4>
@@ -63,7 +63,7 @@ function ProjectItem({ project }: { project: Project }) {
 
 export default async function DailyNewsletterPage() {
   const [firstPage, latestNews, projects, ads] = await Promise.all([
-    getNewsArticlesPaginated(1, 10, "evening-chatter"),
+    getNewsArticlesPaginated(1, 10, "daily-newsletter"),
     getNewsArticles(8),
     getProjects(5),
     getAdvertisements(6),
@@ -83,6 +83,7 @@ export default async function DailyNewsletterPage() {
               initialTotal={firstPage.total}
               initialPageCount={firstPage.pageCount}
               categorySlug="daily-newsletter"
+              categoryName="Daily Newsletter"
             />
           </div>
 

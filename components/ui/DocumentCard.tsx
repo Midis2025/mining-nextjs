@@ -49,13 +49,13 @@ export default function DocumentCard({
         className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all hover:shadow-lg"
         onClick={handleCardClick}
       >
-        <div className="relative aspect-3/4 w-full shrink-0 overflow-hidden bg-gray-100">
+        <div className="relative aspect-3/4 w-full shrink-0 overflow-hidden bg-navy">
           {image ? (
             <Image
               src={image}
               alt={title}
               fill
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
           ) : headshot ? (
@@ -129,63 +129,101 @@ export default function DocumentCard({
       {/* Modal for CEO/Company profiles to display description + direct PDF link */}
       {!isNewsletter && isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white shadow-2xl"
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Close button */}
             <button
-              className="hover:text-navy absolute top-4 right-4 z-10 rounded-full bg-gray-100 p-2 text-gray-600 transition-colors hover:bg-gray-200"
+              className="absolute top-4 right-4 z-20 rounded-full bg-black/30 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/50"
               onClick={() => setIsOpen(false)}
             >
               <X className="size-5" />
             </button>
 
-            <div className="flex flex-col md:flex-row">
-              <div className="relative h-64 shrink-0 bg-gray-100 md:h-auto md:w-2/5">
+            <div className="flex flex-col md:flex-row md:h-[78vh]">
+              {/* ── Image panel: full-bleed, no padding ── */}
+              <div className="relative h-72 shrink-0 overflow-hidden md:h-full md:w-1/2">
                 {image || headshot ? (
                   <Image
                     src={(image || headshot)!}
                     alt={title}
                     fill
-                    className="object-cover object-top"
+                    priority
+                    className="object-cover object-center"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center">
+                  <div className="flex h-full items-center justify-center bg-navy">
                     <FileText className="size-16 text-gray-300" />
                   </div>
                 )}
+
+                {/* Gradient fade at bottom of image for text legibility */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/60 to-transparent" />
+
+                {/* Name/title overlay at bottom of image on mobile */}
+                <div className="absolute inset-x-0 bottom-0 p-5 md:hidden">
+                  <p className="text-lg font-extrabold leading-tight text-white drop-shadow">{title}</p>
+                  {subtitle && <p className="mt-0.5 text-sm font-semibold text-amber-300">{subtitle}</p>}
+                </div>
+
                 {badge && (
                   <span className="bg-coral absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm">
                     {badge}
                   </span>
                 )}
-              </div>
 
-              <div className="flex-1 p-6 md:p-8">
-                <h2 className="text-navy text-2xl font-extrabold">{title}</h2>
-                {subtitle && <p className="text-coral mt-1 text-sm font-semibold">{subtitle}</p>}
-
-                {description && (
-                  <div className="prose prose-sm prose-p:leading-relaxed mt-6 max-w-none text-gray-600">
-                    {description.split("\n").map((paragraph, i) => (
-                      <p key={i} className="mb-4 last:mb-0">
-                        {paragraph}
-                      </p>
-                    ))}
+                {/* Headshot bubble when both coverImage + headshot exist */}
+                {headshot && image && (
+                  <div className="absolute right-4 bottom-4 size-16 overflow-hidden rounded-full border-2 border-white shadow-xl">
+                    <Image
+                      src={headshot}
+                      alt={`${title} headshot`}
+                      fill
+                      className="object-cover"
+                      sizes="64px"
+                    />
                   </div>
                 )}
+              </div>
 
-                {pdfUrl && (
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
-                    <Link
-                      href={href}
-                      className="bg-navy inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
-                    >
-                      <Eye className="size-4" /> Open PDF Reader
-                    </Link>
+              {/* ── Content panel ── */}
+              <div className="flex flex-1 flex-col overflow-y-auto p-7 md:p-8">
+                {/* Name + designation (hidden on mobile, shown here on desktop) */}
+                <div className="hidden md:block">
+                  <span className="text-coral text-[10px] font-extrabold tracking-widest uppercase">
+                    {subtitle ? "Executive Profile" : "Company Profile"}
+                  </span>
+                  <h2 className="text-navy mt-1 text-2xl font-extrabold leading-tight">{title}</h2>
+                  {subtitle && (
+                    <p className="text-coral mt-1 text-sm font-semibold">{subtitle}</p>
+                  )}
+                  <div className="bg-brand-gold mt-4 h-0.5 w-10 rounded-full" />
+                </div>
+
+                {description ? (
+                  <div className="mt-5 md:mt-6">
+                    <p className="line-clamp-[7] text-sm leading-relaxed text-gray-600">
+                      {description.replace(/\n+/g, " ")}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="mt-5 text-sm text-gray-400 italic">No description available.</p>
+                )}
+
+                {/* CTA buttons pinned at bottom */}
+                <div className="mt-auto pt-8 flex flex-wrap items-center gap-3">
+                  <Link
+                    href={href}
+                    className="bg-navy hover:bg-brand-navy/90 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-bold text-white transition-all"
+                  >
+                    <Eye className="size-4" /> Open PDF Reader
+                  </Link>
+                  {pdfUrl && (
                     <a
                       href={pdfUrl}
                       download
@@ -193,8 +231,8 @@ export default function DocumentCard({
                     >
                       <Download className="size-4" /> Download
                     </a>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </div>
           </div>

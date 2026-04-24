@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import Container from "@/components/ui/Container";
-import SectionTitle from "@/components/ui/SectionTitle";
 import { getMagazineByDocumentId } from "@/services/api/magazines";
 import MagazineReaderClient from "./MagazineReaderClient";
 
@@ -63,7 +62,6 @@ export default async function MagazineReaderPage({ params }: MagazineReaderProps
           </p>
         </div>
 
-        <SectionTitle title={magazine.title} as="h1" />
 
         <div className="w-full">
           <MagazineReaderClient magazine={magazine} />

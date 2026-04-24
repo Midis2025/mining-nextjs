@@ -35,7 +35,7 @@ function EditorCard({
 }: EditorCard & { isLast?: boolean }) {
   return (
     <Link
-      href={slug ? `/article/${slug}` : "/"}
+      href={slug ? `/news/${slug}` : "/"}
       className={`group flex flex-col lg:border-r lg:border-gray-200 lg:pr-6 ${
         isLast ? "lg:border-r-0 lg:pr-0" : ""
       }`}

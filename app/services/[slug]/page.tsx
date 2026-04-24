@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find(s => s.id === slug);
-  
+
   if (!service) {
     return {
       title: "Service Not Found | Mining Discovery",
@@ -43,7 +43,7 @@ export default async function ServiceDetailPage({
 }) {
   const { slug } = await params;
   const service = services.find(s => s.id === slug);
-  
+
   if (!service) {
     notFound();
   }
@@ -56,7 +56,11 @@ export default async function ServiceDetailPage({
 
   return (
     <main className="bg-[#fcfaf7] overflow-x-hidden">
-      {/* ── BREADCRUMB ── */}
+
+
+      {/* ── HERO SECTION ── */}
+      <PageHero title={service.title} />
+
       <section className="bg-white border-b border-gray-200">
         <Container className="py-4">
           <Link
@@ -68,9 +72,6 @@ export default async function ServiceDetailPage({
           </Link>
         </Container>
       </section>
-
-      {/* ── HERO SECTION ── */}
-      <PageHero        title={service.title}      />
 
       {/* ── FULL DESCRIPTION ── */}
       <section className="py-12 bg-white">
@@ -144,9 +145,8 @@ export default async function ServiceDetailPage({
               <Link key={idx} href={`/services/${relatedService.id}`}>
                 <div className="group hover:shadow-brand-gold/10 relative flex w-full flex-col gap-6 overflow-hidden rounded-3xl border border-gray-100 bg-white p-10 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl h-full">
                   <div className="bg-brand-gold/5 group-hover:bg-brand-gold/10 absolute top-0 right-0 -mt-12 -mr-12 h-24 w-24 rounded-bl-full transition-colors" />
-                  <div className={`size-14 rounded-2xl flex items-center justify-center shadow-lg ${
-                    relatedService.color === 'gold' ? 'bg-brand-gold text-navy' : 'bg-navy text-white'
-                  }`}>
+                  <div className={`size-14 rounded-2xl flex items-center justify-center shadow-lg ${relatedService.color === 'gold' ? 'bg-brand-gold text-navy' : 'bg-navy text-white'
+                    }`}>
                     {relatedService.icon}
                   </div>
                   <div>

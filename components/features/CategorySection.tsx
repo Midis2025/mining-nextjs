@@ -13,7 +13,7 @@ interface CategorySectionProps {
 function RightItem({ article }: { article: NewsArticle }) {
   return (
     <article className="group border-b border-gray-200 py-4 first:pt-0 last:border-b-0 last:pb-0">
-      <Link href={`/article/${article.slug}`}>
+      <Link href={`/news/${article.slug}`}>
         <h3 className="text-navy group-hover:text-coral line-clamp-2 text-sm leading-snug font-semibold capitalize transition-colors">
           {article.title}
         </h3>
@@ -56,7 +56,7 @@ export default function CategorySection({ categoryName, articles }: CategorySect
               <span className="whitespace-nowrap text-xs font-semibold tracking-wide text-gray-600 uppercase">
                 {categoryName}
               </span>
-              <Link href={`/article/${featured.slug}`}>
+              <Link href={`/news/${featured.slug}`}>
                 <h2 className="text-navy hover:text-coral mt-2 line-clamp-3 text-lg leading-snug font-extrabold capitalize transition-colors">
                   {featured.title}
                 </h2>
@@ -74,7 +74,7 @@ export default function CategorySection({ categoryName, articles }: CategorySect
               )}
             </div>
             <Link
-              href={`/article/${featured.slug}`}
+              href={`/news/${featured.slug}`}
               className="text-navy hover:border-coral hover:text-coral mt-4 inline-flex w-fit items-center gap-2 border border-gray-300 px-4 py-2 text-xs font-semibold tracking-widest uppercase transition-colors"
             >
               Read More <span className="sr-only">about {featured.title}</span>

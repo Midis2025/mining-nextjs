@@ -107,7 +107,7 @@ html {
   }
 }
 .animate-news-ticker {
-  animation: news-ticker 40s linear infinite;
+  animation: news-ticker 70s linear infinite;
 }
 .animate-news-ticker:hover {
   animation-play-state: paused;

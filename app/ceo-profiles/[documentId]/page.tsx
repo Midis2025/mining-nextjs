@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, User } from "lucide-react";
 import Container from "@/components/ui/Container";
-import SectionTitle from "@/components/ui/SectionTitle";
 import { getCeoProfileByDocumentId } from "@/services/api/ceo-profiles";
 import MagazineReaderClient, {
   type MagazineReaderProps,
@@ -68,8 +67,6 @@ export default async function CeoProfileReaderPage({ params }: ReaderProps) {
           </Link>
         </div>
 
-        <SectionTitle title={profile.name} as="h1" />
-        <p className="text-coral mt-2 text-center text-sm font-bold">{profile.designation}</p>
 
         <div className="mt-8 flex justify-center">
           <MagazineReaderClient magazine={dummyMagazine} />

@@ -22,7 +22,7 @@ function MoreNewsItem({ article }: { article: NewsArticle }) {
   return (
     <article className="group border-b border-gray-200 py-4 last:border-b-0">
       <span className="text-xs text-gray-600">{article.date}</span>
-      <Link href={`/article/${article.slug}`}>
+      <Link href={`/news/${article.slug}`}>
         <h4 className="text-navy group-hover:text-coral mt-1 text-sm leading-snug font-bold capitalize transition-colors">
           {article.title}
         </h4>
@@ -104,6 +104,7 @@ export default async function NewsPage({ searchParams }: CategoriesPageProps) {
               initialTotal={firstPage.total}
               initialPageCount={firstPage.pageCount}
               categorySlug={categorySlug}
+              categoryName={categorySlug ? pageTitle : undefined}
             />
           </div>
 

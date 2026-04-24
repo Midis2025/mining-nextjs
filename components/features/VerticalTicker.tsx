@@ -33,7 +33,7 @@ export default function VerticalTicker({ items }: VerticalTickerProps) {
   return (
     <div className="relative h-5 overflow-hidden">
       <Link
-        href={`/article/${items[current].slug}`}
+        href={`/news/${items[current].slug}`}
         className="absolute inset-0 flex items-center"
         style={{
           transform: animating ? "translateY(-110%)" : "translateY(0)",

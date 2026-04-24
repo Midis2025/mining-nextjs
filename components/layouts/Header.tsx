@@ -134,6 +134,12 @@ export default async function Header() {
                           Newsletter
                         </Link>
                         <Link
+                          href="/article"
+                          className="text-navy hover:text-coral block rounded-md px-4 py-2 text-xs font-extrabold tracking-widest uppercase transition-colors hover:bg-gray-50"
+                        >
+                          Article
+                        </Link>
+                        <Link
                           href="/ceo-profiles"
                           className="text-navy hover:text-coral block rounded-md px-4 py-2 text-xs font-extrabold tracking-widest uppercase transition-colors hover:bg-gray-50"
                         >

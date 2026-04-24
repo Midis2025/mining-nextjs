@@ -26,7 +26,7 @@ interface SmallArticleProps {
 
 function SmallArticleCard({ slug, image, category, title, date }: SmallArticleProps) {
   return (
-    <Link href={`/article/${slug}`} className="group flex gap-4">
+    <Link href={`/news/${slug}`} className="group flex gap-4">
       <div className="relative size-[100px] shrink-0 overflow-hidden rounded-sm bg-gray-100">
         <OptimizedImage
           src={image}
@@ -63,7 +63,7 @@ interface BusinessItemProps {
 
 function BusinessSidebarItem({ slug, category, title, date, image }: BusinessItemProps) {
   return (
-    <Link href={`/article/${slug}`} className="group block border-b border-gray-200 pb-6">
+    <Link href={`/news/${slug}`} className="group block border-b border-gray-200 pb-6">
       {image && (
         <div className="relative mb-4 h-56 overflow-hidden rounded">
           <OptimizedImage
@@ -128,7 +128,7 @@ export default function WorldTopNews({
                   {/* Featured: image left, text right */}
                   <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-[5fr_6fr]">
                     {/* Left: image */}
-                    <Link href={`/article/${hero.slug}`} className="group relative block">
+                    <Link href={`/news/${hero.slug}`} className="group relative block">
                       <div className="relative h-80 overflow-hidden rounded-sm bg-gray-100">
                         <OptimizedImage
                           src={hero.image}
@@ -144,7 +144,7 @@ export default function WorldTopNews({
                       <span className="whitespace-nowrap text-mini font-semibold tracking-wide text-gray-600 uppercase">
                         {cat.category.category}
                       </span>
-                      <Link href={`/article/${hero.slug}`}>
+                      <Link href={`/news/${hero.slug}`}>
                         <h2 className="text-navy hover:text-coral mt-2 line-clamp-2 text-2xl leading-[1.3] font-bold capitalize transition-colors">
                           {hero.title}
                         </h2>
@@ -167,7 +167,7 @@ export default function WorldTopNews({
                         </p>
                       )}
                       <Link
-                        href={`/article/${hero.slug}`}
+                        href={`/news/${hero.slug}`}
                         className="text-navy hover:border-coral hover:text-coral mt-5 inline-flex w-fit items-center gap-2 rounded-sm border border-gray-300 px-[17px] py-2.5 text-sm font-medium tracking-wider uppercase transition-colors"
                       >
                         Read More <span className="sr-only">about {hero.title}</span>
@@ -182,7 +182,7 @@ export default function WorldTopNews({
                       {bottomCards.map((article) => (
                         <Link
                           key={article.id}
-                          href={`/article/${article.slug}`}
+                          href={`/news/${article.slug}`}
                           className="group flex items-start gap-4"
                         >
                           <div className="min-w-0 flex-1">
@@ -239,7 +239,7 @@ export default function WorldTopNews({
                     <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-[2fr_1fr]">
                       {/* Left: large image on top + text below */}
                       <article className="group">
-                        <Link href={`/article/${hero.slug}`} className="block">
+                        <Link href={`/news/${hero.slug}`} className="block">
                           <div className="relative aspect-square sm:aspect-video md:aspect-[4/3] lg:h-[360px] w-full overflow-hidden rounded-sm bg-gray-100">
                             <OptimizedImage
                               src={hero.image}
@@ -253,7 +253,7 @@ export default function WorldTopNews({
                           <span className="whitespace-nowrap text-mini font-semibold tracking-wide text-gray-600 uppercase">
                             {sponsoredCategory.category.category}
                           </span>
-                          <Link href={`/article/${hero.slug}`}>
+                          <Link href={`/news/${hero.slug}`}>
                             <h2 className="text-navy hover:text-coral mt-2 line-clamp-2 text-2xl leading-tight font-extrabold capitalize transition-colors">
                               {hero.title}
                             </h2>

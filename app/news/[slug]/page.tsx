@@ -6,12 +6,13 @@ import Container from "@/components/ui/Container";
 import RecommendedReading from "@/components/features/RecommendedReading";
 import NewsletterCard from "@/components/ui/NewsletterCard";
 import ArticleLeftSidebar from "@/components/features/ArticleLeftSidebar";
-import { getArticleByDocumentId, getNewsArticles, getNewsByCategory } from "@/services/api/news";
+import { getArticleByDocumentId, getNewsArticles, getNewsByCategory, getNewsCategories } from "@/services/api/news";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { extractTOCFromHTML, injectHeadingIds } from "@/lib/toc";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ category?: string }>;
 }
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
@@ -24,8 +25,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   };
 }
 
-export default async function ArticlePage({ params }: ArticlePageProps) {
+export default async function ArticlePage({ params, searchParams }: ArticlePageProps) {
   const { slug } = await params;
+  const { category: queryCategorySlug } = await searchParams;
   const article = await getArticleByDocumentId(slug);
 
   if (!article) {
@@ -50,6 +52,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     );
   }
 
+  let displayCategory = article.category;
+  if (queryCategorySlug) {
+    const categories = await getNewsCategories();
+    const matchedCategory = categories.find((c) => c.slug === queryCategorySlug);
+    if (matchedCategory) {
+      displayCategory = matchedCategory.category;
+    }
+  }
+
   const tocItems = extractTOCFromHTML(article.body);
   const processedBody = injectHeadingIds(article.body);
 
@@ -70,11 +81,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     <main className="bg-background py-8">
       <Container>
         <Link
-          href="/"
+          href={queryCategorySlug ? `/news?category=${queryCategorySlug}` : "/news"}
           className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-coral"
         >
           <ArrowLeft size={16} />
-          Back to Articles
+          Back to News
         </Link>
 
         <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -84,9 +95,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
             {/* ── 1. Hero Section ── */}
             <div className="flex flex-col gap-5">
-              {article.category && (
+              {displayCategory && (
                 <span className="inline-block self-start rounded-sm bg-coral px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-white">
-                  {article.category}
+                  {displayCategory}
                 </span>
               )}
 
@@ -156,7 +167,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
                 <footer className="mt-12 border-t border-gray-200 pt-8">
                   <Link
-                    href="/"
+                    href={queryCategorySlug ? `/news?category=${queryCategorySlug}` : "/news"}
                     className="inline-flex items-center gap-2 text-sm font-medium text-coral transition-colors hover:opacity-75"
                   >
                     <ArrowLeft size={16} />
@@ -177,7 +188,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   .map((a) => (
                     <article key={a.id} className="group border-b border-gray-200 py-4 last:border-b-0">
                       <span className="text-xs text-gray-600">{a.date}</span>
-                      <Link href={`/article/${a.slug}`}>
+                      <Link href={`/news/${a.slug}`}>
                         <h4 className="mt-1 text-sm font-bold capitalize leading-snug text-navy transition-colors group-hover:text-coral">
                           {a.title}
                         </h4>

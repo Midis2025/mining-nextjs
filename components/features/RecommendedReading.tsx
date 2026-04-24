@@ -18,7 +18,7 @@ export default function RecommendedReading({
       <div className="mt-4 space-y-6">
         {articles.map((article, index) => {
           return (
-            <Link key={index} href={`/article/${article.slug}`} className="group block">
+            <Link key={index} href={`/news/${article.slug}`} className="group block">
               <span className="text-xs font-semibold tracking-tight uppercase text-brand-gold">
                 {article.category}
               </span>

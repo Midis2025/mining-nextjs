@@ -57,7 +57,7 @@ export default function ContactForm() {
             name="fullName"
             value={formData.fullName}
             onChange={(e) => setFormData((prev) => ({ ...prev, fullName: e.target.value }))}
-            placeholder="John"
+            placeholder="full name"
             required
             variant="underline"
             inputSize="md"
@@ -75,7 +75,7 @@ export default function ContactForm() {
             name="email"
             value={formData.email}
             onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-            placeholder="you@example.com"
+            placeholder="email address"
             required
             variant="underline"
             inputSize="md"

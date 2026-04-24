@@ -22,13 +22,15 @@ export interface BookshelfItem {
 }
 
 export type BookshelfVariant = "magazine" | "newsletter";
-/** grid = flat list, carousel = flat pages of N books with prev/next */
-export type BookshelfMode = "grid" | "carousel";
+/** grid = flat list, carousel = flat pages of N books, grouped = timeline shelf */
+export type BookshelfMode = "grid" | "carousel" | "grouped";
+export type GroupBy = "year" | "month";
 
 export interface BookshelfBaseProps {
   items: BookshelfItem[];
   variant?: BookshelfVariant;
   mode?: BookshelfMode;
+  groupBy?: GroupBy;
   /** How many books per carousel page (default 4) */
   pageSize?: number;
   emptyMessage?: string;
@@ -128,7 +130,12 @@ function BookCard({ item, variant }: { item: BookshelfItem; variant: BookshelfVa
   const spineClass = variant === "magazine" ? "bs-spine--magazine" : "bs-spine--newsletter";
 
   return (
-    <Link href={item.href} className="bs-book-card group relative" aria-label={`Read ${item.title}`}>
+    <Link 
+      href={item.href} 
+      className="bs-book-card group relative" 
+      aria-label={`Read ${item.title}`}
+      style={variant === "newsletter" ? { width: "75%", margin: "0 auto" } : undefined}
+    >
       <div className="bs-book-wrap relative">
         <div className={`bs-book-spine ${spineClass}`} />
         <div className="bs-book-cover">
@@ -228,12 +235,83 @@ function CarouselShelf({
   );
 }
 
+// ─── Grouped Shelf ─────────────────────────────────────────────────────────────
+
+function getGroupLabel(date: string | undefined, groupBy: "year" | "month" | undefined) {
+  if (!date) return "Unknown Date";
+  // Example date: "24 April 2026"
+  const parts = date.split(" ");
+  if (parts.length >= 3) {
+    const month = parts[1];
+    const year = parts[2];
+    return groupBy === "year" ? year : `${month} ${year}`;
+  }
+  return date;
+}
+
+function GroupedShelf({
+  items,
+  variant,
+  groupBy,
+}: {
+  items: BookshelfItem[];
+  variant: BookshelfVariant;
+  groupBy?: "year" | "month";
+}) {
+  const groups: { label: string; items: BookshelfItem[] }[] = [];
+  const groupMap = new Map<string, BookshelfItem[]>();
+
+  for (const item of items) {
+    const label = getGroupLabel(item.date, groupBy);
+    if (!groupMap.has(label)) {
+      const arr: BookshelfItem[] = [];
+      groupMap.set(label, arr);
+      groups.push({ label, items: arr });
+    }
+    groupMap.get(label)!.push(item);
+  }
+
+  return (
+    <div className="flex flex-col">
+      {groups.map((group) => (
+        <div key={group.label} className="relative flex flex-col">
+          {/* Shelf Container */}
+          <div className="rounded-t-sm border border-brand-gold/30 bg-[#fbf8f2] px-6 pt-8 pb-4 sm:px-10">
+            {/* Group Label */}
+            <h3 className="mb-8 text-sm font-extrabold tracking-[0.2em] text-brand-gold uppercase">
+              {group.label}
+            </h3>
+
+            <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+              {group.items.map((item) => (
+                <BookCard key={item.id} item={item} variant={variant} />
+              ))}
+            </div>
+          </div>
+
+          {/* Wooden Ledge */}
+          <div 
+            className="h-[18px] rounded-b-[4px] shadow-[0_12px_24px_rgba(0,0,0,0.15)]"
+            style={{
+              background: "repeating-linear-gradient(90deg, #c09455 0px, #a37c44 2px, #8a6533 4px)",
+              borderBottom: "3px solid #5a3e18"
+            }}
+          >
+            <div className="h-[2px] w-full bg-white/20" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // ─── Main export ──────────────────────────────────────────────────────────────
 
 export default function BookshelfBase({
   items,
   variant = "magazine",
   mode = "grid",
+  groupBy,
   pageSize = 4,
   emptyMessage,
   totalCount,
@@ -267,6 +345,9 @@ export default function BookshelfBase({
           totalCount={totalCount}
           countLabel={countLabel}
         />
+      ) : mode === "grouped" ? (
+        /* ── Grouped Timeline Shelf ── */
+        <GroupedShelf items={items} variant={variant} groupBy={groupBy} />
       ) : (
         /* ── Grid: continuous flat list ── */
         <>
@@ -279,13 +360,37 @@ export default function BookshelfBase({
           )}
 
           <div className="bs-cabinet">
-            <div className="grid grid-cols-2 gap-6 pb-2 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-6 pb-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
               {items.map((item) => <BookCard key={item.id} item={item} variant={variant} />)}
             </div>
           </div>
 
           {sentinelRef && <div ref={sentinelRef} className="h-1 py-4" aria-hidden />}
 
+          {loading && (
+            <div className="flex items-center justify-center gap-2 py-10">
+              <Loader2 className="text-coral size-5 animate-spin" />
+              <span className="text-sm font-medium text-gray-600">Loading more…</span>
+            </div>
+          )}
+
+          {!hasMore && items.length > 0 && !loading && (
+            <div className="flex items-center gap-4 py-10">
+              <div className="h-px flex-1 bg-gray-100" />
+              <span className="shrink-0 text-[10px] font-black tracking-[0.3em] text-gray-300 uppercase">
+                You&apos;re all caught up
+              </span>
+              <div className="h-px flex-1 bg-gray-100" />
+            </div>
+          )}
+        </>
+      )}
+
+      {/* Render sentinel and loading states for grouped mode as well if needed */}
+      {mode === "grouped" && (
+        <>
+          {sentinelRef && <div ref={sentinelRef} className="h-1 py-4" aria-hidden />}
+          
           {loading && (
             <div className="flex items-center justify-center gap-2 py-10">
               <Loader2 className="text-coral size-5 animate-spin" />

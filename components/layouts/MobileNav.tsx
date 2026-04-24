@@ -138,6 +138,13 @@ export default function MobileNav({ categories }: MobileNavProps) {
                       Newsletter
                     </Link>
                     <Link
+                      href="/article"
+                      onClick={closeMenu}
+                      className="hover:text-coral text-sm font-semibold text-gray-600 transition-colors"
+                    >
+                      Article
+                    </Link>
+                    <Link
                       href="/ceo-profiles"
                       onClick={closeMenu}
                       className="hover:text-coral text-sm font-semibold text-gray-600 transition-colors"
