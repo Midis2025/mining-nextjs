@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Button from '@/components/ui/Button';
 
@@ -51,6 +51,9 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
     },
     ref
   ) => {
+    const [isExpanded, setIsExpanded] = React.useState(false);
+    const VISIBLE_FEATURES = 6;
+
     const handleClick = () => {
       onSelect?.();
     };
@@ -58,7 +61,12 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
     return (
       <motion.div
         ref={ref}
-        className={cn(cardVariants({ variant }), className)}
+        className={cn(
+          cardVariants({ variant }),
+          className,
+          "hover:border-brand-gold",
+          isExpanded && "border-brand-gold ring-1 ring-brand-gold"
+        )}
         whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
       >
         {variant === 'popular' && (
@@ -98,7 +106,7 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
 
         {/* Features */}
         <ul className="mt-8 space-y-4 text-sm text-gray-500 flex-1">
-          {features.map((feature, index) => (
+          {features.slice(0, isExpanded ? features.length : VISIBLE_FEATURES).map((feature, index) => (
             <li key={index} className="flex items-start gap-3">
               <div className="border-brand-gold/20 text-brand-gold mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors">
                 <Check size={10} strokeWidth={4} />
@@ -107,6 +115,23 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
             </li>
           ))}
         </ul>
+
+        {features.length > VISIBLE_FEATURES && (
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="mt-6 flex items-center justify-center gap-2 text-sm font-bold text-brand-gold hover:text-brand-gold/80 transition-colors w-full"
+          >
+            {isExpanded ? (
+              <>
+                Show Less <ChevronUp size={16} />
+              </>
+            ) : (
+              <>
+                Read More <ChevronDown size={16} />
+              </>
+            )}
+          </button>
+        )}
       </motion.div>
     );
   }

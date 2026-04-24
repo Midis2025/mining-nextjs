@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -10,6 +10,7 @@ import {
   Map,
   Globe2,
   Building2,
+  Check,
 } from "lucide-react";
 import Accordion from "@/components/ui/Accordion";
 import Link from "next/link";
@@ -21,15 +22,12 @@ import { PricingCard } from "@/components/ui/price";
 
 import { pricingPlans, faqs } from "@/config/content/submit-news";
 
-type BillingCycle = "monthly" | "quarterly" | "yearly";
-
 function parsePriceInCents(priceStr: string | number): number {
   const numeric = String(priceStr).replace(/,/g, "");
   return Math.round(parseFloat(numeric) * 100);
 }
 
 function SubmitNewsContent() {
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -46,7 +44,7 @@ function SubmitNewsContent() {
   const handleSelectPlan = (planName: string, priceStr: string | number) => () => {
     const amount = parsePriceInCents(priceStr);
     router.push(
-      `/checkout?plan=${encodeURIComponent(planName)}&amount=${amount}&cycle=${billingCycle}`
+      `/checkout?plan=${encodeURIComponent(planName)}&amount=${amount}&cycle=monthly`
     );
   };
 
@@ -55,27 +53,12 @@ function SubmitNewsContent() {
       {/* ── Hero ── */}
       <PageHero        title="Submit Your News"      />
 
+
+
       {/* ── PRICING SECTION ── */}
       <section className="py-12 bg-white">
         <Container>
           <SectionTitle title="Distribution Packages" className="mb-12" />
-          <div className="mb-12 flex justify-center">
-            <div className="inline-flex rounded-xl border border-gray-200/50 bg-gray-100 p-1.5 shadow-inner">
-              {(["monthly", "quarterly", "yearly"] as BillingCycle[]).map((cycle) => (
-                <button
-                  key={cycle}
-                  onClick={() => setBillingCycle(cycle)}
-                  className={`rounded-lg px-8 py-3 text-micro font-black tracking-[0.2em] uppercase transition-all duration-300 ${billingCycle === cycle
-                    ? "bg-brand-gold shadow-brand-gold/20 scale-105 text-white shadow-lg"
-                    : "hover:text-navy text-gray-600"
-                    }`}
-                >
-                  {cycle}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {(() => {
             const planIcons = [
               <TrendingUp key="budget" size={20} />,
@@ -86,42 +69,74 @@ function SubmitNewsContent() {
               <Building2 key="custom" size={20} />,
             ];
             return (
-              <>
-                <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                  {pricingPlans.slice(0, 3).map((plan, idx) => (
-                    <PricingCard
-                      key={idx}
-                      variant={plan.highlight ? "popular" : "default"}
-                      planName={plan.name}
-                      description={plan.description}
-                      price={plan.price[billingCycle]}
-                      billingCycle="/ distribution cycle"
-                      features={plan.features}
-                      buttonText="Select Package"
-                      icon={planIcons[idx]}
-                      onSelect={handleSelectPlan(plan.name, plan.price[billingCycle])}
-                    />
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                  {pricingPlans.slice(3, 6).map((plan, idx) => (
-                    <PricingCard
-                      key={idx}
-                      planName={plan.name}
-                      description={plan.description}
-                      price={plan.price[billingCycle]}
-                      billingCycle="/ distribution cycle"
-                      features={plan.features}
-                      buttonText="Select Package"
-                      icon={planIcons[idx + 3]}
-                      onSelect={handleSelectPlan(plan.name, plan.price[billingCycle])}
-                    />
-                  ))}
-                </div>
-              </>
+              <div className="mb-8 grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {pricingPlans.map((plan, idx) => (
+                  <PricingCard
+                    key={idx}
+                    variant={plan.highlight ? "popular" : "default"}
+                    planName={plan.name}
+                    description={plan.description}
+                    price={plan.price}
+                    billingCycle="/ Month"
+                    features={plan.features}
+                    buttonText="Select Package"
+                    icon={planIcons[idx] || <TrendingUp size={20} />}
+                    onSelect={handleSelectPlan(plan.name, plan.price)}
+                  />
+                ))}
+              </div>
             );
           })()}
+        </Container>
+      </section>
+
+      {/* ── WEB DEVELOPMENT SERVICES ── */}
+      <section className="py-16 bg-gray-50/50">
+        <Container>
+          <div className="flex flex-col lg:flex-row gap-12 items-center">
+            <div className="flex-1 space-y-6">
+              <SectionTitle title="Premium Web Development" className="text-left mb-0" />
+              <p className="text-gray-600 font-medium leading-relaxed">
+                Establish a commanding digital presence with our specialized web development services. We build high-performance, visually stunning websites tailored specifically for the mining sector, designed to attract investors and showcase your projects with clarity.
+              </p>
+              <ul className="space-y-4">
+                {[
+                  "Custom Corporate Website Design",
+                  "High-Converting Landing Pages",
+                  "A/B Testing & Conversion Optimization",
+                  "Advanced Technical & On-Page SEO",
+                  "Investor Relations (IR) Integration",
+                  "Interactive Project Maps & Dashboards",
+                  "Mobile-Responsive Architecture",
+                  "Custom Analytics & Performance Tracking",
+                  "Secure Hosting & Maintenance",
+                ].map((feature, i) => (
+                  <li key={i} className="flex items-center gap-3 text-sm font-bold text-gray-700">
+                    <div className="flex items-center justify-center size-6 rounded-full bg-brand-gold/10 text-brand-gold shrink-0">
+                      <Check size={14} strokeWidth={3} />
+                    </div>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-4">
+                 <Button asChild className="bg-navy text-white hover:bg-navy/90 rounded-xl px-8 py-4 font-black tracking-widest uppercase text-micro shadow-xl transition-all">
+                   <Link href="/contact">Get a Quote</Link>
+                 </Button>
+              </div>
+            </div>
+            <div className="flex-1 w-full">
+              <div className="relative w-full rounded-3xl overflow-hidden border-8 border-white shadow-2xl bg-gray-100 aspect-[4/3] flex flex-col items-center justify-center">
+                 <div className="absolute inset-0 bg-gradient-to-br from-navy to-navy/80 flex flex-col items-center justify-center text-white p-8 text-center">
+                   <Globe2 size={80} className="text-brand-gold mb-6 opacity-80" strokeWidth={1} />
+                   <h3 className="text-3xl font-black uppercase tracking-tighter mb-4">Digital Excellence</h3>
+                   <p className="text-sm font-medium text-white/80 max-w-sm mx-auto">
+                     Transforming your corporate identity into a powerful investor attraction tool.
+                   </p>
+                 </div>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
 
