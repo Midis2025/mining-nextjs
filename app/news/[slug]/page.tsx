@@ -9,6 +9,7 @@ import ArticleLeftSidebar from "@/components/features/ArticleLeftSidebar";
 import { getArticleByDocumentId, getNewsArticles, getNewsByCategory, getNewsCategories } from "@/services/api/news";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { extractTOCFromHTML, injectHeadingIds } from "@/lib/toc";
+import { sanitizeArticleHtml } from "@/lib/sanitizeArticleHtml";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -61,8 +62,9 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
     }
   }
 
-  const tocItems = extractTOCFromHTML(article.body);
-  const processedBody = injectHeadingIds(article.body);
+  const sanitizedBody = sanitizeArticleHtml(article.body);
+  const tocItems = extractTOCFromHTML(sanitizedBody);
+  const processedBody = injectHeadingIds(sanitizedBody);
 
   const moreArticles = await getNewsByCategory(article.categorySlug, 6);
   let filteredArticles = moreArticles.filter((a) => a.documentId !== slug);
@@ -158,7 +160,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
 
                 {article.body ? (
                   <div
-                    className="prose prose-lg max-w-none prose-headings:font-extrabold prose-headings:text-navy prose-a:text-coral prose-a:no-underline prose-blockquote:border-coral prose-blockquote:text-gray-600 prose-img:rounded-lg hover:prose-a:underline"
+                    className="prose prose-lg relative isolate max-w-none overflow-hidden prose-headings:font-extrabold prose-headings:text-navy prose-a:text-coral prose-a:no-underline prose-blockquote:border-coral prose-blockquote:text-gray-600 prose-img:rounded-lg hover:prose-a:underline [&_*]:max-w-full [&_img]:h-auto [&_table]:w-full [&_table]:table-fixed"
                     dangerouslySetInnerHTML={{ __html: processedBody }}
                   />
                 ) : (
