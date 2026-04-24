@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "*.miningdiscovery.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "*.media.strapiapp.com",
         pathname: "/**",
       },
@@ -44,3 +49,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+

@@ -26,6 +26,7 @@ function ArticleRow({ article, displayCategory, activeCategorySlug }: { article:
               src={article.image}
               alt={article.title}
               fill
+              unoptimized
               className="object-cover transition-transform duration-500 group-hover:scale-105"
               sizes="(max-width: 640px) 100vw, 180px"
             />
