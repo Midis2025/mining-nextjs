@@ -26,18 +26,27 @@ export default function NewsletterPopup() {
 
   useEffect(() => {
     setIsMounted(true);
-    const hasShown = sessionStorage.getItem("newsletter-popup-shown-v10");
-    if (!hasShown) {
+    const hasSubscribed = document.cookie.includes("newsletter_subscribed=true");
+    const hasDismissed = document.cookie.includes("newsletter_dismissed=true");
+    
+    if (!hasSubscribed && !hasDismissed) {
       const timer = setTimeout(() => {
         setIsOpen(true);
-      }, 0);
+      }, 10000);
       return () => clearTimeout(timer);
     }
   }, []);
 
-  const handleClose = () => {
+  const dismissPopup = () => {
     setIsOpen(false);
-    sessionStorage.setItem("newsletter-popup-shown-v10", "true");
+    // 1 day expiration (86400 seconds)
+    document.cookie = "newsletter_dismissed=true; max-age=86400; path=/";
+  };
+
+  const completeSubscription = () => {
+    setIsOpen(false);
+    // 10 years expiration (315360000 seconds)
+    document.cookie = "newsletter_subscribed=true; max-age=315360000; path=/";
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -58,11 +67,11 @@ export default function NewsletterPopup() {
 
     if (result.success) {
       toast.success(result.message);
-      handleClose();
+      completeSubscription();
     } else {
       toast.error(result.message);
     }
-    
+
     setIsSubmitting(false);
   };
 
@@ -75,14 +84,14 @@ export default function NewsletterPopup() {
   return (
     <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
       {/* Dynamic Overlay with high-end blur */}
-      <div 
+      <div
         className="absolute inset-0 bg-navy/60 backdrop-blur-md transition-opacity animate-in fade-in duration-700"
-        onClick={handleClose}
+        onClick={dismissPopup}
       />
 
       {/* Main Popup Container */}
       <div className="relative flex w-full max-w-[900px] overflow-hidden rounded-[2.5rem] bg-navy border border-white/5 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] transition-all animate-in zoom-in-95 duration-700 lg:h-[600px]">
-        
+
         {/* Left Side: Cinematic Visual */}
         <div className="relative hidden w-2/5 lg:block bg-navy">
           <Image
@@ -102,7 +111,7 @@ export default function NewsletterPopup() {
               <span className="text-brand-gold text-[10px] font-black tracking-widest uppercase">Global Updates</span>
             </div>
             <h3 className="text-2xl font-black leading-tight text-white uppercase">
-              Stay ahead <br/> 
+              Stay ahead <br />
               <span className="text-brand-gold">of the curve.</span>
             </h3>
           </div>
@@ -110,8 +119,8 @@ export default function NewsletterPopup() {
 
         {/* Right Side: Sophisticated Form */}
         <div className="flex flex-1 flex-col justify-center p-8 sm:p-12 lg:p-16">
-          <button 
-            onClick={handleClose}
+          <button
+            onClick={dismissPopup}
             className="absolute top-6 right-6 p-2 text-white/60 transition-all hover:rotate-90 hover:text-white"
             aria-label="Close"
           >
@@ -120,7 +129,7 @@ export default function NewsletterPopup() {
 
           <div className="relative">
             <h2 className="text-3xl font-black tracking-tighter text-white uppercase sm:text-4xl">
-              The Insight <br/>
+              The Insight <br />
               <span className="text-brand-gold">Community.</span>
             </h2>
             <p className="mt-4 text-sm font-medium leading-relaxed text-white/50">
@@ -161,11 +170,10 @@ export default function NewsletterPopup() {
                     key={option.id}
                     type="button"
                     onClick={() => toggleSelection(option.id as keyof typeof selections)}
-                    className={`flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-[10px] font-black tracking-widest uppercase transition-all duration-300 ${
-                      selections[option.id as keyof typeof selections]
+                    className={`flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-[10px] font-black tracking-widest uppercase transition-all duration-300 ${selections[option.id as keyof typeof selections]
                         ? "bg-brand-gold border-brand-gold text-navy shadow-lg shadow-brand-gold/20"
                         : "border-white/10 bg-white/5 text-white/40 hover:border-white/30 hover:text-white/60"
-                    }`}
+                      }`}
                   >
                     {selections[option.id as keyof typeof selections] && <Check size={10} strokeWidth={4} />}
                     {option.label}
@@ -174,20 +182,20 @@ export default function NewsletterPopup() {
               </div>
 
               <div className="pt-4">
-                <Button 
-                  type="submit" 
+                <Button
+                  type="submit"
                   variant="primary"
-                  disabled={!canSubmit} 
+                  disabled={!canSubmit}
                   className="w-full rounded-2xl py-8 text-sm font-black tracking-[0.2em] uppercase shadow-2xl transition-transform active:scale-95"
                 >
                   {isSubmitting ? "Processing..." : "Subscribe Now"}
                 </Button>
-                
+
                 <p className="mt-6 text-center text-[10px] font-medium text-white/20">
-                  By subscribing, you agree to our terms and privacy policy. 
-                  <button 
-                    type="button" 
-                    onClick={handleClose} 
+                  By subscribing, you agree to our terms and privacy policy.
+                  <button
+                    type="button"
+                    onClick={dismissPopup}
                     className="ml-1 inline-block text-white/40 underline hover:text-white"
                   >
                     Maybe later
