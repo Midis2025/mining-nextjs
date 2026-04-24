@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Bypass Vercel's paid image optimization — serve images directly from source CDN
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
