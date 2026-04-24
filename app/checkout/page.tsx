@@ -2,27 +2,64 @@
 
 import { useEffect, useState, Suspense, type FormEvent } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { loadStripe } from "@stripe/stripe-js";
-import {
-  Elements,
-  PaymentElement,
-  useStripe,
-  useElements,
-} from "@stripe/react-stripe-js";
-import { ArrowLeft, ShieldCheck, Lock } from "lucide-react";
+import Script from "next/script";
+import { ArrowLeft, Check, ShieldCheck, Lock } from "lucide-react";
 import Link from "next/link";
-import { createCheckoutSession } from "@/services/api/checkout";
+import {
+  createCheckoutSession,
+  verifyRazorpayPayment,
+  type RazorpayOrder,
+} from "@/services/api/checkout";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
+import { pricingPlans } from "@/config/content/submit-news";
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
+interface RazorpaySuccessResponse {
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+}
 
-function formatAmount(cents: number) {
+interface RazorpayFailureResponse {
+  error?: {
+    description?: string;
+  };
+}
+
+interface RazorpayCheckoutOptions {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  image: string;
+  order_id: string;
+  handler: (response: RazorpaySuccessResponse) => void;
+  modal: {
+    ondismiss: () => void;
+  };
+  theme: {
+    color: string;
+  };
+}
+
+interface RazorpayCheckout {
+  open: () => void;
+  on: (event: "payment.failed", handler: (response: RazorpayFailureResponse) => void) => void;
+}
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: RazorpayCheckoutOptions) => RazorpayCheckout;
+  }
+}
+
+function formatAmount(amountInSubunits: number, currency: string) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency,
     minimumFractionDigits: 0,
-  }).format(cents / 100);
+  }).format(amountInSubunits / 100);
 }
 
 function capitalize(s: string) {
@@ -32,42 +69,72 @@ function capitalize(s: string) {
 interface CheckoutFormProps {
   planName: string;
   amount: number;
-  cycle: string;
+  order: RazorpayOrder;
+  isRazorpayReady: boolean;
 }
 
-function CheckoutForm({ planName, amount, cycle }: CheckoutFormProps) {
-  const stripe = useStripe();
-  const elements = useElements();
+function CheckoutForm({ planName, amount, order, isRazorpayReady }: CheckoutFormProps) {
+  const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!stripe || !elements) return;
 
-    setIsProcessing(true);
+    if (!window.Razorpay) {
+      setErrorMessage("Razorpay checkout is still loading. Please try again.");
+      return;
+    }
+
     setErrorMessage(null);
 
-    const { error } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        return_url: `${window.location.origin}/submit-news?success=true&plan=${encodeURIComponent(planName)}`,
+    const checkout = new window.Razorpay({
+      key: order.keyId,
+      amount: order.amount,
+      currency: order.currency,
+      name: "Mining Discovery",
+      description: `${planName} package`,
+      image: `${window.location.origin}/logo-md.webp`,
+      order_id: order.orderId,
+      handler: async (response) => {
+        setIsProcessing(true);
+        try {
+          await verifyRazorpayPayment(response);
+          router.push(`/submit-news?success=true&plan=${encodeURIComponent(planName)}`);
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "Payment verification failed";
+          setErrorMessage(message);
+          setIsProcessing(false);
+        }
+      },
+      modal: {
+        ondismiss: () => {
+          setIsProcessing(false);
+        },
+      },
+      theme: {
+        color: "#a88848",
       },
     });
 
-    if (error) {
-      setErrorMessage(error.message ?? "Payment failed. Please try again.");
+    checkout.on("payment.failed", (response) => {
+      setErrorMessage(response.error?.description ?? "Payment failed. Please try again.");
       setIsProcessing(false);
-    }
+    });
+
+    setIsProcessing(true);
+    checkout.open();
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      <PaymentElement
-        options={{
-          layout: "tabs",
-        }}
-      />
+      <div className="rounded-xl border border-gray-100 bg-gray-50 p-5">
+        <p className="text-sm font-black tracking-wider text-navy uppercase">Razorpay Checkout</p>
+        <p className="mt-2 text-sm font-medium leading-6 text-gray-500">
+          Continue to Razorpay to pay securely with supported cards, wallets, net banking, or UPI
+          options available for your account.
+        </p>
+      </div>
 
       {errorMessage && (
         <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
@@ -77,15 +144,15 @@ function CheckoutForm({ planName, amount, cycle }: CheckoutFormProps) {
 
       <Button
         type="submit"
-        disabled={!stripe || isProcessing}
+        disabled={!isRazorpayReady || isProcessing}
         className="w-full rounded-xl py-7 text-sm font-black tracking-widest uppercase shadow-xl transition-transform active:scale-95"
       >
-        {isProcessing ? "Processing..." : `Pay ${formatAmount(amount)}`}
+        {isProcessing ? "Processing..." : `Pay ${formatAmount(amount, order.currency)}`}
       </Button>
 
       <div className="flex items-center justify-center gap-2 text-xs font-medium text-gray-400">
         <Lock size={12} />
-        <span>Secured by Stripe · 256-bit SSL encryption</span>
+        <span>Secured by Razorpay · 256-bit SSL encryption</span>
       </div>
     </form>
   );
@@ -98,9 +165,16 @@ function CheckoutContent() {
   const planName = searchParams.get("plan") ?? "";
   const amount = Number(searchParams.get("amount") ?? "0");
   const cycle = searchParams.get("cycle") ?? "monthly";
+  const selectedPlan = pricingPlans.find((plan) => plan.name === planName);
+  const includedFeatures = selectedPlan?.features ?? [
+    `${capitalize(cycle)} billing — cancel anytime`,
+    "Dedicated support throughout",
+  ];
+  const summaryFeatures = includedFeatures.slice(0, 5);
 
-  const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const [order, setOrder] = useState<RazorpayOrder | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isRazorpayReady, setIsRazorpayReady] = useState(false);
 
   useEffect(() => {
     if (!planName || !amount) {
@@ -111,10 +185,10 @@ function CheckoutContent() {
     const controller = new AbortController();
 
     createCheckoutSession(
-      { planName, priceInCents: amount, billingCycle: cycle },
+      { planName, amountInSubunits: amount, billingCycle: cycle },
       controller.signal,
     )
-      .then(setClientSecret)
+      .then(setOrder)
       .catch((err: unknown) => {
         // Ignore aborted requests (caused by React Strict Mode double-mount cleanup)
         if (err instanceof Error && err.name === "AbortError") return;
@@ -127,6 +201,12 @@ function CheckoutContent() {
 
   return (
     <main className="min-h-screen bg-gray-50/50">
+      <Script
+        src="https://checkout.razorpay.com/v1/checkout.js"
+        strategy="afterInteractive"
+        onLoad={() => setIsRazorpayReady(true)}
+        onError={() => setError("Failed to load Razorpay checkout")}
+      />
       <div className="bg-navy py-5">
         <Container>
           <Link
@@ -159,24 +239,41 @@ function CheckoutContent() {
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
               <div className="flex items-baseline justify-between border-b border-gray-100 pb-4">
                 <span className="text-sm font-bold text-gray-600">Subtotal</span>
-                <span className="font-black text-navy">{formatAmount(amount)}</span>
+                <span className="font-black text-navy">
+                  {formatAmount(amount, order?.currency ?? "USD")}
+                </span>
               </div>
               <div className="flex items-baseline justify-between pt-4">
                 <span className="text-base font-black text-navy">Total due today</span>
-                <span className="text-2xl font-black text-navy">{formatAmount(amount)}</span>
+                <span className="text-2xl font-black text-navy">
+                  {formatAmount(amount, order?.currency ?? "USD")}
+                </span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-brand-gold/20 bg-brand-gold/5 p-6">
-              <div className="mb-3 flex items-center gap-2">
-                <ShieldCheck size={18} className="text-brand-gold" />
-                <span className="text-sm font-black tracking-wider text-navy uppercase">What&apos;s included</span>
+            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:border-brand-gold">
+              <div className="mb-6 flex items-center gap-4">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+                  <ShieldCheck size={20} />
+                </div>
+                <div>
+                  <p className="text-sm font-black tracking-wider text-navy uppercase">
+                    What&apos;s included
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-gray-500">
+                    Key highlights from this package
+                  </p>
+                </div>
               </div>
-              <ul className="space-y-2 text-sm font-medium text-gray-600">
-                <li>· Press release distribution to major networks</li>
-                <li>· {capitalize(cycle)} billing — cancel anytime</li>
-                <li>· Analytics report after each distribution</li>
-                <li>· Dedicated support throughout</li>
+              <ul className="space-y-4 text-sm text-gray-500">
+                {summaryFeatures.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3">
+                    <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-brand-gold/20 text-brand-gold">
+                      <Check size={10} strokeWidth={4} />
+                    </div>
+                    <span className="font-bold leading-tight text-gray-600">{feature}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -191,30 +288,17 @@ function CheckoutContent() {
               <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-600">
                 {error}
               </div>
-            ) : !clientSecret ? (
+            ) : !order ? (
               <div className="flex h-48 items-center justify-center">
                 <div className="size-8 animate-spin rounded-full border-2 border-gray-200 border-t-brand-gold" />
               </div>
             ) : (
-              <Elements
-                stripe={stripePromise}
-                options={{
-                  clientSecret,
-                  appearance: {
-                    theme: "stripe",
-                    variables: {
-                      colorPrimary: "#a88848",
-                      colorBackground: "#ffffff",
-                      colorText: "#081121",
-                      colorDanger: "#dc2626",
-                      fontFamily: "system-ui, sans-serif",
-                      borderRadius: "12px",
-                    },
-                  },
-                }}
-              >
-                <CheckoutForm planName={planName} amount={amount} cycle={cycle} />
-              </Elements>
+              <CheckoutForm
+                planName={planName}
+                amount={amount}
+                order={order}
+                isRazorpayReady={isRazorpayReady}
+              />
             )}
           </div>
         </div>

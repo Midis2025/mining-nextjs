@@ -36,13 +36,11 @@ interface ArticleLeftSidebarProps {
   tocItems: TOCItem[];
 }
 
-export default function ArticleLeftSidebar({
-  author,
-  role = "Mining Analyst",
-  date,
-  avatarUrl = "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face",
-  tocItems,
-}: ArticleLeftSidebarProps) {
+interface ArticleShareSubscribeProps {
+  variant?: "desktop" | "mobile";
+}
+
+export function ArticleShareSubscribe({ variant = "desktop" }: ArticleShareSubscribeProps) {
   const handleShare = async () => {
     if (typeof window === "undefined") return;
     if (navigator.share) {
@@ -54,6 +52,50 @@ export default function ArticleLeftSidebar({
     }
   };
 
+  const isMobile = variant === "mobile";
+
+  return (
+    <div
+      className={
+        isMobile
+          ? "flex items-center gap-3 rounded-sm border border-gray-100 bg-white p-3 shadow-sm"
+          : "flex items-center gap-3 border-b border-gray-100 pb-6"
+      }
+    >
+      <button
+        type="button"
+        onClick={handleShare}
+        aria-label="Share article"
+        className={
+          isMobile
+            ? "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-sm border border-gray-200 px-4 text-xs font-bold uppercase tracking-widest text-gray-700 transition-colors hover:border-coral hover:text-coral"
+            : "flex size-9 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-colors hover:border-coral hover:text-coral"
+        }
+      >
+        <Share2 size={15} />
+        {isMobile && <span>Share</span>}
+      </button>
+      <Link
+        href="/newsletter"
+        className={
+          isMobile
+            ? "flex min-h-11 flex-1 items-center justify-center rounded-sm bg-navy px-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-coral"
+            : "flex-1 rounded-sm bg-navy py-2 text-center text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-coral"
+        }
+      >
+        Subscribe
+      </Link>
+    </div>
+  );
+}
+
+export default function ArticleLeftSidebar({
+  author,
+  role = "Mining Analyst",
+  date,
+  avatarUrl = "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face",
+  tocItems,
+}: ArticleLeftSidebarProps) {
   const sections = tocItems.map((item) => ({
     id: item.id,
     title: item.title,
@@ -81,22 +123,7 @@ export default function ArticleLeftSidebar({
       </div>
 
       {/* Share + Subscribe */}
-      <div className="flex items-center gap-3 border-b border-gray-100 pb-6">
-        <button
-          type="button"
-          onClick={handleShare}
-          aria-label="Share article"
-          className="flex size-9 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-colors hover:border-coral hover:text-coral"
-        >
-          <Share2 size={15} />
-        </button>
-        <Link
-          href="/newsletter"
-          className="flex-1 rounded-sm bg-navy py-2 text-center text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-coral"
-        >
-          Subscribe
-        </Link>
-      </div>
+      <ArticleShareSubscribe />
 
       {/* Table of Contents */}
       {sections.length > 0 && (

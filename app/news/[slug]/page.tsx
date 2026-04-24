@@ -5,7 +5,7 @@ import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import Container from "@/components/ui/Container";
 import RecommendedReading from "@/components/features/RecommendedReading";
 import NewsletterCard from "@/components/ui/NewsletterCard";
-import ArticleLeftSidebar from "@/components/features/ArticleLeftSidebar";
+import ArticleLeftSidebar, { ArticleShareSubscribe } from "@/components/features/ArticleLeftSidebar";
 import { getArticleByDocumentId, getNewsArticles, getNewsByCategory, getNewsCategories } from "@/services/api/news";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { extractTOCFromHTML, injectHeadingIds } from "@/lib/toc";
@@ -152,6 +152,10 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
                   </span>
                 </div>
 
+                <div className="mb-8 lg:hidden">
+                  <ArticleShareSubscribe variant="mobile" />
+                </div>
+
                 {article.excerpt && (
                   <p className="mb-8 border-l-4 border-coral pl-4 text-base font-medium leading-relaxed text-gray-600 md:text-lg">
                     {article.excerpt}
@@ -173,7 +177,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
                     className="inline-flex items-center gap-2 text-sm font-medium text-coral transition-colors hover:opacity-75"
                   >
                     <ArrowLeft size={16} />
-                    Back to Articles
+                    Back to News
                   </Link>
                 </footer>
               </div>

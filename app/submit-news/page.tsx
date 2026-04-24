@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, Suspense } from "react";
+import { useEffect, Suspense, useState, type ReactNode } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -11,6 +11,8 @@ import {
   Globe2,
   Building2,
   Check,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import Accordion from "@/components/ui/Accordion";
 import Link from "next/link";
@@ -25,6 +27,127 @@ import { pricingPlans, faqs } from "@/config/content/submit-news";
 function parsePriceInCents(priceStr: string | number): number {
   const numeric = String(priceStr).replace(/,/g, "");
   return Math.round(parseFloat(numeric) * 100);
+}
+
+interface PricingMobileCarouselProps {
+  planIcons: ReactNode[];
+  onSelectPlan: (planName: string, priceStr: string | number) => () => void;
+}
+
+function PricingMobileCarousel({ planIcons, onSelectPlan }: PricingMobileCarouselProps) {
+  const popularIndex = pricingPlans.findIndex((plan) => plan.highlight);
+  const [activeIndex, setActiveIndex] = useState(popularIndex >= 0 ? popularIndex : 0);
+  const activePlan = pricingPlans[activeIndex];
+
+  const move = (direction: -1 | 1) => {
+    setActiveIndex((current) => (current + direction + pricingPlans.length) % pricingPlans.length);
+  };
+
+  const backPlans = pricingPlans
+    .map((plan, index) => ({ plan, index }))
+    .filter(({ index }) => index !== activeIndex);
+
+  return (
+    <div className="md:hidden">
+      <div
+        className="relative mx-auto max-w-sm px-2 pt-7"
+        style={{ perspective: "1200px" }}
+      >
+        {backPlans.map(({ plan, index }, backIndex) => (
+          <button
+            key={plan.name}
+            type="button"
+            onClick={() => setActiveIndex(index)}
+            className="absolute top-16 z-0 h-[440px] w-[76%] rounded-2xl border border-gray-100 bg-white p-5 text-left opacity-80 shadow-xl shadow-navy/10 transition-all"
+            style={{
+              left: backIndex === 0 ? "0.25rem" : "auto",
+              right: backIndex === 0 ? "auto" : "0.25rem",
+              transform:
+                backIndex === 0
+                  ? "translateX(-34%) rotateY(24deg) rotateZ(-3deg) scale(0.86)"
+                  : "translateX(34%) rotateY(-24deg) rotateZ(3deg) scale(0.86)",
+              transformStyle: "preserve-3d",
+            }}
+            aria-label={`Show ${plan.name} package`}
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex size-10 items-center justify-center rounded-full bg-brand-gold/10 text-brand-gold">
+                {planIcons[index] || <TrendingUp size={18} />}
+              </div>
+              <div>
+                <p className="line-clamp-1 text-sm font-black uppercase tracking-tight text-navy">
+                  {plan.name}
+                </p>
+                <p className="text-xs font-bold text-gray-400">Preview package</p>
+              </div>
+            </div>
+            <div className="mb-5">
+              <span className="text-3xl font-black tracking-tighter text-navy">${plan.price}</span>
+              <span className="ml-1 text-xs font-bold text-gray-400">/ Month</span>
+            </div>
+            <div className="space-y-3">
+              {plan.features.slice(0, 4).map((feature) => (
+                <div key={feature} className="flex items-start gap-2">
+                  <div className="mt-0.5 size-4 shrink-0 rounded-full border border-brand-gold/20" />
+                  <span className="line-clamp-2 text-xs font-bold leading-tight text-gray-400">
+                    {feature}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </button>
+        ))}
+
+        <PricingCard
+          className="relative z-10 mx-auto w-[88%] shadow-2xl shadow-navy/10"
+          variant={activePlan.highlight ? "popular" : "default"}
+          planName={activePlan.name}
+          description={activePlan.description}
+          price={activePlan.price}
+          billingCycle="/ Month"
+          features={activePlan.features}
+          buttonText="Select Package"
+          icon={planIcons[activeIndex] || <TrendingUp size={20} />}
+          onSelect={onSelectPlan(activePlan.name, activePlan.price)}
+        />
+      </div>
+
+      <div className="mt-6 flex items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => move(-1)}
+          className="flex size-11 items-center justify-center rounded-full border border-gray-200 bg-white text-navy shadow-sm transition-colors hover:border-brand-gold hover:text-brand-gold"
+          aria-label="Previous package"
+        >
+          <ChevronLeft size={20} />
+        </button>
+
+        <div className="flex items-center gap-2">
+          {pricingPlans.map((plan, index) => (
+            <button
+              key={plan.name}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              className={[
+                "h-2.5 rounded-full transition-all",
+                index === activeIndex ? "w-8 bg-brand-gold" : "w-2.5 bg-gray-200",
+              ].join(" ")}
+              aria-label={`Show ${plan.name} package`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => move(1)}
+          className="flex size-11 items-center justify-center rounded-full border border-gray-200 bg-white text-navy shadow-sm transition-colors hover:border-brand-gold hover:text-brand-gold"
+          aria-label="Next package"
+        >
+          <ChevronRight size={20} />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 function SubmitNewsContent() {
@@ -69,22 +192,25 @@ function SubmitNewsContent() {
               <Building2 key="custom" size={20} />,
             ];
             return (
-              <div className="mb-8 grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {pricingPlans.map((plan, idx) => (
-                  <PricingCard
-                    key={idx}
-                    variant={plan.highlight ? "popular" : "default"}
-                    planName={plan.name}
-                    description={plan.description}
-                    price={plan.price}
-                    billingCycle="/ Month"
-                    features={plan.features}
-                    buttonText="Select Package"
-                    icon={planIcons[idx] || <TrendingUp size={20} />}
-                    onSelect={handleSelectPlan(plan.name, plan.price)}
-                  />
-                ))}
-              </div>
+              <>
+                <PricingMobileCarousel planIcons={planIcons} onSelectPlan={handleSelectPlan} />
+                <div className="mb-8 hidden items-start gap-8 md:grid md:grid-cols-2 lg:grid-cols-3">
+                  {pricingPlans.map((plan, idx) => (
+                    <PricingCard
+                      key={idx}
+                      variant={plan.highlight ? "popular" : "default"}
+                      planName={plan.name}
+                      description={plan.description}
+                      price={plan.price}
+                      billingCycle="/ Month"
+                      features={plan.features}
+                      buttonText="Select Package"
+                      icon={planIcons[idx] || <TrendingUp size={20} />}
+                      onSelect={handleSelectPlan(plan.name, plan.price)}
+                    />
+                  ))}
+                </div>
+              </>
             );
           })()}
         </Container>
@@ -251,9 +377,6 @@ export default function SubmitNewsPage() {
     </Suspense>
   );
 }
-
-
-
 
 
 

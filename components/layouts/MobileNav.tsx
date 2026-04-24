@@ -81,10 +81,17 @@ export default function MobileNav({ categories }: MobileNavProps) {
         </div>
 
         <div className="mb-6 block sm:hidden">
-          <ArticleSearch />
+          <ArticleSearch onNavigate={closeMenu} />
         </div>
 
-        <nav className="flex flex-col space-y-4 overflow-y-auto">
+        <nav
+          className="flex flex-col space-y-4 overflow-y-auto"
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a")) {
+              closeMenu();
+            }
+          }}
+        >
           {NAVIGATION_LINKS.map((link) => {
             if (link.href === "/news") {
               return (

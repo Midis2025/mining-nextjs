@@ -7,7 +7,11 @@ import { Search, Loader2, X } from "lucide-react";
 import { useDebounce } from "@/hooks/useDebounce";
 import type { SearchResult } from "@/app/api/search/route";
 
-export default function ArticleSearch() {
+interface ArticleSearchProps {
+  onNavigate?: () => void;
+}
+
+export default function ArticleSearch({ onNavigate }: ArticleSearchProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
@@ -74,6 +78,7 @@ export default function ArticleSearch() {
   function handleSelect(documentId: string) {
     setOpen(false);
     setQuery("");
+    onNavigate?.();
     router.push(`/news/${documentId}`);
   }
 
@@ -85,7 +90,7 @@ export default function ArticleSearch() {
   }
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="relative w-full sm:w-auto">
       <div className="flex items-center gap-2 border-b border-gray-300 pb-2 transition-colors focus-within:border-brand-gold">
         {loading ? (
           <Loader2 className="size-4 shrink-0 animate-spin text-gray-400" />
@@ -100,7 +105,7 @@ export default function ArticleSearch() {
           placeholder="Search articles..."
           aria-label="Search articles"
           autoComplete="off"
-          className="w-40 bg-transparent text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none sm:w-40 sm:flex-none"
         />
         {query && (
           <button
@@ -115,7 +120,7 @@ export default function ArticleSearch() {
       </div>
 
       {open && (
-        <div className="absolute top-full left-0 z-50 mt-2 w-80 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
+        <div className="absolute top-full left-0 z-50 mt-2 w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl sm:w-80">
           {results.length === 0 ? (
             <p className="px-4 py-4 text-center text-sm text-gray-500">
               No articles found for &ldquo;{query}&rdquo;

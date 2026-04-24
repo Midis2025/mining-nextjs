@@ -53,18 +53,28 @@ export default function AboutUs() {
             {team.map((person) => (
               <div
                 key={person.name}
-                className={`group hover:shadow-brand-gold/10 relative flex w-full flex-col items-center gap-8 overflow-hidden rounded-3xl border border-gray-100 bg-white p-10 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row ${person.reverse ? "sm:flex-row-reverse" : ""
-                  }`}
+                className={`group hover:shadow-brand-gold/10 relative flex w-full flex-col items-start gap-8 overflow-hidden rounded-3xl border border-gray-100 bg-white p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center sm:p-10 ${person.reverse ? "sm:flex-row-reverse" : ""
+                }`}
               >
                 <div className="bg-brand-gold/5 group-hover:bg-brand-gold/10 absolute top-0 right-0 -mt-16 -mr-16 h-32 w-32 rounded-bl-full transition-colors" />
-                <div className="bg-navy flex size-32 shrink-0 items-center justify-center rounded-2xl text-4xl font-black text-white shadow-lg">
-                  {person.initials}
+                <div className="relative z-10 flex w-full items-start gap-4 sm:w-auto">
+                  <div className="bg-navy flex size-20 shrink-0 items-center justify-center rounded-2xl text-2xl font-black text-white shadow-lg sm:size-32 sm:text-4xl">
+                    {person.initials}
+                  </div>
+                  <div className="min-w-0 flex-1 sm:hidden">
+                    <h3 className="text-navy text-2xl font-black tracking-tighter uppercase">
+                      {person.name}
+                    </h3>
+                    <p className="text-brand-gold mt-2 text-[10px] font-black tracking-[0.3em] uppercase">
+                      {person.role}
+                    </p>
+                  </div>
                 </div>
                 <div className="flex-1 text-left">
-                  <h3 className="text-navy mb-2 text-3xl font-black tracking-tighter uppercase">
+                  <h3 className="text-navy mb-2 hidden text-3xl font-black tracking-tighter uppercase sm:block">
                     {person.name}
                   </h3>
-                  <p className="text-brand-gold mb-6 text-micro font-black tracking-[0.4em] uppercase">
+                  <p className="text-brand-gold mb-6 hidden text-micro font-black tracking-[0.4em] uppercase sm:block">
                     {person.role}
                   </p>
                   <p className="text-sm leading-relaxed font-medium text-gray-600">{person.bio}</p>
@@ -83,10 +93,10 @@ export default function AboutUs() {
             {advisors.map((advisor) => (
               <div
                 key={advisor.name}
-                className="group hover:shadow-brand-gold/10 relative flex w-full flex-col  gap-8 overflow-hidden rounded-3xl border border-gray-100 bg-white p-10 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                className="group hover:shadow-brand-gold/10 relative flex w-full flex-col gap-8 overflow-hidden rounded-3xl border border-gray-100 bg-white p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-10"
               >
                 <div className="bg-brand-gold/5 group-hover:bg-brand-gold/10 absolute top-0 right-0 -mt-16 -mr-16 h-32 w-32 rounded-bl-full transition-colors" />
-                <div className="bg-navy flex size-28 shrink-0 items-center justify-center rounded-2xl text-4xl font-black text-white shadow-lg">
+                <div className="bg-navy flex size-28 shrink-0 self-start items-center justify-center rounded-2xl text-4xl font-black text-white shadow-lg">
                   {advisor.initials}
                 </div>
                 <div className="flex-1 ">
