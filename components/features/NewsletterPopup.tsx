@@ -82,7 +82,7 @@ export default function NewsletterPopup() {
   if (!isMounted || !isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Dynamic Overlay with high-end blur */}
       <div
         className="absolute inset-0 bg-navy/60 backdrop-blur-md transition-opacity animate-in fade-in duration-700"
@@ -90,7 +90,7 @@ export default function NewsletterPopup() {
       />
 
       {/* Main Popup Container */}
-      <div className="relative flex w-full max-w-[900px] overflow-hidden rounded-[2.5rem] bg-navy border border-white/5 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] transition-all animate-in zoom-in-95 duration-700 lg:h-[600px]">
+      <div className="relative flex w-full max-w-[900px] max-h-[90dvh] overflow-hidden rounded-[2.5rem] bg-navy border border-white/5 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] transition-all animate-in zoom-in-95 duration-700 lg:h-[600px]">
 
         {/* Left Side: Cinematic Visual */}
         <div className="relative hidden w-2/5 lg:block bg-navy">
@@ -118,10 +118,10 @@ export default function NewsletterPopup() {
         </div>
 
         {/* Right Side: Sophisticated Form */}
-        <div className="flex flex-1 flex-col justify-center p-8 sm:p-12 lg:p-16">
+        <div className="flex flex-1 flex-col justify-center overflow-y-auto p-8 sm:p-12 lg:p-16">
           <button
             onClick={dismissPopup}
-            className="absolute top-6 right-6 p-2 text-white/60 transition-all hover:rotate-90 hover:text-white"
+            className="absolute top-4 right-4 z-10 p-3 text-white/60 transition-all hover:rotate-90 hover:text-white sm:top-6 sm:right-6 sm:p-2"
             aria-label="Close"
           >
             <X size={22} />
