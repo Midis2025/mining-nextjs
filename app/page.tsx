@@ -13,7 +13,7 @@ export default async function Home() {
   const [articles, categoryData, ads, magazines, projects, reports] = await Promise.all([
     getNewsArticles(20),
     getAllCategoryData(5),
-    getAdvertisements(10),
+    getAdvertisements(25),
     getMagazines(3),
     getProjects(4),
     getReports(4),
@@ -21,6 +21,7 @@ export default async function Home() {
 
   const newsSectionCategories = categoryData.slice(0, 3);
   const worldTopNewsCategories = categoryData.slice(3);
+  const horizontalAds = ads.filter((ad) => !ad.verticalBanner);
 
   return (
     <main className="bg-background">
@@ -29,11 +30,17 @@ export default async function Home() {
         <NewsSection articles={articles} categoryData={newsSectionCategories} ads={ads} />
       </div>
 
-      {ads.length > 0 && (
+      {horizontalAds.length > 0 && (
         <div className="py-8">
           <Container>
-            <div className="h-64 lg:h-[250px] w-full max-w-6xl mx-auto">
-              <AnimatedAdBanner ads={ads} className="h-full" />
+            <div className="mx-auto w-full max-w-6xl">
+              <AnimatedAdBanner
+                ads={horizontalAds}
+                imageClassName="object-contain"
+                sizes="(max-width: 1280px) 100vw, 72rem"
+                fitToImage
+                fallbackAspectRatio="16 / 5"
+              />
             </div>
           </Container>
         </div>

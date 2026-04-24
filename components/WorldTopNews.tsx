@@ -108,6 +108,7 @@ export default function WorldTopNews({
   const sidebarCategory = categoryData[categoryData.length - 1];
   const regularCategories = mainCategories.slice(0, -1);
   const sponsoredCategory = mainCategories[mainCategories.length - 1];
+  const horizontalAds = ads.filter((ad) => !ad.verticalBanner);
 
   return (
     <section id="world-news" className="w-full py-12">
@@ -218,9 +219,9 @@ export default function WorldTopNews({
             )}
 
             {/* Ad banner between regular categories and sponsored post */}
-            {ads.length > 0 && regularCategories.length > 0 && sponsoredCategory && (
+            {horizontalAds.length > 0 && regularCategories.length > 0 && sponsoredCategory && (
               <div className="h-28">
-                <AnimatedAdBanner ads={ads} className="h-28" />
+                <AnimatedAdBanner ads={horizontalAds} className="h-28" />
               </div>
             )}
 

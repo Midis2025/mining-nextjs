@@ -96,7 +96,12 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
 
         {/* Button */}
         <Button
-          className="w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95"
+          className={cn(
+            "w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95",
+            variant === "popular" &&
+              !isCurrentPlan &&
+              "bg-brand-gold text-white hover:bg-brand-gold hover:text-white"
+          )}
           variant={isCurrentPlan ? 'secondary' : variant === 'popular' ? 'primary' : 'outline'}
           disabled={isCurrentPlan}
           onClick={handleClick}

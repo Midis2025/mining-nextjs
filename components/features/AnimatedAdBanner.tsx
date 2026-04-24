@@ -8,9 +8,20 @@ import { cn } from "@/lib/utils";
 interface AnimatedAdBannerProps {
   ads: Advertisement[];
   className?: string;
+  imageClassName?: string;
+  sizes?: string;
+  fitToImage?: boolean;
+  fallbackAspectRatio?: string;
 }
 
-export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBannerProps) {
+export default function AnimatedAdBanner({
+  ads,
+  className = "",
+  imageClassName = "object-cover",
+  sizes = "(max-width: 1024px) 100vw, 48rem",
+  fitToImage = false,
+  fallbackAspectRatio = "1 / 1",
+}: AnimatedAdBannerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
 
@@ -30,12 +41,20 @@ export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBann
 
   if (ads.length === 0) return null;
 
+  const currentAd = ads[currentIndex];
   const visibleCount = Math.min(ads.length, 3);
+  const imageAspectRatio =
+    currentAd.imageWidth > 0 && currentAd.imageHeight > 0
+      ? `${currentAd.imageWidth} / ${currentAd.imageHeight}`
+      : fallbackAspectRatio;
 
   return (
     <div
       className={`relative w-full ${className}`}
-      style={{ paddingBottom: `${(visibleCount - 1) * 10}px` }}
+      style={{
+        aspectRatio: fitToImage ? imageAspectRatio : undefined,
+        paddingBottom: `${(visibleCount - 1) * 10}px`,
+      }}
     >
       <div className="relative h-full">
         {ads.map((ad, index) => {
@@ -81,8 +100,8 @@ export default function AnimatedAdBanner({ ads, className = "" }: AnimatedAdBann
                   src={ad.image}
                   alt={ad.altText}
                   fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 48rem"
+                  className={imageClassName}
+                  sizes={sizes}
                   priority={isTop}
                 />
               </a>

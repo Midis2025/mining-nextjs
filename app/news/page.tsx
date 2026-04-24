@@ -74,12 +74,13 @@ export default async function NewsPage({ searchParams }: CategoriesPageProps) {
     getNewsArticles(8),
     getNewsArticlesPaginated(1, 10, categorySlug),
     getProjects(5),
-    getAdvertisements(6),
+    getAdvertisements(25),
   ]);
 
   const activeCategory = categorySlug ? categories.find((c) => c.slug === categorySlug) : null;
 
   const pageTitle = activeCategory?.category ?? "All News";
+  const verticalAds = ads.filter((ad) => ad.verticalBanner);
 
   return (
     <main className="bg-background min-h-screen">
@@ -126,9 +127,15 @@ export default async function NewsPage({ searchParams }: CategoriesPageProps) {
                 </div>
               )}
 
-              {ads.length > 0 && (
-                <div className="relative mt-12 h-80 w-full lg:h-[500px]">
-                  <AnimatedAdBanner ads={ads} className="h-full" />
+              {verticalAds.length > 0 && (
+                <div className="relative mt-12 w-full">
+                  <AnimatedAdBanner
+                    ads={verticalAds}
+                    imageClassName="object-contain"
+                    sizes="(max-width: 1024px) 100vw, 22rem"
+                    fitToImage
+                    fallbackAspectRatio="9 / 16"
+                  />
                 </div>
               )}
             </div>

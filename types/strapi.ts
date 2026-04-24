@@ -87,6 +87,7 @@ export interface StrapiAdvertisement {
   ads_image: StrapiImage | null;
   alt_text: string | null;
   ad_url: string | null;
+  vertical_banner: boolean | null;
 }
 
 export interface StrapiMagazine {

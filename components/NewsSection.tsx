@@ -230,6 +230,8 @@ export default function NewsSection({
 
   const sidebarStories: SidebarStory[] = articles.slice(3, 7).map(mapApiToSidebarStory);
   const numberedStories: NumberedStory[] = articles.slice(7, 12).map((a, i) => mapApiToNumberedStory(a, i));
+  const horizontalAds = ads.filter((ad) => !ad.verticalBanner);
+  const verticalAds = ads.filter((ad) => ad.verticalBanner);
 
   return (
     <section id="top-stories" className="w-full py-12">
@@ -258,9 +260,9 @@ export default function NewsSection({
               </div>
             </div>
 
-            {ads.length > 0 && (
+            {horizontalAds.length > 0 && (
               <div className="mt-10 h-28">
-                <AnimatedAdBanner ads={ads} className="h-28" />
+                <AnimatedAdBanner ads={horizontalAds} className="h-28" />
               </div>
             )}
             <div>
@@ -286,9 +288,15 @@ export default function NewsSection({
                 ))}
               </div>
 
-              {ads.length > 0 && (
-                <div className="mt-8 h-60">
-                  <AnimatedAdBanner ads={ads} className="h-60" />
+              {verticalAds.length > 0 && (
+                <div className="mt-8">
+                  <AnimatedAdBanner
+                    ads={verticalAds}
+                    imageClassName="object-contain"
+                    sizes="(max-width: 1024px) 100vw, 20rem"
+                    fitToImage
+                    fallbackAspectRatio="9 / 16"
+                  />
                 </div>
               )}
 

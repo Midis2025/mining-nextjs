@@ -120,8 +120,8 @@ function SubmitNewsContent() {
                 ))}
               </ul>
               <div className="pt-4">
-                 <Button asChild className="bg-navy text-white hover:bg-navy/90 rounded-xl px-8 py-4 font-black tracking-widest uppercase text-micro shadow-xl transition-all">
-                   <Link href="/contact">Get a Quote</Link>
+                 <Button asChild className="bg-navy  hover:bg-navy/90 rounded-xl px-8 py-4 font-black tracking-widest uppercase text-micro shadow-xl transition-all">
+                   <Link href="/contact" className=" text-white">Get a Quote</Link>
                  </Button>
               </div>
             </div>
