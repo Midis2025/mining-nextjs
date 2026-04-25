@@ -11,6 +11,9 @@ import TrustedBrands from "@/components/features/TrustedBrands";
 import { getNewsArticles } from "@/services/api/news";
 import { Toaster } from "sonner";
 import JsonLd from "@/components/ui/JsonLd";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -88,6 +91,9 @@ export default async function RootLayout({
         </div>
         <Toaster position="bottom-right" richColors closeButton />
         <NewsletterPopup />
+        <Analytics />
+        <SpeedInsights />
+        <GoogleAnalytics gaId="G-0PYR9NWWL0" />
       </body>
     </html>
   );
