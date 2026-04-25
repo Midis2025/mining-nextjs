@@ -2,14 +2,28 @@
 
 import { strapiPost } from "@/services/api/client";
 
+/** Maps internal checkbox keys to Strapi subscription slugs */
+const SUBSCRIPTION_SLUG_MAP: Record<string, string> = {
+  corporateNews: "corporate-news",
+  magazine: "magazine",
+  dailyNews: "daily",
+  weeklyNews: "weekly",
+};
+
 export async function submitNewsletter(formData: FormData) {
   const email = formData.get("email");
   if (!email || typeof email !== "string") {
     return { success: false, message: "Invalid email" };
   }
 
+  const subscriptions = Object.entries(SUBSCRIPTION_SLUG_MAP)
+    .filter(([key]) => formData.get(key) === "true")
+    .map(([, slug]) => slug);
+
   try {
-    await strapiPost("/subscribers", { data: { email } });
+    await strapiPost("/subscribers", {
+      data: { email, subscriptions },
+    });
     return { success: true, message: "Thank you for subscribing!" };
   } catch (error) {
     console.error("Newsletter submission failed:", error);

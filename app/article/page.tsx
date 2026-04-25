@@ -2,69 +2,47 @@ import type { Metadata } from "next";
 import { FileText } from "lucide-react";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
-import CategoryTabBar from "@/components/ui/CategoryTabBar";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { getNewsCategories, getNewsArticlesPaginated } from "@/services/api/news";
-import ArticleBookshelf from "@/components/features/ArticleBookshelf";
+import { getOurArticlesPaginated } from "@/services/api/our-articles";
+import OurArticleBookshelf from "@/components/features/OurArticleBookshelf";
 
 export const metadata: Metadata = {
-    title: "Articles",
-    description:
-        "Browse Mining Discovery's articles — explore by category and stay up to date with the mining industry.",
+  title: "Articles",
+  description:
+    "Browse Mining Discovery's articles — explore by category and stay up to date with the mining industry.",
 };
 
-interface PageProps {
-    searchParams: Promise<{ category?: string }>;
-}
+export default async function ArticlePage() {
+  const { articles, total, pageCount } = await getOurArticlesPaginated(1, 12);
 
-export default async function ArticlePage({ searchParams }: PageProps) {
-    const { category: activeSlug } = await searchParams;
+  return (
+    <main className="bg-background">
+      {/* ── Hero ── */}
+      <PageHero title="Mining Discovery Articles" />
 
-    const [categories, { articles, total, pageCount }] = await Promise.all([
-        getNewsCategories(),
-        getNewsArticlesPaginated(1, 12, activeSlug),
-    ]);
+      {/* ── Bookshelf ── */}
+      <section className="py-14">
+        <Container>
+          <SectionTitle title="All Articles" />
 
-    const heading = activeSlug
-        ? (categories.find((c) => c.slug === activeSlug)?.category ?? "Articles")
-        : "All Articles";
-
-    return (
-        <main className="bg-background">
-            {/* ── Hero ── */}
-            <PageHero title="Mining Discovery Articles" />
-
-            {/* ── Category Filter Tabs ── */}
-            <CategoryTabBar
-                categories={categories}
-                activeSlug={activeSlug}
-                basePath="/article"
-            />
-
-            {/* ── Bookshelf ── */}
-            <section className="py-14">
-                <Container>
-                    <SectionTitle title={heading} />
-
-                    {articles.length === 0 ? (
-                        <div className="mt-12 flex flex-col items-center gap-3 py-20 text-center">
-                            <FileText className="size-12 text-gray-300" />
-                            <p className="text-sm font-semibold text-gray-600">
-                                No articles found{activeSlug ? " for this category" : ""}.
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="mt-8">
-                            <ArticleBookshelf
-                                initialItems={articles}
-                                initialTotal={total}
-                                initialPageCount={pageCount}
-                                categorySlug={activeSlug}
-                            />
-                        </div>
-                    )}
-                </Container>
-            </section>
-        </main>
-    );
+          {articles.length === 0 ? (
+            <div className="mt-12 flex flex-col items-center gap-3 py-20 text-center">
+              <FileText className="size-12 text-gray-300" />
+              <p className="text-sm font-semibold text-gray-600">
+                No articles found.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-8">
+              <OurArticleBookshelf
+                initialItems={articles}
+                initialTotal={total}
+                initialPageCount={pageCount}
+              />
+            </div>
+          )}
+        </Container>
+      </section>
+    </main>
+  );
 }
