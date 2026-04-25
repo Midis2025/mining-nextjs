@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ] = await Promise.all([
       getNewsArticles(500),
       getMagazines(100),
-      getPostNewsletters(100),
+      getPostNewsletters(undefined, 100),
       getCompanyProfiles(100),
       getCeoProfiles(100),
     ]);
