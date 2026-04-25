@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: ReaderProps): Promise<Metadat
   };
 }
 
+import JsonLd from "@/components/ui/JsonLd";
+
 export default async function CeoProfileReaderPage({ params }: ReaderProps) {
   const { documentId } = await params;
   const profile = await getCeoProfileByDocumentId(documentId);
@@ -54,8 +56,21 @@ export default async function CeoProfileReaderPage({ params }: ReaderProps) {
     buttonText: null,
   };
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: profile.name,
+      jobTitle: profile.designation,
+      description: profile.bio || "",
+      image: profile.coverImage ? [profile.coverImage] : [],
+    },
+  };
+
   return (
     <main className="bg-background min-h-screen">
+      <JsonLd data={jsonLd} />
       <Container className="py-10">
         <div className="mb-6 flex items-center justify-between">
           <Link

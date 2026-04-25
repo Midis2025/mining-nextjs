@@ -89,7 +89,7 @@ export default async function DailyNewsletterPage() {
           </div>
 
           <aside className="border-gray-200 lg:border-l lg:pl-8">
-            <div className="sticky top-24 space-y-8">
+            <div className="sticky top-[150px] space-y-8">
               <div>
                 <SectionTitle title="More News" />
                 {latestNews.map((article) => (

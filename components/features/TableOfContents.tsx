@@ -51,7 +51,7 @@ export default function TableOfContents({ sections = defaultSections }: TableOfC
   };
 
   return (
-    <nav className="sticky top-24">
+    <nav className="sticky top-[150px]">
       <div className="border-r border-gray-100 pr-6">
         <div className="mb-6">
           <h2 className="text-brand-ink text-sm font-bold">TABLE OF CONTENTS</h2>

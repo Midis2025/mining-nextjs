@@ -10,6 +10,7 @@ import NewsTicker from "@/components/features/NewsTicker";
 import TrustedBrands from "@/components/features/TrustedBrands";
 import { getNewsArticles } from "@/services/api/news";
 import { Toaster } from "sonner";
+import JsonLd from "@/components/ui/JsonLd";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -42,6 +43,30 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Mining Discovery",
+    url: "https://miningdiscovery.com",
+    logo: "https://miningdiscovery.com/logo-md.webp",
+    sameAs: [
+      "https://twitter.com/miningdiscovery",
+      "https://linkedin.com/company/miningdiscovery",
+    ],
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Mining Discovery",
+    url: "https://miningdiscovery.com",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://miningdiscovery.com/news?q={search_term_string}",
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <html
       lang="en"
@@ -50,6 +75,8 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-background text-foreground font-sans overflow-x-clip">
+        <JsonLd data={orgJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <div className="flex min-h-screen w-full flex-col">
           <Header />
           <Ticker />

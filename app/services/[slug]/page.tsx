@@ -36,6 +36,8 @@ export function generateStaticParams() {
   }));
 }
 
+import JsonLd from "@/components/ui/JsonLd";
+
 export default async function ServiceDetailPage({
   params,
 }: {
@@ -53,10 +55,22 @@ export default async function ServiceDetailPage({
     .filter(s => s.id !== service.id)
     .slice(0, 3);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.fullDescription || service.description,
+    provider: {
+      "@type": "Organization",
+      name: "Mining Discovery",
+      url: "https://miningdiscovery.com",
+    },
+    url: `https://miningdiscovery.com/services/${service.id}`,
+  };
 
   return (
     <main className="bg-[#fcfaf7] overflow-x-hidden">
-
+      <JsonLd data={jsonLd} />
 
       {/* ── HERO SECTION ── */}
       <PageHero title={service.title} />

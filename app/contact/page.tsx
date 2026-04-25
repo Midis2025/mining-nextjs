@@ -5,6 +5,7 @@ import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/features/ContactForm";
 import { SOCIAL_LINKS } from "@/config/constants";
 import { getSocialIcon } from "@/config/content/social-icons";
+import JsonLd from "@/components/ui/JsonLd";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -17,8 +18,30 @@ const CONTACT_INFO = {
 };
 
 export default function ContactPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact Us | Mining Discovery",
+    description: "Get in touch with Mining Discovery.",
+    url: "https://miningdiscovery.com/contact",
+    mainEntity: {
+      "@type": "Organization",
+      name: "Mining Discovery",
+      email: CONTACT_INFO.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "180 Layfatte street",
+        addressLocality: "Passaic",
+        addressRegion: "New Jersey",
+        postalCode: "07055",
+        addressCountry: "US"
+      }
+    }
+  };
+
   return (
     <main className="min-h-screen bg-gray-50">
+      <JsonLd data={jsonLd} />
 
       <PageHero        title="Contact Us"      />
 

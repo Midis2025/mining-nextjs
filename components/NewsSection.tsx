@@ -280,7 +280,7 @@ export default function NewsSection({
           </div>
 
           <aside className="lg:col-span-3">
-            <div className="sticky top-24 border-gray-200 lg:border-l lg:pl-6">
+            <div className="sticky top-[150px] border-gray-200 lg:border-l lg:pl-6">
               <SectionTitle title="Top Stories" />
               <div className="mt-6 space-y-0">
                 {sidebarStories.map((story, index) => (

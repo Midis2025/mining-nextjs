@@ -33,7 +33,7 @@ export default function CategoryTabBar({
   return (
     <section
       aria-label="Category filter"
-      className="sticky top-0 z-30 border-b border-gray-200 bg-white shadow-sm"
+      className="sticky top-[128px] z-30 border-b border-gray-200 bg-white shadow-sm"
     >
       <Container>
         {/*

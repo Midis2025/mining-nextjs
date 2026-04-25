@@ -19,6 +19,8 @@ export async function generateMetadata({ params }: MagazineReaderProps): Promise
   };
 }
 
+import JsonLd from "@/components/ui/JsonLd";
+
 export default async function MagazineReaderPage({ params }: MagazineReaderProps) {
   const { slug } = await params;
   const magazine = await getMagazineByDocumentId(slug);
@@ -46,8 +48,26 @@ export default async function MagazineReaderPage({ params }: MagazineReaderProps
     );
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "PublicationIssue",
+    name: magazine.title,
+    datePublished: magazine.publishDate ? new Date(magazine.publishDate).toISOString() : new Date().toISOString(),
+    publisher: {
+      "@type": "Organization",
+      name: "Mining Discovery",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://miningdiscovery.com/logo-md.webp",
+      },
+    },
+    description: magazine.description || "",
+    image: magazine.coverImage ? [magazine.coverImage] : [],
+  };
+
   return (
     <main className="bg-background">
+      <JsonLd data={jsonLd} />
       <Container className="py-10">
         <div className="mb-6 flex items-center justify-between">
           <Link

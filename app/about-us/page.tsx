@@ -12,10 +12,25 @@ export const metadata: Metadata = {
 };
 
 import { team, advisors } from "@/config/content/about";
+import JsonLd from "@/components/ui/JsonLd";
 
 export default function AboutUs() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About Us | Mining Discovery",
+    description: "Learn about Mining Discovery — the trusted global voice in mining, founded to bring clarity, depth, and transparency to the mining industry.",
+    url: "https://miningdiscovery.com/about-us",
+    publisher: {
+      "@type": "Organization",
+      name: "Mining Discovery",
+      url: "https://miningdiscovery.com"
+    }
+  };
+
   return (
     <main className="bg-background min-h-screen">
+      <JsonLd data={jsonLd} />
       {/* ── HERO ── */}
       <PageHero        title="About Us"      />
 

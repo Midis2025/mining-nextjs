@@ -15,7 +15,7 @@ export default async function Header() {
     getNewsArticles(8),
   ]);
   return (
-    <header className="w-full">
+    <header className="sticky top-0 z-50 w-full flex flex-col">
       {/* ── Top bar: Trending / Royal Blue (#081121) ── */}
       <div className="bg-brand-navy w-full">
         <Container className="flex h-12 items-center justify-between gap-2 sm:gap-4">
@@ -58,11 +58,11 @@ export default async function Header() {
         </Container>
       </div>
 
-      <div className="w-full border-b border-gray-200 bg-white">
-        <Container className="flex min-h-20 items-center justify-between gap-3 sm:gap-6 py-4">
+      <div className="w-full h-20 border-b border-gray-200 bg-white">
+        <Container className="flex h-full items-center justify-between gap-3 sm:gap-6">
           <BrandLogo
             className="w-32 shrink-0 sm:w-40 lg:w-44"
-            imageClassName="drop-shadow-md"
+            imageClassName="drop-shadow-md max-h-[60px] object-contain"
             preload
           />
 

@@ -26,6 +26,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   };
 }
 
+import JsonLd from "@/components/ui/JsonLd";
+
 export default async function ArticlePage({ params, searchParams }: ArticlePageProps) {
   const { slug } = await params;
   const { category: queryCategorySlug } = await searchParams;
@@ -79,8 +81,32 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
     .filter((a) => a.categorySlug !== article.categorySlug && a.documentId !== slug)
     .slice(0, 5);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    image: article.image ? [article.image] : [],
+    datePublished: article.date ? new Date(article.date).toISOString() : new Date().toISOString(),
+    author: [
+      {
+        "@type": "Person",
+        name: article.author || "Mining Discovery",
+      },
+    ],
+    publisher: {
+      "@type": "Organization",
+      name: "Mining Discovery",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://miningdiscovery.com/logo-md.webp",
+      },
+    },
+    description: article.excerpt || "",
+  };
+
   return (
     <main className="bg-background py-8">
+      <JsonLd data={jsonLd} />
       <Container>
         <Link
           href={queryCategorySlug ? `/news?category=${queryCategorySlug}` : "/news"}
@@ -186,7 +212,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
 
           {/* ── Right sidebar ── */}
           <aside className="lg:col-span-3">
-            <div className="sticky top-6 space-y-8">
+            <div className="sticky top-[150px] space-y-8">
               <div>
                 <SectionTitle title="More Stories" />
                 {filteredArticles

@@ -103,7 +103,7 @@ export default function ArticleLeftSidebar({
   }));
 
   return (
-    <div className="sticky top-24">
+    <div className="sticky top-[150px]">
       {/* Author info */}
       <div className="flex items-start gap-3 pb-5">
         <div className="relative size-10 shrink-0 overflow-hidden rounded-full">

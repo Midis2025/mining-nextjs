@@ -110,7 +110,7 @@ export default async function NewsPage({ searchParams }: CategoriesPageProps) {
           </div>
 
           <aside className="animate-fade-slide-in space-y-8 border-gray-200 lg:self-start lg:border-l lg:pl-8">
-            <div className="sticky top-24 space-y-8">
+            <div className="sticky top-[220px] space-y-8">
               <div>
                 <SectionTitle title="More News" />
                 {latestNews.map((article) => (

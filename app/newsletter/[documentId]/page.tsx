@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: ReaderProps): Promise<Metadat
   };
 }
 
+import JsonLd from "@/components/ui/JsonLd";
+
 export default async function NewsletterReaderPage({ params }: ReaderProps) {
   const { documentId } = await params;
   const newsletter = await getNewsletterByDocumentId(documentId);
@@ -53,8 +55,26 @@ export default async function NewsletterReaderPage({ params }: ReaderProps) {
     buttonText: null,
   };
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "PublicationIssue",
+    name: newsletter.title,
+    datePublished: newsletter.date ? new Date(newsletter.date).toISOString() : new Date().toISOString(),
+    publisher: {
+      "@type": "Organization",
+      name: "Mining Discovery",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://miningdiscovery.com/logo-md.webp",
+      },
+    },
+    description: newsletter.description || "",
+    image: newsletter.coverImage ? [newsletter.coverImage] : [],
+  };
+
   return (
     <main className="bg-background min-h-screen">
+      <JsonLd data={jsonLd} />
       <Container className="py-10">
         <div className="mb-6 flex items-center justify-between">
           <Link

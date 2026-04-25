@@ -288,7 +288,7 @@ export default function WorldTopNews({
           </div>
 
           <div className="border-gray-200 lg:col-span-3 lg:border-l lg:pl-6">
-            <div className="lg:sticky lg:top-24">
+            <div className="lg:sticky lg:top-[150px]">
             {/* Newsletter */}
             <NewsletterCard />
 
