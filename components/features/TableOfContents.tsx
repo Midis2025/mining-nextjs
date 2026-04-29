@@ -51,7 +51,7 @@ export default function TableOfContents({ sections = defaultSections }: TableOfC
   };
 
   return (
-    <nav className="sticky top-[150px]">
+    <nav>
       <div className="border-r border-gray-100 pr-6">
         <div className="mb-6">
           <h2 className="text-brand-ink text-sm font-bold">TABLE OF CONTENTS</h2>
@@ -65,18 +65,20 @@ export default function TableOfContents({ sections = defaultSections }: TableOfC
               <li key={section.id}>
                 <button
                   onClick={() => handleClick(section.id)}
-                  className={`flex w-full items-center gap-2 border-l-2 pl-4 text-left text-xs tracking-wider uppercase transition-colors ${
+                  className={`flex w-full items-start gap-2 border-l-2 pl-4 text-left text-xs tracking-wider uppercase transition-colors ${
                     isActive
                       ? "border-brand-ink text-brand-ink font-semibold"
                       : "hover:text-brand-ink border-transparent text-gray-600"
                   }`}
                 >
                   {section.icon && (
-                    <span className={isActive ? "text-brand-ink" : "text-gray-600"}>
+                    <span className={`mt-0.5 shrink-0 ${isActive ? "text-brand-ink" : "text-gray-600"}`}>
                       {section.icon}
                     </span>
                   )}
-                  {section.title}
+                  <span className="line-clamp-3 text-ellipsis break-words leading-relaxed">
+                    {section.title}
+                  </span>
                 </button>
               </li>
             );

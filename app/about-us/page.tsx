@@ -42,7 +42,7 @@ export default function AboutUs() {
             <div className="mt-8 space-y-6 text-base leading-relaxed font-medium text-gray-600">
               <p>
                 Mining Discovery began in 2022, founded by{" "}
-                <strong className="text-navy">Michael Clark</strong> and{" "}
+                <strong className="text-navy">Gaurav Sharma</strong> and{" "}
                 <strong className="text-navy">Sagar Bakshi</strong> with a shared vision: to bring
                 clarity and depth to a field often clouded by noise and half-truths. Both coming
                 from different backgrounds — mining markets and strategic communication — they

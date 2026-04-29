@@ -113,7 +113,6 @@ export default function WorldTopNews({
   return (
     <section id="world-news" className="w-full py-12">
       <Container>
-        <SectionTitle title="Latest By Category" />
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-10">
           <div className="space-y-12 lg:col-span-7">

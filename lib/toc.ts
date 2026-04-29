@@ -5,6 +5,19 @@ export interface TOCItem {
   title: string;
 }
 
+export function unescapeHTML(str: string): string {
+  if (!str) return str;
+  return str
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&#160;/gi, " ")
+    .replace(/\u00A0/g, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&#39;/g, "'");
+}
+
 export function extractTOCFromHTML(html: string | null): TOCItem[] {
   if (!html) return [];
   const items: TOCItem[] = [];
@@ -13,7 +26,9 @@ export function extractTOCFromHTML(html: string | null): TOCItem[] {
   let match;
 
   while ((match = regex.exec(html)) !== null) {
-    const title = match[1].replace(/<[^>]+>/g, "").trim();
+    let title = match[1].replace(/<[^>]+>/g, "").trim();
+    title = unescapeHTML(title);
+    
     if (!title) continue;
     const base = slugify(title);
     const count = seen.get(base) ?? 0;
@@ -33,7 +48,9 @@ export function injectHeadingIds(html: string | null): string {
     /<h([23])([^>]*)>(.*?)<\/h\1>/gi,
     (match, level, attrs, content) => {
       if (/\bid\s*=/i.test(attrs)) return match;
-      const title = content.replace(/<[^>]+>/g, "").trim();
+      let title = content.replace(/<[^>]+>/g, "").trim();
+      title = unescapeHTML(title);
+      
       const base = slugify(title);
       const count = seen.get(base) ?? 0;
       const id = count === 0 ? base : `${base}-${count}`;

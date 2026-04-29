@@ -8,7 +8,7 @@ import NewsletterCard from "@/components/ui/NewsletterCard";
 import ArticleLeftSidebar, { ArticleShareSubscribe } from "@/components/features/ArticleLeftSidebar";
 import { getArticleByDocumentId, getNewsArticles, getNewsByCategory, getNewsCategories } from "@/services/api/news";
 import SectionTitle from "@/components/ui/SectionTitle";
-import { extractTOCFromHTML, injectHeadingIds } from "@/lib/toc";
+import { extractTOCFromHTML, injectHeadingIds, unescapeHTML } from "@/lib/toc";
 import { sanitizeArticleHtml } from "@/lib/sanitizeArticleHtml";
 
 interface ArticlePageProps {
@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = await getArticleByDocumentId(slug);
   if (!article) return { title: "Article Not Found" };
   return {
-    title: article.title,
-    description: article.excerpt || "",
+    title: unescapeHTML(article.title),
+    description: unescapeHTML(article.excerpt || ""),
   };
 }
 
@@ -84,7 +84,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: article.title,
+    headline: unescapeHTML(article.title),
     image: article.image ? [article.image] : [],
     datePublished: article.date ? new Date(article.date).toISOString() : new Date().toISOString(),
     author: [
@@ -101,7 +101,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
         url: "https://miningdiscovery.com/logo-md.webp",
       },
     },
-    description: article.excerpt || "",
+    description: unescapeHTML(article.excerpt || ""),
   };
 
   return (
@@ -130,7 +130,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
               )}
 
               <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl lg:text-[3.25rem] lg:leading-[1.05]">
-                {article.title}
+                {unescapeHTML(article.title)}
               </h1>
 
               {article.image && (
@@ -182,9 +182,9 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
                   <ArticleShareSubscribe variant="mobile" />
                 </div>
 
-                {article.excerpt && (
-                  <p className="mb-8 border-l-4 border-coral pl-4 text-base font-medium leading-relaxed text-gray-600 md:text-lg">
-                    {article.excerpt}
+                {article.excerpt && unescapeHTML(article.excerpt).replace(/<[^>]+>/g, "").trim().length > 0 && (
+                  <p className="mb-8 border-l-4 border-coral pl-4 text-base font-medium leading-relaxed text-gray-600 md:text-lg break-words whitespace-normal overflow-hidden">
+                    {unescapeHTML(article.excerpt)}
                   </p>
                 )}
 

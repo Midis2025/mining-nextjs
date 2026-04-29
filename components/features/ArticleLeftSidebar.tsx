@@ -103,9 +103,9 @@ export default function ArticleLeftSidebar({
   }));
 
   return (
-    <div className="sticky top-[150px]">
+    <div className="flex flex-col pb-6">
       {/* Author info */}
-      <div className="flex items-start gap-3 pb-5">
+      <div className="flex shrink-0 items-start gap-3 pb-5">
         <div className="relative size-10 shrink-0 overflow-hidden rounded-full">
           <Image
             src={avatarUrl}
@@ -123,11 +123,13 @@ export default function ArticleLeftSidebar({
       </div>
 
       {/* Share + Subscribe */}
-      <ArticleShareSubscribe />
+      <div className="shrink-0">
+        <ArticleShareSubscribe />
+      </div>
 
       {/* Table of Contents */}
       {sections.length > 0 && (
-        <div className="pt-6">
+        <div className="flex-1 pt-6">
           <TableOfContents sections={sections} />
         </div>
       )}

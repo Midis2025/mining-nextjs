@@ -81,7 +81,7 @@ export default function NewsletterSubscribe() {
         <div className="mx-auto max-w-3xl">
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col items-center justify-center gap-4 sm:flex-row"
+            className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <Input
               type="text"
