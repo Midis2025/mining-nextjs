@@ -41,37 +41,38 @@ function BrandCard({ name, src }: { name: string; src: string }) {
     <Image
       src={src}
       alt={name}
-      width={160}
-      height={64}
-      className="h-28 w-auto object-contain mix-blend-multiply"
+      width={120}
+      height={48}
+      className="h-16 w-auto object-contain mix-blend-multiply sm:h-20 lg:h-24"
       unoptimized
+      loading="lazy"
     />
   );
 }
 
 export default function TrustedBrands() {
   return (
-    <section className="w-full border-t border-gray-200 bg-white py-14">
+    <section className="w-full border-t border-gray-200 bg-white py-10">
       <Container>
         <SectionTitle title="Our Trusted Brands" />
       </Container>
 
-      <div className="relative flex flex-col gap-4 overflow-hidden">
-        <Marquee gap="2rem" className="[--duration:40s]">
+      <div className="relative flex flex-col gap-3 overflow-hidden" style={{ contain: "layout paint" }}>
+        <Marquee gap="1.5rem" className="[--duration:40s]">
           {firstRow.map((brand) => (
             <BrandCard key={brand.name} {...brand} />
           ))}
         </Marquee>
 
-        <Marquee reverse gap="2rem" className="[--duration:35s]">
+        <Marquee reverse gap="1.5rem" className="[--duration:35s]">
           {secondRow.map((brand) => (
             <BrandCard key={brand.name} {...brand} />
           ))}
         </Marquee>
 
         {/* Fade edges */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-linear-to-r from-white to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-linear-to-l from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-linear-to-r from-white to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-l from-white to-transparent sm:w-24" />
       </div>
     </section>
   );

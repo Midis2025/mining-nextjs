@@ -19,20 +19,30 @@ function FeaturedBook({ magazine }: { magazine: Magazine }) {
 
   return (
     <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-start lg:gap-16">
+      <style>{`
+        .featured-book-inner {
+          box-shadow: 4px 8px 16px rgba(0,0,0,.25);
+        }
+        @media (hover: hover) and (pointer: fine) {
+          .featured-book-link { perspective: 900px; }
+          .featured-book-inner {
+            transition: transform .35s cubic-bezier(.34,1.56,.64,1), filter .35s ease;
+            transform: rotateY(-12deg);
+            filter: drop-shadow(8px 16px 24px rgba(0,0,0,0.45));
+            box-shadow: none;
+          }
+        }
+      `}</style>
       {/* ── 3-D book ── */}
       <Link
         href={`/magazine/${magazine.documentId}`}
-        className="group shrink-0"
+        className="group shrink-0 featured-book-link"
         aria-label={`Read ${magazine.title}`}
-        style={{ perspective: "900px" }}
       >
         <div
-          className="relative"
+          className="relative featured-book-inner"
           style={{
             width: "clamp(180px, 22vw, 260px)",
-            transition: "transform .35s cubic-bezier(.34,1.56,.64,1), filter .35s ease",
-            transform: "rotateY(-12deg)",
-            filter: "drop-shadow(8px 16px 24px rgba(0,0,0,0.45))",
           }}
         >
           {/* Spine */}

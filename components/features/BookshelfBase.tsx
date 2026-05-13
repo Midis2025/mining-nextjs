@@ -61,17 +61,28 @@ const BOOKSHELF_CSS = `
   .bs-book-card {
     display:flex; flex-direction:column; align-items:center;
     width:100%; cursor:pointer;
-    transform-style:preserve-3d; perspective:800px;
   }
   .bs-book-wrap {
-    width:100%; transform-style:preserve-3d;
-    transform:rotateY(-10deg) translateZ(0);
-    transition:transform .35s cubic-bezier(.34,1.56,.64,1), filter .35s ease;
-    filter:drop-shadow(4px 8px 12px rgba(0,0,0,.35));
+    width:100%;
+    box-shadow: 4px 8px 12px rgba(0,0,0,.25);
   }
-  .bs-book-card:hover .bs-book-wrap {
-    transform:rotateY(-20deg) translateY(-14px) scale(1.04);
-    filter:drop-shadow(12px 24px 24px rgba(0,0,0,.42));
+
+  /* Heavy GPU effects only on hover-capable devices (desktop) */
+  @media (hover: hover) and (pointer: fine) {
+    .bs-book-card {
+      transform-style:preserve-3d; perspective:800px;
+    }
+    .bs-book-wrap {
+      transform-style:preserve-3d;
+      transform:rotateY(-10deg) translateZ(0);
+      transition:transform .35s cubic-bezier(.34,1.56,.64,1), filter .35s ease;
+      filter:drop-shadow(4px 8px 12px rgba(0,0,0,.35));
+      box-shadow: none;
+    }
+    .bs-book-card:hover .bs-book-wrap {
+      transform:rotateY(-20deg) translateY(-14px) scale(1.04);
+      filter:drop-shadow(12px 24px 24px rgba(0,0,0,.42));
+    }
   }
 
   /* ── Cover ──────────────────────────────────────────────────────────── */

@@ -108,6 +108,8 @@ html {
 }
 .animate-news-ticker {
   animation: news-ticker 70s linear infinite;
+  will-change: transform;
+  contain: layout;
 }
 .animate-news-ticker:hover {
   animation-play-state: paused;
@@ -131,9 +133,13 @@ html {
 }
 .animate-marquee {
   animation: marquee var(--duration, 30s) linear infinite;
+  will-change: transform;
+  contain: layout;
 }
 .animate-marquee-reverse {
   animation: marquee-reverse var(--duration, 30s) linear infinite;
+  will-change: transform;
+  contain: layout;
 }
 .pause-on-hover:hover .animate-marquee,
 .pause-on-hover:hover .animate-marquee-reverse {
