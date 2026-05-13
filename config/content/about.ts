@@ -13,13 +13,6 @@ export const team = [
     bio: "The platform of Mining Discovery, masterminded by Sagar Bakshi, connects the global mining community and also empowers it. He is mainly focusing on U.S. and Canadian mining activities and is the one that helps the companies put out their messages regarding industry news, corporate updates, and event promotions. Mining Discovery, under his leadership, has grown into a total growth partner and is providing services like advertising, public relations, brand marketing, and web development. Apart from this, Sagar is also working with eCommerce startups on Shopify and Amazon by giving them dropshipping and digital marketing support. His strategic planning, coupled with his innovative methods, will continue to play a significant role in the measurable growth of the mining and digital marketing industries.",
     reverse: true,
   },
-  {
-    initials: "PV",
-    name: "Purujit Vij",
-    role: "Chief Technology Officer, Mining Discovery",
-    bio: "Purujit Vij is the Chief Technology Officer at Mining Discovery, leading the development of scalable digital systems and modern product architecture. Starting his career as a tester, he evolved into a full-stack engineer, working across modern web frameworks and cross-platform mobile apps for clients in Europe, the US, and Canada. He has built automation-driven systems, including Telegram-integrated platforms that execute real-time tasks and workflows. Currently, he is focused on developing enterprise AI products while exploring AI agents, MCP architectures, and emerging tools through hands-on experimentation.Outside of tech, he is a DJ — blending creativity with precision in both code and music.",
-    reverse: false,
-  },
 ];
 
 export const advisors = [
