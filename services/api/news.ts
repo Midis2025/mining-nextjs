@@ -1,4 +1,5 @@
 import { strapiGet, getStrapiImageUrl } from "./client";
+import { slugify } from "@/lib/slugify";
 import type {
   StrapiCollectionResponse,
   StrapiNewsSection,
@@ -53,7 +54,7 @@ function toNewsArticle(item: StrapiNewsSection): NewsArticle {
   return {
     id: item.id,
     documentId: item.documentId,
-    slug: item.documentId,
+    slug: slugify(item.title),
     title: item.title,
     excerpt: item.short_description ?? "",
     author: (item.author ?? "Mining Discovery").replace(/^by\s*:?\s*/i, "").trim(),
@@ -225,4 +226,77 @@ export async function getAllCategoryData(articlesPerCategory = 5): Promise<Categ
   );
 
   return results.filter((c) => c.articles.length > 0);
+}
+
+function normalizeSlugForComparison(slug: string): string {
+  // Remove common stop words and normalize for flexible matching
+  return slug
+    .toLowerCase()
+    .replace(/-\d+-/g, "-") // Remove numbers surrounded by hyphens
+    .replace(/-\d+$/g, "") // Remove trailing numbers
+    .replace(/[^a-z0-9]/g, ""); // Remove all non-alphanumeric chars
+}
+
+export async function getArticleBySlug(
+  slug: string
+): Promise<(NewsArticle & { body: string | null }) | null> {
+  try {
+    // Fetch all articles to find the one with matching slug
+    const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
+      params: {
+        "populate[image][fields][0]": "url",
+        "populate[image][fields][1]": "formats",
+        "populate[news_categories][fields][0]": "category",
+        "populate[news_categories][fields][1]": "slug",
+        "pagination[limit]": 1000,
+        "sort[0]": "publish_on:desc",
+      },
+    });
+
+    const articles = (data.data ?? []).map(toNewsArticle);
+    const normalizedSearchSlug = normalizeSlugForComparison(slug);
+
+    // Try exact match first
+    let matchingArticle = articles.find((article) => article.slug === slug);
+
+    // If no exact match, try normalized match
+    if (!matchingArticle) {
+      matchingArticle = articles.find(
+        (article) => normalizeSlugForComparison(article.slug) === normalizedSearchSlug
+      );
+    }
+
+    // If still no match, try matching by checking if the URL slug contains the article slug or vice versa
+    if (!matchingArticle) {
+      matchingArticle = articles.find((article) => {
+        const articleSlugNorm = normalizeSlugForComparison(article.slug);
+        const searchSlugNorm = normalizedSearchSlug;
+        // Check if one contains the other (for truncated slugs)
+        return (
+          articleSlugNorm.includes(searchSlugNorm.slice(0, 30)) ||
+          searchSlugNorm.includes(articleSlugNorm.slice(0, 30))
+        );
+      });
+    }
+
+    if (!matchingArticle) return null;
+
+    // Now fetch the full article with body using documentId
+    const fullData = await strapiGet<{ data: StrapiNewsSection }>(
+      `/news-sections/${matchingArticle.documentId}`,
+      {
+        params: {
+          "populate[image][fields][0]": "url",
+          "populate[image][fields][1]": "formats",
+          "populate[news_categories][fields][0]": "category",
+          "populate[news_categories][fields][1]": "slug",
+        },
+      }
+    );
+
+    if (!fullData.data) return null;
+    return { ...toNewsArticle(fullData.data), body: fullData.data.description ?? null };
+  } catch {
+    return null;
+  }
 }

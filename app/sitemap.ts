@@ -7,7 +7,7 @@ import { getCeoProfiles } from "@/services/api/ceo-profiles";
 import { services } from "@/config/content/services";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://miningdiscovery.com";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.miningdiscovery.com";
 
   // List of main static routes
   const staticRoutes = [

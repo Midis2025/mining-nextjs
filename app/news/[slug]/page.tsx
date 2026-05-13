@@ -6,7 +6,7 @@ import Container from "@/components/ui/Container";
 import RecommendedReading from "@/components/features/RecommendedReading";
 import NewsletterCard from "@/components/ui/NewsletterCard";
 import ArticleLeftSidebar, { ArticleShareSubscribe } from "@/components/features/ArticleLeftSidebar";
-import { getArticleByDocumentId, getNewsArticles, getNewsByCategory, getNewsCategories } from "@/services/api/news";
+import { getArticleBySlug, getNewsArticles, getNewsByCategory, getNewsCategories } from "@/services/api/news";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { extractTOCFromHTML, injectHeadingIds, unescapeHTML } from "@/lib/toc";
 import { sanitizeArticleHtml } from "@/lib/sanitizeArticleHtml";
@@ -18,7 +18,7 @@ interface ArticlePageProps {
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticleByDocumentId(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) return { title: "Article Not Found" };
   return {
     title: unescapeHTML(article.title),
@@ -31,7 +31,7 @@ import JsonLd from "@/components/ui/JsonLd";
 export default async function ArticlePage({ params, searchParams }: ArticlePageProps) {
   const { slug } = await params;
   const { category: queryCategorySlug } = await searchParams;
-  const article = await getArticleByDocumentId(slug);
+  const article = await getArticleBySlug(slug);
 
   if (!article) {
     return (

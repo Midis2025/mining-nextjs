@@ -57,13 +57,13 @@ export default function TrustedBrands() {
       </Container>
 
       <div className="relative flex flex-col gap-4 overflow-hidden">
-        <Marquee pauseOnHover gap="2rem" className="[--duration:40s]">
+        <Marquee gap="2rem" className="[--duration:40s]">
           {firstRow.map((brand) => (
             <BrandCard key={brand.name} {...brand} />
           ))}
         </Marquee>
 
-        <Marquee reverse pauseOnHover gap="2rem" className="[--duration:35s]">
+        <Marquee reverse gap="2rem" className="[--duration:35s]">
           {secondRow.map((brand) => (
             <BrandCard key={brand.name} {...brand} />
           ))}
