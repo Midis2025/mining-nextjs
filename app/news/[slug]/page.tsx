@@ -69,16 +69,16 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
   const processedBody = injectHeadingIds(sanitizedBody);
 
   const moreArticles = await getNewsByCategory(article.categorySlug, 6);
-  let filteredArticles = moreArticles.filter((a) => a.documentId !== slug);
+  let filteredArticles = moreArticles.filter((a) => a.slug !== slug);
 
   if (filteredArticles.length === 0) {
     const fallbackArticles = await getNewsArticles(5);
-    filteredArticles = fallbackArticles.filter((a) => a.documentId !== slug);
+    filteredArticles = fallbackArticles.filter((a) => a.slug !== slug);
   }
 
   const allLatestNews = await getNewsArticles(15);
   const recommendedArticles = allLatestNews
-    .filter((a) => a.categorySlug !== article.categorySlug && a.documentId !== slug)
+    .filter((a) => a.categorySlug !== article.categorySlug && a.slug !== slug)
     .slice(0, 5);
 
   const jsonLd = {

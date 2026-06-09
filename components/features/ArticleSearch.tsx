@@ -75,11 +75,11 @@ export default function ArticleSearch({ onNavigate }: ArticleSearchProps) {
     return () => document.removeEventListener("keydown", handleEscape);
   }, []);
 
-  function handleSelect(documentId: string) {
+  function handleSelect(slug: string) {
     setOpen(false);
     setQuery("");
     onNavigate?.();
-    router.push(`/news/${documentId}`);
+    router.push(`/news/${slug}`);
   }
 
   function handleClear() {
@@ -132,7 +132,7 @@ export default function ArticleSearch({ onNavigate }: ArticleSearchProps) {
                   <li key={article.documentId}>
                     <button
                       type="button"
-                      onClick={() => handleSelect(article.documentId)}
+                      onClick={() => handleSelect(article.slug)}
                       className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-gray-50"
                     >
                       {article.image && (

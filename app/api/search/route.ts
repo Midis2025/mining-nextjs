@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { strapiGet, getStrapiImageUrl } from "@/services/api/client";
+import { slugify } from "@/lib/slugify";
 import type { StrapiCollectionResponse, StrapiNewsSection } from "@/types/strapi";
 
 export interface SearchResult {
@@ -7,6 +8,7 @@ export interface SearchResult {
   title: string;
   excerpt: string;
   category: string;
+  slug: string;
   image: string;
   date: string;
 }
@@ -45,6 +47,7 @@ export async function GET(req: NextRequest) {
           title: item.title,
           excerpt: item.short_description ?? "",
           category: item.news_categories?.[0]?.category ?? "Mining",
+          slug: slugify(item.title || item.documentId || ""),
           image: imgUrl ? getStrapiImageUrl(imgUrl) : "",
           date: item.publish_on
             ? new Date(item.publish_on).toLocaleDateString("en-GB", {

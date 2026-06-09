@@ -296,7 +296,49 @@ export async function getArticleBySlug(
 
     if (!fullData.data) return null;
     return { ...toNewsArticle(fullData.data), body: fullData.data.description ?? null };
+    if (!fullData.data) return null;
+    return { ...toNewsArticle(fullData.data), body: fullData.data.description ?? null };
   } catch {
+    // If the above approach failed (e.g. slug matching from an outdated list),
+    // attempt direct lookups:
+    try {
+      // 1) If the incoming slug is actually a documentId, fetch by documentId
+      const byId = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
+        params: {
+          "filters[documentId][$eq]": slug,
+          "populate[image][fields][0]": "url",
+          "populate[image][fields][1]": "formats",
+          "populate[news_categories][fields][0]": "category",
+          "populate[news_categories][fields][1]": "slug",
+          "pagination[limit]": 1,
+        },
+      });
+      if (byId.data && byId.data.length > 0) {
+        const full = byId.data[0];
+        return { ...toNewsArticle(full), body: full.description ?? null };
+      }
+
+      // 2) Try searching by title containing parts of the slug (fallback)
+      const titleFilter = slug.replace(/-/g, " ").slice(0, 40);
+      const byTitle = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
+        params: {
+          "filters[title][$containsi]": titleFilter,
+          "populate[image][fields][0]": "url",
+          "populate[image][fields][1]": "formats",
+          "populate[news_categories][fields][0]": "category",
+          "populate[news_categories][fields][1]": "slug",
+          "pagination[limit]": 3,
+          "sort[0]": "publish_on:desc",
+        },
+      });
+      if (byTitle.data && byTitle.data.length > 0) {
+        const candidate = byTitle.data[0];
+        return { ...toNewsArticle(candidate), body: candidate.description ?? null };
+      }
+    } catch {
+      // final fallback: give up and return null
+    }
+
     return null;
   }
 }
