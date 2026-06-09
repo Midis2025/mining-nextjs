@@ -241,6 +241,9 @@ export async function getArticleBySlug(
   slug: string
 ): Promise<(NewsArticle & { body: string | null }) | null> {
   try {
+    // Decode incoming slug (handle encoded characters)
+    const incoming = decodeURIComponent(slug || "");
+
     // Fetch all articles to find the one with matching slug
     const data = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
       params: {
@@ -251,13 +254,14 @@ export async function getArticleBySlug(
         "pagination[limit]": 1000,
         "sort[0]": "publish_on:desc",
       },
+      next: { revalidate: 60 },
     });
 
     const articles = (data.data ?? []).map(toNewsArticle);
-    const normalizedSearchSlug = normalizeSlugForComparison(slug);
+    const normalizedSearchSlug = normalizeSlugForComparison(incoming);
 
     // Try exact match first
-    let matchingArticle = articles.find((article) => article.slug === slug);
+    let matchingArticle = articles.find((article) => article.slug === incoming);
 
     // If no exact match, try normalized match
     if (!matchingArticle) {
@@ -285,13 +289,14 @@ export async function getArticleBySlug(
         // 1) If the incoming slug is actually a documentId, fetch by documentId
         const byId = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
           params: {
-            "filters[documentId][$eq]": slug,
+            "filters[documentId][$eq]": incoming,
             "populate[image][fields][0]": "url",
             "populate[image][fields][1]": "formats",
             "populate[news_categories][fields][0]": "category",
             "populate[news_categories][fields][1]": "slug",
             "pagination[limit]": 1,
           },
+          next: { revalidate: 60 },
         });
         if (byId.data && byId.data.length > 0) {
           const full = byId.data[0];
@@ -299,7 +304,7 @@ export async function getArticleBySlug(
         }
 
         // 2) Try searching by title containing parts of the slug (fallback)
-        const titleFilter = slug.replace(/-/g, " ").slice(0, 40);
+        const titleFilter = incoming.replace(/-/g, " ").slice(0, 40);
         const byTitle = await strapiGet<StrapiCollectionResponse<StrapiNewsSection>>("/news-sections", {
           params: {
             "filters[title][$containsi]": titleFilter,
@@ -310,6 +315,7 @@ export async function getArticleBySlug(
             "pagination[limit]": 3,
             "sort[0]": "publish_on:desc",
           },
+          next: { revalidate: 60 },
         });
         if (byTitle.data && byTitle.data.length > 0) {
           const candidate = byTitle.data[0];
@@ -332,6 +338,7 @@ export async function getArticleBySlug(
           "populate[news_categories][fields][0]": "category",
           "populate[news_categories][fields][1]": "slug",
         },
+        next: { revalidate: 60 },
       }
     );
 

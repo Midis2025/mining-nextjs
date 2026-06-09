@@ -31,8 +31,9 @@ import { redirect } from "next/navigation";
 
 export default async function ArticlePage({ params, searchParams }: ArticlePageProps) {
   const { slug } = await params;
+  const decodedSlug = decodeURIComponent(slug || "");
   const { category: queryCategorySlug } = await searchParams;
-  const article = await getArticleBySlug(slug);
+  const article = await getArticleBySlug(decodedSlug);
 
   if (!article) {
     return (
@@ -57,7 +58,7 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
   }
 
   // If the resolved article has a different canonical slug (e.g. incoming param was documentId), redirect to canonical URL
-  if (article.slug && article.slug !== slug) {
+  if (article.slug && article.slug !== decodedSlug) {
     redirect(`/news/${article.slug}`);
   }
 
