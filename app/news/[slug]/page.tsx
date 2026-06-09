@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 }
 
 import JsonLd from "@/components/ui/JsonLd";
+import { redirect } from "next/navigation";
 
 export default async function ArticlePage({ params, searchParams }: ArticlePageProps) {
   const { slug } = await params;
@@ -53,6 +54,11 @@ export default async function ArticlePage({ params, searchParams }: ArticlePageP
         </Container>
       </main>
     );
+  }
+
+  // If the resolved article has a different canonical slug (e.g. incoming param was documentId), redirect to canonical URL
+  if (article.slug && article.slug !== slug) {
+    redirect(`/news/${article.slug}`);
   }
 
   let displayCategory = article.category;
